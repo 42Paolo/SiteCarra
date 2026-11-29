@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1d4670" />
-<meta name="description" content="In Piazza — cucina di mare alle Caldine, a due passi da Firenze. Antipasti, primi, secondi e dolci freschi del giorno." />
+<meta name="description" content="In Piazza — cucina di mare alle Caldine, a due passi da Firenze. Antipasti, crudo, primi, secondi e dolci freschi del giorno." />
 <title>In Piazza · Cucina di mare</title>
 
 <link rel="canonical" href="https://42paolo.github.io/SiteCarra/" />
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="In Piazza" />
 <meta property="og:title" content="In Piazza · Cucina di mare" />
-<meta property="og:description" content="In Piazza — cucina di mare alle Caldine, a due passi da Firenze. Antipasti, primi, secondi e dolci freschi del giorno." />
+<meta property="og:description" content="In Piazza — cucina di mare alle Caldine, a due passi da Firenze. Antipasti, crudo, primi, secondi e dolci freschi del giorno." />
 <meta property="og:url" content="https://42paolo.github.io/SiteCarra/" />
 <meta name="twitter:card" content="summary" />
 <script type="application/ld+json">
@@ -69,6 +69,7 @@
 }
 .site-header[data-cat="dolci"]     .hero__bg{ background:linear-gradient(180deg,#e9d8c2,#f0e6d6 38%,#f2ebe0 72%,var(--bg-bottom)); }
 .site-header[data-cat="antipasti"] .hero__bg{ background:linear-gradient(180deg,#c2d9e7,#d4e2e9 38%,#e6ece7 72%,var(--bg-bottom)); }
+.site-header[data-cat="crudo"]     .hero__bg{ background:linear-gradient(180deg,#bbd8e6,#cfe2e8 38%,#e3ebe7 72%,var(--bg-bottom)); }
 .site-header[data-cat="primi"]     .hero__bg{ background:linear-gradient(180deg,#b2cee0,#c8dbe5 38%,#e0e9e6 72%,var(--bg-bottom)); }
 .site-header[data-cat="secondi"]   .hero__bg{ background:linear-gradient(180deg,#e2cfb0,#ecdfc8 38%,#eee6d6 72%,var(--bg-bottom)); }
 /* sole */
@@ -118,7 +119,8 @@
    Altezza della barra invariata (48px): il padding si adatta al corpo. */
 .tab{
   font-family:'Cormorant Garamond', Georgia, serif; font-weight:700;
-  font-size:clamp(12px,3.9vw,17px); letter-spacing:.1em;
+  font-size:clamp(10.5px,3.5vw,17px); letter-spacing:.06em;   /* cinque voci: corpo e spaziatura un filo più stretti perché stiano su una riga fino a 320px */
+  flex:1 1 auto; white-space:nowrap;                            /* ogni voce prende lo spazio che le serve */
   padding:calc((48px - 1em) / 2) 2px;
 }
 .tab.is-active{ color:var(--gold-line); opacity:1; }
@@ -149,6 +151,13 @@ main{ overflow-x:clip; }
   background-image:url('image/sfondi/bg-antipasti.webp');
   background-size:100% auto;
   background-position:top center;
+  background-repeat:no-repeat;
+}
+/* Il Crudo: sfondo con la razza (lo stesso disegno che prima stava dietro a Gambero Rosso, Gambero Rosa e Scampi) */
+.category[data-cat="crudo"]{
+  background-image:url('image/sfondi/bg-gamberi.webp?v=20261128a');
+  background-size:100% auto;
+  background-position:center top;
   background-repeat:no-repeat;
 }
 .category[data-cat="primi"]{
@@ -215,14 +224,6 @@ main{ overflow-x:clip; }
   100%{ background-position:-100% 0; }
 }
 .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ background-image:url('image/sfondi/bg-antipasti2.webp'); background-size:100% auto; background-position:top center; padding-bottom:64px; }
-/* terzo blocco degli antipasti (Gambero Rosso, Gambero Rosa, Scampi): sfondo con le razze. Il disegno (alto 2,5 volte la
-   larghezza) è ancorato in alto e salito di 0,49 volte la larghezza, così la razza grande (che nel disegno parte al 30%)
-   cade subito sotto il titolo "Gambero Rosso di Mazara del Vallo". Il blocco finisce in fondo ai piatti, senza spazio sotto. */
-.category[data-cat="antipasti"] .dish-block[data-block-idx="2"]{
-  background-image:url('image/sfondi/bg-gamberi.webp?v=20261128a'); background-size:100% auto;
-  background-position:center calc(-0.49 * min(100vw, 480px));
-  padding-bottom:0;
-}
 .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{ background-color:var(--bg-base); background-image:url('image/sfondi/bg-primi2.webp'); background-size:100% auto; background-position:center 460px; padding-bottom:520px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="0"]{ background-image:url('image/sfondi/bg-secondi.webp'); background-position:center -171px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ background-image:url('image/sfondi/bg-secondi2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat; overflow:hidden; margin-top:-43px; padding-top:43px; padding-bottom:64px; }
@@ -365,6 +366,8 @@ main{ overflow-x:clip; }
 .photo-sep--dv9{ background-image:url('image/separatori/dv_9.webp'); }
 .photo-sep--dv11{ background-image:url('image/separatori/dv_11.webp'); }
 .photo-sep--dv12{ background-image:url('image/separatori/dv_12.webp'); }
+.photo-sep--dv7{ background-image:url('image/separatori/dv_7.webp'); }
+.photo-sep--crudo{ background-image:url('image/separatori/dv_8.webp'); }
 /* telefono: versioni a 1400px (bastano fino a ~470px a 3x) — stessa foto, meno byte */
 @media (max-width:767px){
   .photo-sep--antipasti{ background-image:url('image/separatori/dv_10-1400.webp'); }
@@ -373,14 +376,18 @@ main{ overflow-x:clip; }
   .photo-sep--dv9{ background-image:url('image/separatori/dv_9-1400.webp'); }
   .photo-sep--dv11{ background-image:url('image/separatori/dv_11-1400.webp'); }
   .photo-sep--dv12{ background-image:url('image/separatori/dv_12-1400.webp'); }
+  .photo-sep--dv7{ background-image:url('image/separatori/dv_7-1400.webp'); }
+  .photo-sep--crudo{ background-image:url('image/separatori/dv_8-1400.webp'); }
 }/* separatore foto INLINE (dentro la lista piatti) — sborda a tutta larghezza, flush */
 .photo-sep--inline{ width:calc(100% + 2*var(--pad)); margin:25px calc(-1*var(--pad)); }
 /* sezioni adiacenti ai separatori-foto: nessun padding verso la foto (niente spazio) */
-.category[data-cat="antipasti"]{ padding-bottom:0; }
+.category[data-cat="antipasti"],
+.category[data-cat="crudo"]{ padding-bottom:0; }
 .category[data-cat="secondi"]{ padding-bottom:0; }
 .photo-sep + .category{ padding-top:0; }
-/* la foto di Porto Venere dopo gli antipasti è attaccata alla sezione Gran Catalana / Plateau Royale: niente striscia in mezzo */
-.category[data-cat="antipasti"] + .photo-sep{ margin-top:0; }
+/* la foto di Porto Venere dopo antipasti e crudo è attaccata alla sezione in evidenza (Gran Catalana / Plateau Royale): niente striscia in mezzo */
+.category[data-cat="antipasti"] + .photo-sep,
+.category[data-cat="crudo"] + .photo-sep{ margin-top:0; }
 
 /* ============================================================
    Reveal animato (solo se JS attivo)
@@ -405,19 +412,18 @@ main{ overflow-x:clip; }
    ============================================================ */
 @media (min-width:768px){
   .category[data-cat="antipasti"],
+  .category[data-cat="crudo"],
   .category[data-cat="primi"],
   .category[data-cat="secondi"],
   .category[data-cat="dolci"],
   .category[data-cat="antipasti"] .dish-block[data-block-idx="1"],
-  .category[data-cat="antipasti"] .dish-block[data-block-idx="2"],
   .category[data-cat="primi"]     .dish-block[data-block-idx="1"],
   .category[data-cat="secondi"]   .dish-block[data-block-idx="0"],
   .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{
     background-image:none;
     background-color:var(--bg-base);
   }
-  .category[data-cat="antipasti"] .dish-block[data-block-idx="1"],
-  .category[data-cat="antipasti"] .dish-block[data-block-idx="2"]{ padding-bottom:0; }
+  .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ padding-bottom:0; }
   .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{ padding-bottom:0; }
   .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ margin-top:0; padding-top:0; padding-bottom:0; }
   .category[data-cat="dolci"]{ padding-bottom:40px; }
@@ -690,13 +696,19 @@ window.IPMenu = (function(){
       { n:"Polpo alla ligure", d:"Polpo, patate, fagiolini al vapore, olive taggiasche, pesto di Portovenere.", img:"image/piatti/polpo-ligure.webp" },
       { n:"Svaporata di mare caldo", d:"Calamari e mazzancolle su letto di verdure.", img:"image/piatti/svaporata-di-mare.webp" },
       { n:"Acciughe di Monterosso", d:"Impanate e fritte su letto all'Isolana.", img:"image/piatti/acciughe-monterosso.webp" },
+      { n:"Gran Catalana di crostacei", d:"Con la sua maionese alla curcuma.", premium:true, img:"image/piatti/gran-catalana.webp" }
+    ],
+    crudo: [
       { n:"Ostriche del Golfo dei Poeti", img:"image/piatti/ostriche-golfo-dei-poeti.webp" },
       { n:"Gambero Rosso di Mazara del Vallo", img:"image/piatti/gambero-rosso.webp" },
       { n:"Gambero Rosa", img:"image/piatti/gambero-rosa.webp" },
       { n:"Scampi", img:"image/piatti/scampi.webp" },
-      { n:"Plateau di Gambero Rosso e Scampi", img:"image/piatti/plateau-gambero-scampi.webp" },
-      { n:"Gran Catalana di crostacei", d:"Con la sua maionese alla curcuma.", premium:true, img:"image/piatti/gran-catalana.webp" },
-      { n:"Plateau Royale", premium:true, img:"image/piatti/plateau-royale-2.webp" }
+      { n:"Mazzancolle" },
+      { n:"Tartare di Tonno e Frutti di Bosco" },
+      { n:"Tartare di Scampi e Frutti di Bosco" },
+      { n:"Plateau di Gambero Rosso e Scampi", d:"Con sorbetto alla mela e fragole.", img:"image/piatti/plateau-gambero-scampi.webp" },
+      { n:"Gran Plateau", d:"Tartare di tonno, gambero rosso, gambero rosa, scampi, mazzancolle.", img:"image/piatti/gran-plateau.webp" },
+      { n:"Plateau Royale Double x2", d:"Per gli amanti della tradizione.", premium:true, img:"image/piatti/plateau-royale-2.webp" }
     ],
     primi: [
       { n:"Linguine Vongole veraci e Bottarga", d:"Bottarga tagliata a coltello.", img:"image/piatti/linguine-vongole.webp" },
@@ -709,8 +721,7 @@ window.IPMenu = (function(){
       { n:"Linguine ai Muscoli", img:"image/piatti/linguine-muscoli.webp" },
       { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto.webp" },
       { n:"Trofie al Pesto di Portovenere" },
-      { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone." },
-      { n:"Gran Plateau", img:"image/piatti/gran-plateau.webp" }
+      { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone." }
     ],
     secondi: [
       { n:"Gran Frittura Ligure", d:"Stecco di cozze, acciughe di Monterosso impanate, sarde, acciughe, triglie, San Pietro, calamari, gamberi, patate fritte.", img:"image/piatti/frittura-ligure.webp" },
@@ -734,13 +745,18 @@ window.IPMenu = (function(){
   var DISHES_PER_BLOCK = 5;   /* ogni quanti piatti spunta un divisorio a onde */
   var BLOCK_SIZES = { secondi: 4 };
   /* separatore inline FOTO per categoria (invece dell'onda): classe modificatrice */
-  var INLINE_PHOTO = { antipasti: 'photo-sep--dv6', primi: 'photo-sep--dv9' };
+  var INLINE_PHOTO = { antipasti: 'photo-sep--dv6', crudo: 'photo-sep--dv7', primi: 'photo-sep--dv9' };
   /* separatori diversi dal predefinito, per posizione (indice del blocco che precede il separatore) */
-  var INLINE_PHOTO_AT = { antipasti: { 2: 'photo-sep--dv12' } };   /* 2: Scampi -> Gran Catalana (chiesa di San Pietro) */
-  /* nessun separatore dopo questi blocchi (Ostriche -> Gambero Rosso: i due blocchi sono attaccati) */
-  var NO_SEP_AFTER = { antipasti: { 1: true } };
-  /* blocchi con foto e testo scambiati di lato (Gambero Rosso, Gambero Rosa, Scampi) */
-  var FLIP_BLOCK = { antipasti: { 2: true } };
+  var INLINE_PHOTO_AT = {
+    antipasti: { 1: 'photo-sep--dv12' },   /* Acciughe -> Gran Catalana (chiesa di San Pietro) */
+    crudo:     { 1: 'photo-sep--dv11' }    /* Gran Plateau -> Plateau Royale (arco sul sentiero) */
+  };
+  /* nessun separatore dopo questi blocchi (indice del blocco, per categoria): { categoria: { 0: true } } */
+  var NO_SEP_AFTER = {};
+  /* blocchi con foto e testo scambiati di lato: { categoria: { indiceBlocco: true } } */
+  var FLIP_BLOCK = {};
+  /* nome della categoria quando non coincide con l'id (kicker del desktop) */
+  var CAT_LABEL = { crudo: 'Il Crudo' };
 
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
@@ -772,7 +788,7 @@ window.IPMenu = (function(){
      titolone della categoria scrollando. */
   function textHTML(d, catId){
     var html = '<article class="text-block dish">'
-      + '<span class="dish__kicker">'+esc(catId)+'</span>'
+      + '<span class="dish__kicker">'+esc(CAT_LABEL[catId] || catId)+'</span>'
       + '<h3 class="dish__name">'+esc(d.n)+'</h3>';
     if(d.d){ html += '<p class="dish__desc">'+esc(d.d)+'</p>'; }
     return html + '</article>';
@@ -868,6 +884,7 @@ window.IPMenu = (function(){
 
     <nav class="tabs" id="tabs" aria-label="Categorie del menu">
       <a class="tab is-active" href="#antipasti" data-target="antipasti">Antipasti</a>
+      <a class="tab"           href="#crudo"     data-target="crudo">Il Crudo</a>
       <a class="tab"           href="#primi"     data-target="primi">Primi</a>
       <a class="tab"           href="#secondi"   data-target="secondi">Secondi</a>
       <a class="tab"           href="#dolci"     data-target="dolci">Dolci</a>
@@ -886,6 +903,7 @@ window.IPMenu = (function(){
 
   <nav class="side-nav" aria-label="Categorie del menu">
     <a class="side-link is-active" href="#antipasti" data-target="antipasti">Antipasti</a>
+    <a class="side-link" href="#crudo" data-target="crudo">Il Crudo</a>
     <a class="side-link" href="#primi" data-target="primi">Primi</a>
     <a class="side-link" href="#secondi" data-target="secondi">Secondi</a>
     <a class="side-link" href="#dolci" data-target="dolci">Dolci</a>
@@ -917,6 +935,20 @@ window.IPMenu = (function(){
     </section>
 
     <div class="photo-sep photo-sep--antipasti" aria-hidden="true" data-lazy></div>
+
+    <!-- ---------- IL CRUDO ---------- -->
+    <section id="crudo" class="category" data-cat="crudo" data-lazy aria-labelledby="t-crudo">
+      <div class="cat-head">
+        <h2 id="t-crudo" class="cat-title">Il Crudo</h2>
+        <svg class="cat-wave" viewBox="0 0 60 10" aria-hidden="true"><path d="M3 6 q7 -6 14 0 q7 6 14 0 q7 -6 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p class="cat-sub">Il mare al naturale:<br/>crudo, fresco, essenziale.</p>
+        <svg class="cat-doodle" viewBox="0 0 60 22" fill="none" aria-hidden="true"><path d="M2 12 q9 -8 16 0 M24 9 q8 -7 15 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="dish-list" data-cat="crudo"></div>
+      <script>IPMenu.render('crudo')</script>
+    </section>
+
+    <div class="photo-sep photo-sep--crudo" aria-hidden="true" data-lazy></div>
 
     <!-- ---------- PRIMI ---------- -->
     <section id="primi" class="category" data-cat="primi" data-lazy aria-labelledby="t-primi">
