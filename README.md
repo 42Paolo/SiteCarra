@@ -128,6 +128,7 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
 - **Accessibilità:** con menu o finestra recensioni aperti il resto della pagina è `inert`; Esc li chiude; il
   focus torna al pulsante di partenza; `prefers-reduced-motion` è rispettato.
 - **Google:** titoli e descrizioni unici, `canonical`, Open Graph/Twitter (con `image/og-image.jpg`), dati strutturati
-  JSON-LD in `index.html`, `sitemap.xml`, `robots.txt`. Se cambia l'indirizzo del sito, aggiornare questi file.
+  JSON-LD («Restaurant» scritto in `index.html`; «Menu» con tutti i piatti generato da `menu-data.js`, quindi sempre
+  aggiornato), `sitemap.xml`, `robots.txt`. Se cambia l'indirizzo del sito, aggiornare questi file.
 - **Pubblicazione:** GitHub Pages dal ramo `main`, cartella radice (repo `42Paolo/SiteCarra`). Il file vuoto
   `.nojekyll` dice a GitHub di pubblicare i file così come sono, senza elaborarli.

@@ -137,5 +137,26 @@ window.IPMenu = (function(){
     host.innerHTML = html;
   }
 
-  return { render: renderCategory };
+  /* dati per Google: l'elenco dei piatti (preso da menu-data.js, quindi sempre aggiornato) viene
+     aggiunto alla pagina come "Menu" strutturato. Niente da modificare a mano. */
+  function addSchema(){
+    var sections = Object.keys(MENU).map(function(cat){
+      return {
+        '@type': 'MenuSection',
+        name: CAT_LABEL[cat] || cat.charAt(0).toUpperCase() + cat.slice(1),
+        hasMenuItem: MENU[cat].map(function(d){
+          var item = { '@type': 'MenuItem', name: d.n };
+          if(d.d) item.description = d.d;
+          if(d.img) item.image = new URL(d.img, document.baseURI).href;
+          return item;
+        })
+      };
+    });
+    var tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'Menu', name:'Menu di In Piazza', inLanguage:'it', hasMenuSection:sections });
+    document.head.appendChild(tag);
+  }
+
+  return { render: renderCategory, addSchema: addSchema };
 })();

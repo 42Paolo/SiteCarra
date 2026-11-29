@@ -160,3 +160,6 @@
   window.addEventListener('resize', queue);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
 })();
+
+/* dati strutturati per Google: elenco dei piatti ricavato da js/menu-data.js */
+if(window.IPMenu && IPMenu.addSchema) IPMenu.addSchema();

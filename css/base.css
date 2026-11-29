@@ -455,6 +455,33 @@ body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
   font:600 12px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy);
 }
 
+/* ============================================================
+   PULSANTI tondi («Scopri il menu», «Dove siamo», «Come arrivare», «Chiamaci»)
+   Usati in chi-siamo.html e dove-siamo.html: definiti qui una volta sola.
+   ============================================================ */
+.dove-btn{
+  flex:1 1 0; position:relative;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:16px 14px; border-radius:999px;
+  font:600 11px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase;
+  transition:transform .15s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.dove-btn:active{ transform:scale(.965); }
+.dove-btn svg{ width:14px; height:14px; flex:none; }
+.dove-btn--solid{
+  background:var(--navy); color:#fff;
+  box-shadow:0 16px 28px -16px rgba(22,54,90,.55);
+}
+.dove-btn--solid:hover{ background:var(--navy-deep); }
+.dove-btn--ghost{
+  background:transparent; color:var(--navy);
+  border:1px solid rgba(29,70,112,.32);
+}
+.dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); }
+@media (max-width:340px){
+  .dove-btn{ font-size:9.5px; padding:14px 8px; gap:6px; }
+}
+
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto !important; }
   /* il menu è un'azione VOLONTARIA (tap): l'onda resta — solo un filo più rapida e sobria */
