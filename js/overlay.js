@@ -38,6 +38,13 @@
     });
   });
 
+  /* la finestra delle recensioni usa gli STESSI link dell'elenco SOCIAL qui sopra (per nome):
+     cambi l'indirizzo una volta sola, vale ovunque. */
+  document.querySelectorAll('.review-card[data-social]').forEach(function(a){
+    var sc = SOCIAL.filter(function(x){ return x.name === a.getAttribute('data-social'); })[0];
+    if(sc && sc.href) a.href = sc.href;
+  });
+
   /* due hamburger possono coesistere nel DOM (header mobile + barra
      desktop di index.html): solo uno è visibile per volta, entrambi
      aprono/chiudono lo stesso menu. */

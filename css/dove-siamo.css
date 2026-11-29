@@ -1,0 +1,180 @@
+/* ============================================================
+   IN PIAZZA — stili della pagina DOVE SIAMO (dove-siamo.html)
+   Gli stili condivisi (colori, logo, footer, menu a tendina) stanno in base.css.
+   Qui: la parte alta con la foto e l'onda, la scheda con indirizzo e orari,
+   i pulsanti (chiama / indicazioni) e la mappa.
+   ============================================================ */
+/* ============================================================
+   IN PIAZZA — pagina DOVE SIAMO
+   Stili condivisi (tokens, reset, .app, hamburger/logo, footer, overlay
+   menu, modal recensioni, breakpoint di crescita) sono in css/base.css.
+   Qui solo ciò che è specifico di questa pagina.
+   ============================================================ */
+
+/* Barra superiore compatta: hamburger + logo (stessa identità del sito) */
+.dove-topbar{
+  position:sticky; top:0; z-index:50;
+  height:var(--hero-cmp);
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
+  border-bottom:1px solid var(--line);
+}
+.dove-topbar .logo-mark{ --logo-h:38px; --logo-orn-op:0; }   /* barra compatta: solo scritte */
+
+/* sfondo pagina: colore crema uniforme, coerente con il resto del sito. */
+.app{ background-image:none; }
+
+/* ============================================================
+   HERO fotografico — foto reale (non illustrazione), non ancora quella
+   definitiva delle Caldine: per ora mostra Porto Venere, da cui la
+   famiglia è originaria (il ristorante è alle Caldine, Fiesole).
+   Scrim navy per leggibilità del testo in overlay.
+   ============================================================ */
+.dove-hero{
+  position:relative; overflow:hidden;
+  min-height:66vh;
+  display:flex; align-items:flex-end; justify-content:center;
+  padding:0 var(--pad) 46px;
+  background:#0f2338 url('../image/separatori/dv_7.webp') center 38% / cover no-repeat;
+}
+@media (max-width:767px){ .dove-hero{ background-image:url('../image/separatori/dv_7-1400.webp'); } }
+.dove-hero::before{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,
+    rgba(10,24,40,.06) 0%, rgba(10,24,40,.1) 34%,
+    rgba(9,22,38,.58) 70%, rgba(8,19,33,.9) 100%);
+}
+.dove-hero__in{ position:relative; z-index:1; text-align:center; }
+.dove-hero__eyebrow{
+  font:600 clamp(11px,3.2vw,13px)/1 var(--sans);
+  letter-spacing:.36em; text-transform:uppercase; color:#e9d3a1;
+  margin:0 0 14px;
+}
+.dove-hero__title{
+  font-family:var(--serif); font-style:italic; font-weight:600;
+  font-size:clamp(2.7rem,13vw,3.7rem); line-height:1; color:#fff;
+  margin:0; text-shadow:0 8px 34px rgba(0,0,0,.38);
+}
+.dove-hero__rule{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin:18px auto 14px; width:150px; color:rgba(255,255,255,.5);
+}
+.dove-hero__rule::before,.dove-hero__rule::after{
+  content:""; height:1px; flex:1 1 auto;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+}
+.dove-hero__rule span{ font-size:9px; color:#e9d3a1; }
+.dove-hero__sub{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(1rem,4.2vw,1.14rem); line-height:1.55; color:rgba(255,255,255,.94);
+  margin:0 auto; max-width:21em;
+}
+
+/* raccordo tra la foto e la pagina: rgb(8,20,32) -> rgb(248,244,240).
+   Interpolazione in OKLCH (non RGB): evita la fascia grigia "sporca" che
+   compare a metà quando si sfuma un blu scuro in un chiaro caldo in RGB
+   normale — con OKLCH la luminosità percepita cresce in modo lineare,
+   niente stacco visibile a occhio. */
+.dove-seam{
+  height:70px;
+  background:linear-gradient(180deg, rgb(8,20,32) 0%, rgb(248,244,240) 100%);            /* fallback */
+  background:linear-gradient(180deg in oklch, rgb(8,20,32) 0%, rgb(248,244,240) 100%);
+}
+
+/* ============================================================
+   SCHEDA INDIRIZZO — sotto la foto, sul crema del sito.
+   Editoriale, sobria: niente cornici — spazio, tipografia, un filo d'oro.
+   ============================================================ */
+.dove-card{ position:relative; text-align:center; padding:54px var(--pad) 10px; }
+.dove-card__pin{
+  width:22px; height:22px; margin:0 auto 20px; color:var(--gold-deep);
+}
+.dove-card__addr{
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(1.32rem,5.6vw,1.62rem); line-height:1.5; color:var(--navy);
+  margin:0;
+}
+.dove-card__rule{
+  width:42px; height:1px; margin:28px auto;
+  background:linear-gradient(90deg,transparent,var(--gold-line),transparent);
+}
+
+.dove-card__actions{
+  display:flex; gap:12px; justify-content:center;
+  max-width:340px; margin:0 auto;
+}
+.dove-btn{
+  flex:1 1 0; position:relative;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:16px 14px; border-radius:999px;
+  font:600 11px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase;
+  transition:transform .15s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.dove-btn:active{ transform:scale(.965); }
+.dove-btn svg{ width:14px; height:14px; flex:none; }
+.dove-btn--solid{
+  background:var(--navy); color:#fff;
+  box-shadow:0 16px 28px -16px rgba(22,54,90,.55);
+}
+.dove-btn--solid:hover{ background:var(--navy-deep); }
+.dove-btn--ghost{
+  background:transparent; color:var(--navy);
+  border:1px solid rgba(29,70,112,.32);
+}
+.dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); }
+
+/* ============================================================
+   CHIUSURA — rosa dei venti + citazione
+   ============================================================ */
+.dove-close{ position:relative; text-align:center; padding:52px var(--pad) 64px; }
+.dove-close__compass{ width:52px; height:52px; margin:0 auto 22px; color:var(--ink-soft); opacity:.6; }
+.dove__quote{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(.92rem,3.9vw,1.04rem); line-height:1.6; color:var(--ink);
+  margin:0 auto; max-width:24em;
+}
+
+/* ============================================================
+   ANIMAZIONI — ingresso soft all'apertura (fade + salita), come il menu.
+   Solo transform/opacity => leggere e fluide anche su cellulare.
+   ============================================================ */
+@keyframes dove-rise{
+  from{ opacity:0; transform:translateY(26px); }
+  to{   opacity:1; transform:translateY(0); }
+}
+@keyframes dove-fade{
+  from{ opacity:0; }
+  to{   opacity:1; }
+}
+@keyframes dove-float{
+  0%,100%{ transform:translateY(0); }
+  50%{     transform:translateY(-5px); }
+}
+.dove-hero__in{ animation:dove-rise .9s var(--ease) both .15s; }
+.dove-card__pin,.dove-card__addr,.dove-card__rule,.dove-card__actions{ animation:dove-rise .8s var(--ease) both .1s; }
+.dove-close{ animation:dove-fade 1.1s ease both .1s; }
+/* leggero galleggiamento continuo del segnaposto */
+.dove-card__pin{ animation-name:dove-float, dove-rise; animation-duration:3.6s,.8s; animation-iteration-count:infinite,1; animation-timing-function:ease-in-out,var(--ease); animation-delay:1.2s,.1s; animation-fill-mode:both,both; }
+
+@media (prefers-reduced-motion: reduce){
+  .dove-hero__in,.dove-card__pin,.dove-card__addr,.dove-card__rule,.dove-card__actions,.dove-close{ animation:none !important; }
+}
+
+@media (max-width:340px){
+  .dove-btn{ font-size:9.5px; padding:14px 8px; gap:6px; }
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET (≥768px) & DESKTOP (≥1024px)
+   La versione mobile qui sopra (senza media query) resta invariata.
+   Il contenitore si allarga (--app-max/--wide-pad: vedi css/base.css).
+   Questa pagina usa già solo foto reali (niente illustrazioni a china),
+   quindi basta ancorare il testo/i pulsanti tramite --wide-pad.
+   ============================================================ */
+@media (min-width:1024px){
+  .dove-hero,
+  .dove-card,
+  .dove-close{
+    padding-left:var(--wide-pad); padding-right:var(--wide-pad);
+  }
+}

@@ -1,94 +1,133 @@
-# In Piazza — cucina di mare 🐟
+# In Piazza — il sito 🐟
 
-Sito **responsive** (mobile, tablet e desktop) per il ristorante di pesce *In Piazza*, alle Caldine (Fiesole) — la famiglia è originaria di Porto Venere, da cui arriva la tradizione marinara in cucina.
+Sito del ristorante *In Piazza · Café del Mar* (Caldine, Fiesole). Online su
+**https://42paolo.github.io/SiteCarra/**
 
-Tre pagine, ciascuna un file HTML autonomo: **`index.html`** (menu), **`dove-siamo.html`** (indirizzo/contatti), **`chi-siamo.html`** (storia e filosofia). Lo stile e il comportamento condivisi da tutte e tre vivono in due file esterni; ogni pagina aggiunge solo il proprio `<style>`/`<script>` specifico. Nessuna dipendenza, nessun build — solo HTML/CSS/JS.
+Sono tre pagine fatte a mano, senza programmi da installare: si modifica un file, si salva,
+si controlla, si pubblica.
 
-## Struttura del progetto
+---
 
-```
-index.html          menu (Antipasti · Il Crudo · Primi · Secondi · Dolci)
-dove-siamo.html      indirizzo, mappa, contatti
-chi-siamo.html       storia, ambiente, team, filosofia
+## 1. Voglio cambiare… → dove vado
 
-css/
-  base.css           condiviso da tutte le pagine: design tokens, reset,
-                      guscio ".app", hamburger/logo, footer, overlay menu,
-                      modal recensioni, breakpoint di crescita del layout
+| Voglio cambiare | Apro questo file | Come faccio |
+|---|---|---|
+| **Nome, descrizione o foto di un piatto**, aggiungere o togliere un piatto | `js/menu-data.js` | Ogni piatto è una riga. In cima al file ci sono le istruzioni. |
+| **Preparare la foto di un piatto nuovo** | `strumenti/prepara-foto.py` | Vedi «Foto di un piatto» qui sotto. |
+| **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Ogni sezione ha un titolo in commento. |
+| **Indirizzo, telefono, orari** | `dove-siamo.html` (scheda) e il footer di `index.html` e `chi-siamo.html` | Cerca la vecchia scritta in tutti i file (Cmd+Maiusc+F): compare in più posti. |
+| **Link Facebook / Tripadvisor / Google** | `js/overlay.js` (elenco `SOCIAL`) | Cambia solo l'indirizzo tra virgolette. |
+| **Il logo** | `image/logo/` | Sostituisci `logo-lettering.webp` (scritte) e `logo-ornaments.webp` (stella) con file della stessa forma. |
+| **Colori e caratteri** | `css/base.css`, in cima (`:root`) | I colori hanno un nome (`--navy`, `--gold`…): cambia il valore. |
+| **Titolo e descrizione su Google** | l'inizio (`<head>`) di ogni pagina | Righe `<title>` e `<meta name="description">`. |
+| **Sfondi disegnati e foto di Porto Venere tra i piatti** | cartelle `image/sfondi/` e `image/separatori/` | Sono usati da `css/menu.css`. Meglio tenere stessa forma e nome. |
 
-js/
-  overlay.js         condiviso da tutte le pagine: hamburger + menu overlay
-                      + modal recensioni (Google/Tripadvisor)
+---
 
-image/
-  logo/              logo-lettering.webp + logo-ornaments.webp: il logo UNICO
-                      del sito (vedi "Logo" sotto)
-  piatti/            foto dei piatti con sfondo trasparente (900x900, webp)
-  sfondi/            illustrazioni a china di sfondo (solo mobile/tablet:
-                      su desktop lasciano il posto a un colore neutro);
-                      overlay-porto-venere.webp = panorama del menu a tendina
-  separatori/        foto panoramiche reali usate come separatori/hero
-```
+## 2. Foto di un piatto (3 passi)
 
-Ogni pagina ha poi un proprio `<style>` e `<script>` inline per ciò che le è specifico (griglia piatti e scroll-spy in `index.html`, reveal-on-scroll in `chi-siamo.html`, ecc.). Se cambi un colore, un font o il comportamento del menu overlay, modifica **una sola volta** in `css/base.css` / `js/overlay.js`: si applica automaticamente a tutte e tre le pagine.
+1. **Prepara** la foto (PNG con sfondo trasparente) dal Terminale, nella cartella del progetto:
+   ```bash
+   python3 strumenti/prepara-foto.py ~/Desktop/branzino.png branzino
+   ```
+   Crea da sola le due misure che servono (`branzino.webp` e `branzino-450.webp`) in `image/piatti/`.
+2. **Collegala** al piatto in `js/menu-data.js`: nella riga del piatto metti `img:"image/piatti/branzino.webp"`.
+3. **Foto vecchia?** Dai alla nuova un **nome nuovo** (così i telefoni non tengono la vecchia) e sposta la vecchia nella cartella `foto-vecchie/` (non va online).
 
-## Logo
+Se manca Pillow: `pip3 install pillow`.
 
-Il logo ("In Piazza · Café del Mar" + stella) è definito **una volta sola**, in `css/base.css` (`.logo-mark`). Ogni pagina contiene solo il segnaposto `<div class="logo-mark" role="img" aria-label="…"></div>` (header, barre in alto, menu a tendina): niente copie del disegno da tenere allineate.
+---
 
-- **Cambiare il logo ovunque:** sostituisci `image/logo/logo-lettering.webp` (scritte) e `image/logo/logo-ornaments.webp` (stella/abbellimenti) mantenendo proporzioni e posizione, oppure modifica la regola `.logo-mark` in `css/base.css`.
-- **Dimensione per contesto:** variabile `--logo-h` (es. 120px→38px nell'header che collassa, 92px nel menu a tendina). `--logo-orn-op` regola gli abbellimenti: 1 visibili, 0 nascosti, `calc(...)` animati dallo scroll.
-
-## Aggiornamenti e cache del browser
-
-GitHub Pages fa tenere ai browser i file per ~10 minuti. Per evitare che dopo una modifica un visitatore veda l'HTML nuovo con il CSS/JS vecchio (es. logo sparito), le pagine richiamano `css/base.css?v=…` e `js/overlay.js?v=…`: **quando modifichi `css/base.css` o `js/overlay.js`, cambia il numero `v=` in tutte e tre le pagine** (basta un nuovo valore, es. la data).
-
-## Note tecniche (ottimizzazione e accessibilità)
-
-- **Immagini dei piatti:** ogni foto esiste in due misure, `nome.webp` (900 px) e `nome-450.webp` (450 px); l'HTML usa `srcset`/`sizes`, quindi il telefono scarica la versione piccola. Aggiungendo un piatto, esporta entrambe le misure con questa convenzione di nome. I separatori panoramici hanno una variante `*-1400.webp` per il mobile.
-- **Sfondi a caricamento differito:** gli elementi con `data-lazy` ricevono lo sfondo solo quando servono (classe `.is-loaded`, via IntersectionObserver); lo sfondo del menu mobile si carica a pagina finita o quando l'utente tocca l'hamburger.
-- **Menu in `index.html`:** i dati dei piatti sono resi in ordine da `window.IPMenu.render('antipasti'|'crudo'|'primi'|'secondi'|'dolci')` (uno script dopo ogni `.dish-list`), così la pagina non si sposta mentre carica.
-- **Menu a tendina e navigazione tra pagine:** cliccando una voce che porta in un'altra pagina, `js/overlay.js` salva un segnale in `sessionStorage` (`ip-menu-return`); la nuova pagina nasce con il menu già aperto (`body.menu-open.menu-instant`) e l'onda si ritira subito, così l'animazione è continua. La voce della pagina corrente ha `aria-current="page"` ed è quella che porta la "targa" dorata.
-- **Accessibilità:** mentre menu o finestra recensioni sono aperti il resto della pagina è `inert`; Esc chiude prima la finestra, poi il menu; il focus torna al pulsante che li ha aperti.
-- **SEO:** `sitemap.xml`, `robots.txt`, titoli/descrizioni unici, canonical, Open Graph e dati strutturati (JSON-LD). Se cambia l'indirizzo del sito, aggiornare questi file.
-
-## Come vedere il risultato
-
-Serve un server locale (i moduli CSS/JS esterni non si caricano da `file://`):
+## 3. Prima di pubblicare
 
 ```bash
-python3 -m http.server 8080      # dalla cartella del progetto
-# poi apri http://localhost:8080
+python3 strumenti/controlla-sito.py       # controlla foto mancanti, testi dimenticati, parti non uguali
+python3 strumenti/aggiorna-versione.py    # solo se hai toccato file dentro css/ o js/ (anche menu-data.js)
 ```
 
-## Responsive
+Il controllo ti dice in italiano cosa non va. Se alla fine c'è scritto «nessun errore ✔» sei a posto.
 
-- **Mobile** (< 768px): layout "vecchio stile" a due colonne indipendenti sfalsate (masonry), pensato e calibrato per lo schermo del telefono.
-- **Tablet** (768–1023px): stesso linguaggio visivo, ma piatto e titolo vengono riallineati riga per riga (niente più deriva indipendente tra le colonne, che a piatti più grandi confonderebbe l'abbinamento).
-- **Desktop** (≥ 1024px, solo `index.html`): sidebar di navigazione fissa al posto delle tab in alto, un piatto per schermata intera, foto a bordo pagina alternata a destra/sinistra. Le altre due pagine (`dove-siamo.html`, `chi-siamo.html`) restano su un impianto più semplice — il contenitore si allarga e i testi restano ancorati a una larghezza comoda da leggere (~1080px), senza sidebar.
+**Pubblicare** (da VS Code, scheda *Source Control*):
+1. Seleziona **solo i file che hai cambiato tu** (le foto nuove comprese). Le cartelle di lavoro come
+   `FOTO MENU COMPLETO CARRA`, i PDF e le immagini `ChatGPT…` **non** vanno online.
+2. Scrivi un messaggio breve (es. «Nuova foto del branzino»), poi **Commit** e **Sync / Push**.
+3. Dopo circa un minuto è online. Sul telefono/computer ricarica forzando (Cmd+Maiusc+R).
 
-In ogni caso: **la versione mobile non viene mai alterata** dalle regole responsive — sono tutte dentro `@media (min-width: …)`, quindi sotto i rispettivi breakpoint il sito è identico a come è stato disegnato in origine.
+**Vedere il sito sul proprio computer prima di pubblicare:**
+```bash
+python3 -m http.server 8080      # poi apri http://localhost:8080
+```
+(Per fermarlo: Ctrl+C nel Terminale.)
 
-## Funzionalità
+---
 
-- **Header sticky che collassa** (solo `index.html`): hero espanso → barra compatta scorrendo, sfondo che cambia tinta con la categoria attiva.
-- **Tab bar / sidebar con scroll-spy**: la voce attiva si aggiorna da sola scorrendo il menu.
-- **Layout piatti a zig-zag**: piatto e testo alternati a specchio, con divisori a onde o foto ogni 5 piatti.
-- **Overlay menu** a tutto schermo (hamburger) con tenda d'onda animata, e **modal recensioni** (Google/Tripadvisor) con vetro smerigliato — entrambi supportano `prefers-reduced-motion`.
+## 4. Poche regole d'oro
 
-## Inserire le foto reali (placeholder attuali)
+- **Se la pagina del menu diventa vuota** dopo una modifica a `js/menu-data.js`: quasi sempre manca o c'è una virgola/virgoletta di troppo nella riga appena toccata. Controlla anche la finestra Console del browser (F12): dice la riga.
+- **Menu a tendina e footer sono ripetuti** in più pagine (sono identici): se ne cambi uno, cambialo in tutte. `controlla-sito.py` ti avvisa se si disallineano.
+- **Mai rinominare o cancellare cartelle** (`image`, `css`, `js`, `fonts`): le pagine le cercano con quei nomi.
+- **Prezzi:** nel sito non compaiono, scelta voluta.
 
-| Elemento | Dove | Pagina |
-|---|---|---|
-| Foto piatto | `.plate` (dentro `.plate-block`) | `index.html` — genera i placeholder via JS, cerca `plateHTML()` |
-| Foto sala/team/locale | `.ph` (placeholder con icona macchina fotografica) | `chi-siamo.html` |
+---
 
-Le foto vere già inserite (hero, separatori panoramici) sono in `image/separatori/`; gli sfondi illustrati (solo mobile/tablet) sono in `image/sfondi/`.
+## 5. Com'è fatta la cartella
 
-## Deploy su GitHub Pages
+```
+index.html            la pagina del MENU (Antipasti · Il Crudo · Primi · Secondi · Dolci)
+chi-siamo.html        la storia del locale
+dove-siamo.html       indirizzo, orari, mappa, chiamata
 
-Il repo è già su GitHub (`42Paolo/SiteCarra`). Dopo il primo push:
+js/
+  menu-data.js        ★ I PIATTI (nomi, descrizioni, foto): il file che si tocca di più
+  menu-render.js      disegna i piatti e i divisori partendo da menu-data.js (di solito non si tocca)
+  menu.js             comportamento della pagina menu: header che si restringe, schede, apparizioni
+  overlay.js          menu a tendina, finestra recensioni e link social (tutte le pagine)
+  chi-siamo.js        apparizione dolce delle sezioni di «Chi siamo»
 
-1. GitHub → **Settings → Pages**
-2. *Source*: `Deploy from a branch` → branch `main` / cartella `/ (root)`
-3. Online su `https://42paolo.github.io/SiteCarra/`
+css/
+  base.css            colori, caratteri, logo, footer, menu a tendina (tutte le pagine)
+  menu.css            aspetto della pagina menu
+  chi-siamo.css       aspetto di «Chi siamo»
+  dove-siamo.css      aspetto di «Dove siamo»
+
+fonts/                i caratteri del sito (Playfair Display, Inter, Cormorant Garamond)
+image/
+  piatti/             foto dei piatti (due misure: nome.webp e nome-450.webp)
+  sfondi/             disegni a china sullo sfondo (solo telefono e tablet)
+  separatori/         foto di Porto Venere tra i piatti e in cima alle pagine
+  logo/               logo del sito (scritte + stella)
+  og-image.jpg        anteprima quando il sito si condivide su WhatsApp/Facebook
+
+strumenti/            piccoli programmi di aiuto (foto, controllo, versione)
+foto-vecchie/         archivio locale delle foto sostituite (NON va online)
+sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per Google e le schede del browser
+```
+
+---
+
+## 6. Per chi vuole approfondire (note tecniche)
+
+- **Il menu è guidato dai dati:** `js/menu-data.js` → `js/menu-render.js` costruisce blocchi da 5 piatti
+  con foto e testo alternati a specchio e, tra un blocco e l'altro, un divisorio (foto o onda).
+  Le impostazioni dei divisori (`INLINE_PHOTO`, `INLINE_PHOTO_AT`, `BLOCK_SIZES`…) sono in cima a `menu-render.js`.
+  Ogni categoria in `index.html` ha un `<div class="dish-list">` seguito da `IPMenu.render('…')`:
+  i piatti compaiono mentre la pagina viene letta, quindi niente salti di layout.
+- **Layout:** telefono (< 768px) a due colonne sfalsate; tablet (768–1023px) piatto e titolo allineati a righe;
+  desktop (≥ 1024px) un piatto per schermata con barra laterale. Le regole per tablet e desktop sono tutte in
+  `@media (min-width…)`, quindi il telefono non cambia.
+- **Immagini:** i piatti hanno `srcset` (450 px / 900 px) e `loading="lazy"`; la prima foto visibile è
+  precaricata. Gli sfondi e i divisori con `data-lazy` si caricano solo quando stanno per servire
+  (classe `.is-loaded`, `css/base.css`).
+- **Caratteri:** serviti dal sito stesso (`fonts/`, definiti in cima a `css/base.css`): nessuna chiamata a Google
+  Fonts, più veloce e senza coinvolgere servizi esterni.
+- **Cache:** GitHub Pages fa tenere i file ai browser per ~10 minuti. Per questo css/js sono richiamati con
+  `?v=numero`; `strumenti/aggiorna-versione.py` cambia il numero in tutte le pagine.
+- **Menu a tendina tra pagine:** cliccando una voce che porta in un'altra pagina, `overlay.js` salva un segnale in
+  `sessionStorage` (`ip-menu-return`); la pagina nuova nasce con il menu già aperto e l'onda si ritira, così
+  l'animazione è continua.
+- **Accessibilità:** con menu o finestra recensioni aperti il resto della pagina è `inert`; Esc li chiude; il
+  focus torna al pulsante di partenza; `prefers-reduced-motion` è rispettato.
+- **Google:** titoli e descrizioni unici, `canonical`, Open Graph/Twitter (con `image/og-image.jpg`), dati strutturati
+  JSON-LD in `index.html`, `sitemap.xml`, `robots.txt`. Se cambia l'indirizzo del sito, aggiornare questi file.
+- **Pubblicazione:** GitHub Pages dal ramo `main`, cartella radice (repo `42Paolo/SiteCarra`). Il file vuoto
+  `.nojekyll` dice a GitHub di pubblicare i file così come sono, senza elaborarli.

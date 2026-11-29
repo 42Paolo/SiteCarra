@@ -1,0 +1,81 @@
+/* ============================================================
+   IL MENU — QUI SI CAMBIANO I PIATTI
+
+   Ogni piatto è una riga fatta così:
+       { n:"Nome del piatto", d:"Descrizione (facoltativa).", img:"image/piatti/nome-foto.webp" },
+
+     n    = il nome (serve sempre)
+     d    = ingredienti o note sotto il nome. Se non servono, cancella tutto  d:"…",
+     img  = la foto. Se la foto non c'è ancora, cancella  img:"…"  e il sito
+            mostra il cerchio vuoto "Foto piatto" (si può aggiungere dopo).
+
+   Da ricordare:
+     • Ogni riga finisce con una virgola, TRANNE l'ultima di ogni elenco.
+     • Le virgolette sono quelle dritte "così", mai quelle curve.
+     • L'ordine delle righe è l'ordine sul sito. I divisori (onde o foto) si
+       mettono da soli ogni 5 piatti circa: non c'è niente da spostare.
+     • Per spostare un piatto in un'altra categoria: taglia la riga e
+       incollala nell'altro elenco.
+     • premium:true = piatto "in evidenza" (grande, con lo sfondo dedicato).
+       Compare sempre in fondo alla sua categoria.
+     • Le foto nuove si preparano con lo strumento descritto nel README.
+
+   Finito? Salva e ricarica la pagina (Cmd+Maiusc+R) per controllare.
+   ============================================================ */
+
+window.IP_MENU = {
+  antipasti: [
+    { n:"Covaccino stracchino e pesto di Portovenere", img:"image/piatti/covaccino-pesto.webp" },
+    { n:"Frittelle di gianchetti", img:"image/piatti/frittelle-gianchetti.webp" },
+    { n:"Muscoli ripieni", d:"Antica ricetta di Portovenere.", img:"image/piatti/muscoli-ripieni.webp" },
+    { n:"Impepata di cozze" },
+    { n:"Panure di Scampi", img:"image/piatti/panure-scampi.webp" },
+    { n:"Spadellata di mare per 2 persone", d:"Cozze, vongole veraci, calamari, scampi, mazzancolle, gamberi, cicale.", img:"image/piatti/spadellata-di-mare-argento.webp" },
+    { n:"Polpo alla ligure", d:"Polpo, patate, fagiolini al vapore, olive taggiasche, pesto di Portovenere.", img:"image/piatti/polpo-ligure.webp" },
+    { n:"Svaporata di mare caldo", d:"Calamari e mazzancolle su letto di verdure.", img:"image/piatti/svaporata-di-mare.webp" },
+    { n:"Acciughe di Monterosso", d:"Impanate e fritte su letto all'Isolana.", img:"image/piatti/acciughe-monterosso.webp" },
+    { n:"Gran Catalana di crostacei", d:"Con la sua maionese alla curcuma.", premium:true, img:"image/piatti/gran-catalana.webp" }
+  ],
+  crudo: [
+    { n:"Ostriche del Golfo dei Poeti", img:"image/piatti/ostriche-golfo-dei-poeti.webp" },
+    { n:"Gambero Rosso di Mazara del Vallo", img:"image/piatti/gambero-rosso.webp" },
+    { n:"Gambero Rosa", img:"image/piatti/gambero-rosa.webp" },
+    { n:"Scampi", img:"image/piatti/scampi.webp" },
+    { n:"Mazzancolle" },
+    { n:"Tartare di Tonno e Frutti di Bosco" },
+    { n:"Tartare di Scampi e Frutti di Bosco" },
+    { n:"Plateau di Gambero Rosso e Scampi", d:"Con sorbetto alla mela e fragole.", img:"image/piatti/plateau-gambero-scampi.webp" },
+    { n:"Gran Plateau", d:"Tartare di tonno, gambero rosso, gambero rosa, scampi, mazzancolle.", img:"image/piatti/gran-plateau.webp" },
+    { n:"Plateau Royale Double x2", d:"Per gli amanti della tradizione.", premium:true, img:"image/piatti/plateau-royale-2.webp" }
+  ],
+  primi: [
+    { n:"Linguine Vongole veraci e Bottarga", d:"Bottarga tagliata a coltello.", img:"image/piatti/linguine-vongole.webp" },
+    { n:"Paccheri alla Triglia di scoglio" },
+    { n:"Paccheri Tonno fresco e Pomodorini", d:"Su tartare di tonno crudo." },
+    { n:"Ravioli Pesce spada e Agrumi", d:"Con calamari, bottarga e pomodorini." },
+    { n:"Pansotti Capesante e Gambero Rosa", d:"Su tartare di gambero rosa e basilico.", img:"image/piatti/pansotti-gambero-rosa.webp" },
+    { n:"Gnocchi alla Bati", d:"Scampi e curry con flambè d'Armagnac." },
+    { n:"Caciucco", d:"Su ordinazione.", img:"image/piatti/caciucco.webp" },
+    { n:"Linguine ai Muscoli", img:"image/piatti/linguine-muscoli.webp" },
+    { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto.webp" },
+    { n:"Trofie al Pesto di Portovenere" },
+    { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone." }
+  ],
+  secondi: [
+    { n:"Gran Frittura Ligure", d:"Stecco di cozze, acciughe di Monterosso impanate, sarde, acciughe, triglie, San Pietro, calamari, gamberi, patate fritte.", img:"image/piatti/frittura-ligure.webp" },
+    { n:"Gran Grigliata di Pescato", d:"Tonno, gambero rosa, mazzancola, calamari su letto di verdure.", img:"image/piatti/gran-grigliata.webp" },
+    { n:"Grigliata di Calamari", img:"image/piatti/grigliata-calamari.webp" },
+    { n:"Grigliata di Mazzancolle", img:"image/piatti/mazzancolle-grigliata.webp" },
+    { n:"Tagliata di Tonno alla Ligure", img:"image/piatti/tagliata-tonno.webp" },
+    { n:"Polpo alla Diavola" },
+    { n:"Orata", d:"In base al pescato.", img:"image/piatti/pesce-al-forno.webp" },
+    { n:"Branzino", img:"image/piatti/branzino.webp" }
+  ],
+  dolci: [
+    { n:"Sorbetto Limone / Mela / Mandarino" },
+    { n:"Crema Catalana flambè" },
+    { n:"Flan al Cioccolato con cuore caldo", img:"image/piatti/tortino-cioccolato-3.webp" },
+    { n:"Gelato alla Crema dei Medici con frutti di bosco freschi" },
+    { n:"Dolci del giorno" }
+  ]
+};

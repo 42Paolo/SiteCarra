@@ -1,203 +1,52 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<!-- ============================================================
+  PAGINA CHI SIAMO — com'è fatta (guida completa: README.md)
+  • I testi sono qui sotto: ogni sezione ha un titolo in commento (01 LA NOSTRA STORIA, 02 L'AMBIENTE…).
+    Cerca la frase con Cmd+F e cambiala.
+  • FOTO VERE: ora ci sono riquadri con la macchina fotografica (classe  ph ). Per mettere una foto:
+    dentro il riquadro, al posto del blocco  <span class="ph__in"> … </span>  scrivi
+        <img src="image/nome-foto.webp" alt="breve descrizione della foto" loading="lazy" />
+    e dal riquadro togli  role="img"  e  aria-label="…" . La foto riempie il riquadro da sola.
+  • L'aspetto è in  css/chi-siamo.css  (e css/base.css per le parti uguali in tutto il sito).
+  • Il menu a tendina e il footer sono ripetuti nelle altre pagine: se li cambi, cambiali uguali ovunque.
+============================================================ -->
 <meta charset="UTF-8" />
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1d4670" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole), con radici a Porto Venere. La nostra storia, l'ambiente, le persone e la filosofia dietro ogni piatto." />
 <title>In Piazza · Chi siamo</title>
 
 <link rel="canonical" href="https://42paolo.github.io/SiteCarra/chi-siamo.html" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="In Piazza" />
 <meta property="og:title" content="In Piazza · Chi siamo" />
 <meta property="og:description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole), con radici a Porto Venere. La nostra storia, l'ambiente, le persone e la filosofia dietro ogni piatto." />
 <meta property="og:url" content="https://42paolo.github.io/SiteCarra/chi-siamo.html" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://42paolo.github.io/SiteCarra/image/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="In Piazza Café del Mar — logo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://42paolo.github.io/SiteCarra/image/og-image.jpg" />
 
 <!-- risorse critiche della prima schermata: richieste subito, con priorità alta -->
 <link rel="preload" as="image" href="image/separatori/dv_4-1400.webp" media="(max-width: 767.98px)" fetchpriority="high" />
 <link rel="preload" as="image" href="image/separatori/dv_4.webp" media="(min-width: 768px)" fetchpriority="high" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@300;400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/base.css?v=20261128a" />
-
-<style>
-/* ============================================================
-   IN PIAZZA — pagina CHI SIAMO
-   Stili condivisi (tokens, reset, .app, hamburger/logo, footer, overlay
-   menu, modal recensioni, breakpoint di crescita) sono in css/base.css.
-   Qui solo ciò che è specifico di questa pagina.
-   ============================================================ */
-.page-topbar{
-  position:sticky; top:0; z-index:50;
-  height:var(--hero-cmp);
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
-  border-bottom:1px solid var(--line);
-}
-.page-topbar .logo-mark{ --logo-h:38px; --logo-orn-op:0; }   /* barra compatta: solo scritte */
-
-/* ---------- HERO fotografico ---------- */
-.chi-hero{
-  position:relative; overflow:hidden;
-  min-height:60vh;
-  display:flex; align-items:flex-end; justify-content:center;
-  padding:0 var(--pad) 44px;
-  background:#0f2338 url('image/separatori/dv_4.webp') center 42% / cover no-repeat;
-}
-@media (max-width:767px){ .chi-hero{ background-image:url('image/separatori/dv_4-1400.webp'); } }
-.chi-hero::before{
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,
-    rgba(10,24,40,.08) 0%, rgba(10,24,40,.12) 34%,
-    rgba(9,22,38,.58) 70%, rgba(8,19,33,.9) 100%);
-}
-.chi-hero__in{ position:relative; z-index:1; text-align:center; }
-.chi-hero__eyebrow{
-  font:600 clamp(11px,3.2vw,13px)/1 var(--sans);
-  letter-spacing:.36em; text-transform:uppercase; color:#e9d3a1;
-  margin:0 0 14px;
-}
-.chi-hero__title{
-  font-family:var(--serif); font-style:italic; font-weight:600;
-  font-size:clamp(2.7rem,13vw,3.7rem); line-height:1; color:#fff;
-  margin:0; text-shadow:0 8px 34px rgba(0,0,0,.38);
-}
-.chi-hero__rule{
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  margin:18px auto 14px; width:150px; color:rgba(255,255,255,.5);
-}
-.chi-hero__rule::before,.chi-hero__rule::after{
-  content:""; height:1px; flex:1 1 auto;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-}
-.chi-hero__rule span{ font-size:9px; color:#e9d3a1; }
-.chi-hero__sub{
-  font-family:var(--serif); font-style:italic; font-weight:400;
-  font-size:clamp(1rem,4.2vw,1.14rem); line-height:1.55; color:rgba(255,255,255,.94);
-  margin:0 auto; max-width:22em;
-}
-
-/* raccordo foto -> pagina: rgb(8,20,32) -> rgb(248,244,240), interpolato in
-   OKLCH per evitare la fascia grigia "sporca" di un fade scuro->chiaro in RGB. */
-.chi-seam{
-  height:70px;
-  background:linear-gradient(180deg, rgb(8,20,32) 0%, rgb(248,244,240) 100%);
-  background:linear-gradient(180deg in oklch, rgb(8,20,32) 0%, rgb(248,244,240) 100%);
-}
-
-/* ---------- sezioni editoriali ---------- */
-.chi-sec{ position:relative; padding:56px var(--pad); }
-.chi-eyebrow{
-  display:flex; align-items:center; justify-content:center; gap:12px;
-  font:600 11px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase;
-  color:var(--gold-deep); margin:0 0 16px;
-}
-.chi-eyebrow::before,.chi-eyebrow::after{ content:""; width:22px; height:1px; background:var(--gold-line); }
-.chi-h2{
-  font-family:var(--serif); font-style:italic; font-weight:500;
-  font-size:clamp(1.9rem,8.4vw,2.5rem); line-height:1.16; color:var(--navy);
-  margin:0 0 22px; text-align:center;
-}
-.chi-lead{ font-size:14.5px; font-weight:300; line-height:1.75; color:var(--ink); margin:0; }
-.chi-lead + .chi-lead{ margin-top:14px; }
-
-/* ---------- placeholder foto — sobrio, senza cornici vistose ---------- */
-.ph{
-  position:relative; width:100%; margin-top:30px;
-  background:linear-gradient(155deg, #f2ede5, #e8e1d4);
-  border:1px solid rgba(29,70,112,.1);
-  display:grid; place-items:center; overflow:hidden;
-}
-.ph__in{ display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink-soft); }
-.ph__in svg{ width:30px; height:30px; opacity:.5; }
-.ph__in span{ font:600 9.5px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; text-align:center; padding:0 20px; }
-.ph--portrait{ aspect-ratio:3/4; }
-.ph--landscape{ aspect-ratio:16/10; }
-.ph--square{ aspect-ratio:1/1; }
-
-/* ---------- pilastri filosofia ---------- */
-.chi-pillars{ margin-top:6px; }
-.chi-pillar{ position:relative; padding:22px 0; border-top:1px solid var(--line); display:flex; gap:16px; align-items:flex-start; }
-.chi-pillar:last-child{ border-bottom:1px solid var(--line); }
-.chi-pillar__ico{ flex:none; width:30px; height:30px; color:var(--gold-line); margin-top:2px; }
-.chi-pillar__ico svg{ width:100%; height:100%; }
-.chi-pillar__t{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.28rem; color:var(--navy); margin:0 0 5px; }
-.chi-pillar__d{ font-size:13.5px; font-weight:300; line-height:1.6; color:var(--ink); margin:0; }
-
-/* ---------- citazione full-bleed ---------- */
-.chi-pull{ position:relative; padding:72px var(--pad); text-align:center; background:var(--navy); color:#fff; overflow:hidden; }
-.chi-pull::before{
-  content:"\201C"; position:absolute; top:10px; left:50%; transform:translateX(-50%);
-  font-family:var(--serif); font-size:112px; line-height:1; color:rgba(233,211,161,.25);
-}
-.chi-pull__q{ position:relative; font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.34rem,6.4vw,1.82rem); line-height:1.42; margin:0 auto; max-width:15.5em; }
-.chi-pull__a{ position:relative; display:block; margin-top:20px; font:600 10px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:#e9d3a1; }
-
-/* ---------- galleria ---------- */
-.chi-gallery{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.chi-gallery .ph{ margin-top:0; }
-.chi-gallery .ph--span{ grid-column:1 / -1; }
-
-/* ---------- CTA finale ---------- */
-.chi-cta{ padding:58px var(--pad) 8px; text-align:center; }
-.chi-cta .chi-h2{ margin-bottom:10px; }
-.chi-cta__sub{ font-size:14px; font-weight:300; color:var(--ink); margin:0 0 30px; }
-.chi-cta__actions{ display:flex; gap:12px; max-width:340px; margin:0 auto; }
-.dove-btn{
-  flex:1 1 0; position:relative;
-  display:flex; align-items:center; justify-content:center; gap:9px;
-  padding:16px 14px; border-radius:999px;
-  font:600 11px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase;
-  transition:transform .15s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
-}
-.dove-btn:active{ transform:scale(.965); }
-.dove-btn svg{ width:14px; height:14px; flex:none; }
-.dove-btn--solid{ background:var(--navy); color:#fff; box-shadow:0 16px 28px -16px rgba(22,54,90,.55); }
-.dove-btn--solid:hover{ background:var(--navy-deep); }
-.dove-btn--ghost{ background:transparent; color:var(--navy); border:1px solid rgba(29,70,112,.32); }
-.dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); }
-
-/* ---------- animazioni ingresso (fade + salita) — solo al primo viewport ---------- */
-@keyframes chi-rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
-.chi-hero__in{ animation:chi-rise .9s var(--ease) both .15s; }
-/* arrivo dal menu: la scena è già pronta sotto l'onda, che si ritira da sola (niente dissolvenza in contemporanea) */
-.from-menu .chi-hero__in{ animation:none; }
-
-/* ---------- reveal on scroll (sezioni sotto la piega) ---------- */
-.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-.js .reveal.in-view{ opacity:1; transform:none; }
-
-@media (prefers-reduced-motion: reduce){
-  .chi-hero__in{ animation:none !important; }
-  .js .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
-}
-
-@media (max-width:340px){
-  .dove-btn{ font-size:9.5px; padding:14px 8px; gap:6px; }
-}
-
-/* ============================================================
-   RESPONSIVE — TABLET (≥768px) & DESKTOP (≥1024px)
-   La versione mobile qui sopra (senza media query) resta invariata.
-   Il contenitore si allarga (--app-max/--wide-pad: vedi css/base.css).
-   Questa pagina usa già solo foto reali (niente illustrazioni a china),
-   quindi basta ancorare i testi tramite --wide-pad.
-   ============================================================ */
-@media (min-width:1024px){
-  .chi-hero,
-  .chi-sec,
-  .chi-cta{
-    padding-left:var(--wide-pad); padding-right:var(--wide-pad);
-  }
-}
-</style>
+<!-- caratteri: serviti da /fonts (niente Google Fonts). Si caricano subito quelli della prima schermata -->
+<link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/base.css?v=20261130a" />
+<link rel="stylesheet" href="css/chi-siamo.css?v=20261130a" />
 </head>
 
 <body>
@@ -376,7 +225,7 @@
   <div class="review-modal" id="review-modal" role="dialog" aria-modal="true" aria-label="Lascia una recensione" aria-hidden="true" inert>
     <div class="review-modal__panel">
       <button type="button" class="review-modal__close" aria-label="Chiudi">&times;</button>
-      <a class="review-card" href="https://maps.app.goo.gl/5trc5QQUGpTFEYTVA" target="_blank" rel="noopener">
+      <a class="review-card" data-social="Google" href="#" target="_blank" rel="noopener">
         <svg class="review-card__ico" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
           <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
@@ -385,7 +234,7 @@
         </svg>
         <span class="review-card__label">Google</span>
       </a>
-      <a class="review-card" href="https://www.tripadvisor.com/Restaurant_Review-g12083518-d15848178-Reviews-In_Piazza-Caldine_Tuscany.html" target="_blank" rel="noopener">
+      <a class="review-card" data-social="Tripadvisor" href="#" target="_blank" rel="noopener">
         <svg class="review-card__ico" viewBox="0 0 48 32" aria-hidden="true" fill="none">
           <circle cx="12" cy="16" r="11" stroke="#34C12E" stroke-width="2.5"/>
           <circle cx="36" cy="16" r="11" stroke="#34C12E" stroke-width="2.5"/>
@@ -400,25 +249,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261128a"></script>
-<script>
-/* ============================================================
-   IN PIAZZA — pagina CHI SIAMO: comportamento specifico
-   (hamburger, menu overlay e modal recensioni sono in js/overlay.js)
-   ============================================================ */
-(function(){
-  'use strict';
-  /* reveal all'ingresso in viewport (sezioni sotto la piega) */
-  var reveals = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
-    }, { rootMargin:'0px 0px -10% 0px', threshold:0.08 });
-    reveals.forEach(function(el){ io.observe(el); });
-  } else {
-    reveals.forEach(function(el){ el.classList.add('in-view'); });
-  }
-})();
-</script>
+<script src="js/overlay.js?v=20261130a"></script>
+<script src="js/chi-siamo.js?v=20261130a"></script>
 </body>
 </html>

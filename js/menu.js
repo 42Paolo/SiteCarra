@@ -1,0 +1,162 @@
+/* ============================================================
+   IN PIAZZA — pagina MENU: comportamento
+   (hamburger, menu a tendina e recensioni sono in js/overlay.js; i piatti in menu-render.js)
+   Qui dentro:
+     1. header che si restringe scorrendo + schede delle categorie con la lineetta
+        dorata, sfondo dell'header che cambia con la categoria, barra laterale desktop
+     2. apparizione dolce di foto e testi quando entrano nello schermo
+     3. caricamento "pigro" di sfondi e foto-divisori (solo quando stanno per servire)
+     4. il link "Chi Siamo" dentro il cartiglio della piovra (solo telefono)
+   ============================================================ */
+(function(){
+  'use strict';
+
+
+  var HERO_CMP     = 62;                   /* deve combaciare con --hero-cmp */
+  var SCROLL_RANGE = 180;                  /* px su cui avviene il collasso: più ampio = più graduale */
+  var header      = document.getElementById('header');
+  var desktopBar  = document.querySelector('.desktop-bar');
+  var progressBar = document.querySelector('.desktop-bar__progress');
+  var tabsNav     = document.getElementById('tabs');
+  var tabs        = Array.prototype.slice.call(tabsNav.querySelectorAll('.tab'));
+  var sideLinks   = Array.prototype.slice.call(document.querySelectorAll('.side-link'));
+  var ink         = tabsNav.querySelector('.tabs__ink');
+  var sections    = Array.prototype.slice.call(document.querySelectorAll('.category'));
+  var current     = null;
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+  function smooth(){ return reduceMotion.matches ? 'auto' : 'smooth'; }
+
+  /* altezza barra sticky attualmente visibile -> scroll-margin delle sezioni
+     (req. #3: niente clip). Su desktop è la barra fissa, non l'header mobile. */
+  function setSizes(){
+    var h = (desktopBar && desktopBar.offsetHeight) ? desktopBar.offsetHeight : (HERO_CMP + tabsNav.offsetHeight);
+    document.documentElement.style.setProperty('--stick-h', h + 'px');
+  }
+
+  function updateInk(tab){
+    if(!tab) return;
+    var range = document.createRange();
+    range.selectNodeContents(tab);
+    var r = range.getBoundingClientRect();
+    var base = tabsNav.getBoundingClientRect();
+    ink.style.width = r.width + 'px';
+    ink.style.transform = 'translateX(' + (r.left - base.left) + 'px)';
+  }
+  function activeTabEl(){
+    for(var i=0;i<tabs.length;i++){ if(tabs[i].classList.contains('is-active')) return tabs[i]; }
+    return tabs[0];
+  }
+  function setActive(id){
+    if(id === current) return;
+    current = id;
+    var active = null;
+    tabs.forEach(function(t){
+      var on = t.dataset.target === id;
+      t.classList.toggle('is-active', on);
+      if(on) active = t;
+    });
+    sideLinks.forEach(function(l){ l.classList.toggle('is-active', l.dataset.target === id); });
+    updateInk(active);
+    header.dataset.cat = id;              /* sfondo hero dinamico */
+  }
+
+  function onScroll(){
+    /* 1. letture (layout) — tutte insieme, prima di qualunque scrittura: così il browser
+       non deve ricalcolare il layout in modo sincrono a ogni frame di scroll */
+    var y = window.scrollY;
+    /* scroll-spy: sezione sotto al bordo inferiore della barra sticky attualmente visibile
+       (header mobile o barra desktop: quella nascosta ha bottom=0, quindi "||" prende
+       sempre quella giusta). */
+    var barBottom = header.getBoundingClientRect().bottom || (desktopBar ? desktopBar.getBoundingClientRect().bottom : 0);
+    var line = y + barBottom + 16;
+    var id = sections[0].id;
+    for(var i=0;i<sections.length;i++){ if(sections[i].offsetTop <= line) id = sections[i].id; }
+    var max = progressBar ? document.documentElement.scrollHeight - window.innerHeight : 0;
+
+    /* 2. scritture */
+    /* header: progress continuo 0→1 lungo SCROLL_RANGE px */
+    var p = Math.min(1, Math.max(0, y / SCROLL_RANGE));
+    header.style.setProperty('--scroll-p', p);
+    /* is-compact solo a fine corsa (box-shadow, sole, skyline) */
+    header.classList.toggle('is-compact', p >= 1);
+    setActive(id);
+    /* filo di lettura nella barra desktop: quanto manca alla fine del menu */
+    if(progressBar){
+      var pct = max > 0 ? Math.min(1, Math.max(0, y / max)) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    }
+  }
+
+  var ticking = false;
+  function onScrollRaf(){ if(ticking) return; ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); }
+
+  /* click tab -> scroll fluido (scroll-margin-top fa atterrare sotto l'header compatto) */
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(e){
+      e.preventDefault();
+      var sec = document.getElementById(tab.dataset.target);
+      if(sec) sec.scrollIntoView({ behavior:smooth(), block:'start' });
+    });
+  });
+
+  /* click sidebar (solo desktop, ma innocuo anche se presente nel DOM su
+     mobile): le voci scrollano alla categoria come le tab. */
+  sideLinks.forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var sec = document.getElementById(link.dataset.target);
+      if(sec) sec.scrollIntoView({ behavior:smooth(), block:'start' });
+    });
+  });
+
+  /* reveal */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.12 });
+    document.querySelectorAll('.plate-block, .text-block, .cat-head').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.plate-block, .text-block, .cat-head').forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* sfondi illustrati e foto-separatore: si caricano quando mancano ~1,5 schermate */
+  var lazyBg = document.querySelectorAll('[data-lazy]');
+  if('IntersectionObserver' in window){
+    var bgIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-loaded'); bgIo.unobserve(en.target); } });
+    }, { rootMargin:'1400px 0px 1400px 0px' });
+    lazyBg.forEach(function(el){ bgIo.observe(el); });
+  } else {
+    lazyBg.forEach(function(el){ el.classList.add('is-loaded'); });
+  }
+
+  /* init */
+  window.addEventListener('scroll', onScrollRaf, { passive:true });
+  window.addEventListener('resize', function(){ setSizes(); updateInk(activeTabEl()); });
+  setSizes();
+  requestAnimationFrame(function(){ setSizes(); onScroll(); updateInk(tabs[0]); });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ setSizes(); updateInk(activeTabEl()); }); }
+})();
+
+/* Il link "Chi Siamo" deve stare al centro del cartiglio della piovra (sfondo del secondo blocco dei Primi,
+   image/sfondi/bg-primi2.webp, 656x1642, cartiglio centrato al 91,3% dell'altezza). Lo sfondo è ancorato in alto al blocco,
+   il link segue invece il fondo del blocco: se i piatti cambiano altezza i due si sfasano. Qui il margine del link si
+   ricalcola da quello che c'è davvero sulla pagina (telefono; su tablet/desktop lo sfondo non c'è). */
+(function(){
+  'use strict';
+  var IMG_RATIO = 1642 / 656, CENTER = 1500 / 1642, BG_Y = 460;
+  function place(){
+    var cta = document.querySelector('.primi-cta');
+    var blk = document.querySelector('.category[data-cat="primi"] .dish-block[data-block-idx="1"]');
+    if(!cta || !blk) return;
+    if(!window.matchMedia('(max-width:767px)').matches || !blk.clientWidth){ cta.style.marginTop = ''; return; }   /* lo sfondo c'è solo sul telefono */
+    var target = BG_Y + CENTER * blk.clientWidth * IMG_RATIO;      /* centro del cartiglio, dall'alto del blocco */
+    cta.style.marginTop = Math.round(target - blk.offsetHeight - cta.offsetHeight / 2) + 'px';
+  }
+  var queued = false;
+  function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; place(); }); }
+  place();
+  window.addEventListener('load', queue);
+  window.addEventListener('resize', queue);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+})();

@@ -1,0 +1,177 @@
+/* ============================================================
+   IN PIAZZA — stili della pagina CHI SIAMO (chi-siamo.html)
+   Gli stili condivisi (colori, logo, footer, menu a tendina) stanno in base.css.
+   Qui: la parte alta con la foto di Porto Venere e l'onda, le sezioni di testo,
+   i riquadri-foto, la citazione e la galleria.
+   ============================================================ */
+/* ============================================================
+   IN PIAZZA — pagina CHI SIAMO
+   Stili condivisi (tokens, reset, .app, hamburger/logo, footer, overlay
+   menu, modal recensioni, breakpoint di crescita) sono in css/base.css.
+   Qui solo ciò che è specifico di questa pagina.
+   ============================================================ */
+.page-topbar{
+  position:sticky; top:0; z-index:50;
+  height:var(--hero-cmp);
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
+  border-bottom:1px solid var(--line);
+}
+.page-topbar .logo-mark{ --logo-h:38px; --logo-orn-op:0; }   /* barra compatta: solo scritte */
+
+/* ---------- HERO fotografico ---------- */
+.chi-hero{
+  position:relative; overflow:hidden;
+  min-height:60vh;
+  display:flex; align-items:flex-end; justify-content:center;
+  padding:0 var(--pad) 44px;
+  background:#0f2338 url('../image/separatori/dv_4.webp') center 42% / cover no-repeat;
+}
+@media (max-width:767px){ .chi-hero{ background-image:url('../image/separatori/dv_4-1400.webp'); } }
+.chi-hero::before{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,
+    rgba(10,24,40,.08) 0%, rgba(10,24,40,.12) 34%,
+    rgba(9,22,38,.58) 70%, rgba(8,19,33,.9) 100%);
+}
+.chi-hero__in{ position:relative; z-index:1; text-align:center; }
+.chi-hero__eyebrow{
+  font:600 clamp(11px,3.2vw,13px)/1 var(--sans);
+  letter-spacing:.36em; text-transform:uppercase; color:#e9d3a1;
+  margin:0 0 14px;
+}
+.chi-hero__title{
+  font-family:var(--serif); font-style:italic; font-weight:600;
+  font-size:clamp(2.7rem,13vw,3.7rem); line-height:1; color:#fff;
+  margin:0; text-shadow:0 8px 34px rgba(0,0,0,.38);
+}
+.chi-hero__rule{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin:18px auto 14px; width:150px; color:rgba(255,255,255,.5);
+}
+.chi-hero__rule::before,.chi-hero__rule::after{
+  content:""; height:1px; flex:1 1 auto;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+}
+.chi-hero__rule span{ font-size:9px; color:#e9d3a1; }
+.chi-hero__sub{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(1rem,4.2vw,1.14rem); line-height:1.55; color:rgba(255,255,255,.94);
+  margin:0 auto; max-width:22em;
+}
+
+/* raccordo foto -> pagina: rgb(8,20,32) -> rgb(248,244,240), interpolato in
+   OKLCH per evitare la fascia grigia "sporca" di un fade scuro->chiaro in RGB. */
+.chi-seam{
+  height:70px;
+  background:linear-gradient(180deg, rgb(8,20,32) 0%, rgb(248,244,240) 100%);
+  background:linear-gradient(180deg in oklch, rgb(8,20,32) 0%, rgb(248,244,240) 100%);
+}
+
+/* ---------- sezioni editoriali ---------- */
+.chi-sec{ position:relative; padding:56px var(--pad); }
+.chi-eyebrow{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font:600 11px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gold-deep); margin:0 0 16px;
+}
+.chi-eyebrow::before,.chi-eyebrow::after{ content:""; width:22px; height:1px; background:var(--gold-line); }
+.chi-h2{
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(1.9rem,8.4vw,2.5rem); line-height:1.16; color:var(--navy);
+  margin:0 0 22px; text-align:center;
+}
+.chi-lead{ font-size:14.5px; font-weight:300; line-height:1.75; color:var(--ink); margin:0; }
+.chi-lead + .chi-lead{ margin-top:14px; }
+
+/* ---------- placeholder foto — sobrio, senza cornici vistose ---------- */
+.ph{
+  position:relative; width:100%; margin-top:30px;
+  background:linear-gradient(155deg, #f2ede5, #e8e1d4);
+  border:1px solid rgba(29,70,112,.1);
+  display:grid; place-items:center; overflow:hidden;
+}
+.ph__in{ display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink-soft); }
+.ph__in svg{ width:30px; height:30px; opacity:.5; }
+.ph__in span{ font:600 9.5px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; text-align:center; padding:0 20px; }
+.ph--portrait{ aspect-ratio:3/4; }
+.ph--landscape{ aspect-ratio:16/10; }
+.ph--square{ aspect-ratio:1/1; }
+/* foto vera dentro il riquadro: lo riempie tagliando i bordi in eccesso (vedi la guida in testa a chi-siamo.html) */
+.ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+
+/* ---------- pilastri filosofia ---------- */
+.chi-pillars{ margin-top:6px; }
+.chi-pillar{ position:relative; padding:22px 0; border-top:1px solid var(--line); display:flex; gap:16px; align-items:flex-start; }
+.chi-pillar:last-child{ border-bottom:1px solid var(--line); }
+.chi-pillar__ico{ flex:none; width:30px; height:30px; color:var(--gold-line); margin-top:2px; }
+.chi-pillar__ico svg{ width:100%; height:100%; }
+.chi-pillar__t{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.28rem; color:var(--navy); margin:0 0 5px; }
+.chi-pillar__d{ font-size:13.5px; font-weight:300; line-height:1.6; color:var(--ink); margin:0; }
+
+/* ---------- citazione full-bleed ---------- */
+.chi-pull{ position:relative; padding:72px var(--pad); text-align:center; background:var(--navy); color:#fff; overflow:hidden; }
+.chi-pull::before{
+  content:"\201C"; position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  font-family:var(--serif); font-size:112px; line-height:1; color:rgba(233,211,161,.25);
+}
+.chi-pull__q{ position:relative; font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.34rem,6.4vw,1.82rem); line-height:1.42; margin:0 auto; max-width:15.5em; }
+.chi-pull__a{ position:relative; display:block; margin-top:20px; font:600 10px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:#e9d3a1; }
+
+/* ---------- galleria ---------- */
+.chi-gallery{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.chi-gallery .ph{ margin-top:0; }
+.chi-gallery .ph--span{ grid-column:1 / -1; }
+
+/* ---------- CTA finale ---------- */
+.chi-cta{ padding:58px var(--pad) 8px; text-align:center; }
+.chi-cta .chi-h2{ margin-bottom:10px; }
+.chi-cta__sub{ font-size:14px; font-weight:300; color:var(--ink); margin:0 0 30px; }
+.chi-cta__actions{ display:flex; gap:12px; max-width:340px; margin:0 auto; }
+.dove-btn{
+  flex:1 1 0; position:relative;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:16px 14px; border-radius:999px;
+  font:600 11px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase;
+  transition:transform .15s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.dove-btn:active{ transform:scale(.965); }
+.dove-btn svg{ width:14px; height:14px; flex:none; }
+.dove-btn--solid{ background:var(--navy); color:#fff; box-shadow:0 16px 28px -16px rgba(22,54,90,.55); }
+.dove-btn--solid:hover{ background:var(--navy-deep); }
+.dove-btn--ghost{ background:transparent; color:var(--navy); border:1px solid rgba(29,70,112,.32); }
+.dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); }
+
+/* ---------- animazioni ingresso (fade + salita) — solo al primo viewport ---------- */
+@keyframes chi-rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+.chi-hero__in{ animation:chi-rise .9s var(--ease) both .15s; }
+/* arrivo dal menu: la scena è già pronta sotto l'onda, che si ritira da sola (niente dissolvenza in contemporanea) */
+.from-menu .chi-hero__in{ animation:none; }
+
+/* ---------- reveal on scroll (sezioni sotto la piega) ---------- */
+.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.in-view{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .chi-hero__in{ animation:none !important; }
+  .js .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+}
+
+@media (max-width:340px){
+  .dove-btn{ font-size:9.5px; padding:14px 8px; gap:6px; }
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET (≥768px) & DESKTOP (≥1024px)
+   La versione mobile qui sopra (senza media query) resta invariata.
+   Il contenitore si allarga (--app-max/--wide-pad: vedi css/base.css).
+   Questa pagina usa già solo foto reali (niente illustrazioni a china),
+   quindi basta ancorare i testi tramite --wide-pad.
+   ============================================================ */
+@media (min-width:1024px){
+  .chi-hero,
+  .chi-sec,
+  .chi-cta{
+    padding-left:var(--wide-pad); padding-right:var(--wide-pad);
+  }
+}
