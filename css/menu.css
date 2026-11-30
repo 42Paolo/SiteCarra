@@ -204,7 +204,17 @@ main{ overflow-x:clip; }
   100%{ background-position:-100% 0; }
 }
 .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-antipasti2.webp'); background-size:100% auto; background-position:top center; padding-bottom:64px; }
-.category[data-cat="primi"]     .dish-block[data-block-idx="1"]{ background-color:var(--bg-base); background-image:url('../image/sfondi/bg-primi2.webp'); background-size:100% auto; background-position:center 460px; padding-bottom:520px; }
+/* Primi, secondo blocco. L'immagine bg-primi2-esteso.webp = la vecchia bg-primi2 (pesci + piovra) con SOPRA
+   la sua parte alta copiata a specchio (pesci rimessi dritti): così lo sfondo copre anche Gnocchi e Caciucco.
+   La parte originale resta a 460px dall'alto (la piovra e il pulsante «Chi siamo» dipendono da questo);
+   la copia a specchio sta sopra (1000px nativi su 656 di larghezza, quindi 1000/656 = 1.5244 volte la larghezza).
+   Il primo livello è una dissolvenza che nasconde il bordo alto, così nessun pesce viene tagliato di netto. */
+.category[data-cat="primi"]     .dish-block[data-block-idx="1"]{
+  background-color:var(--bg-base);
+  background-image:linear-gradient(180deg, #F9F5F1 0%, rgba(249,245,241,0) 100%), url('../image/sfondi/bg-primi2-esteso.webp');
+  background-size:100% 130px, 100% auto;
+  background-position:center top, center calc(460px - 1.5244 * min(100vw, var(--app-max)));
+  padding-bottom:520px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="0"]{ background-image:url('../image/sfondi/bg-secondi.webp'); background-position:center -171px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-secondi2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat; overflow:hidden; margin-top:-43px; padding-top:43px; padding-bottom:64px; }
 .category[data-cat="secondi"] .separator{ display:none; }
