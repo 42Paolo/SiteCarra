@@ -281,7 +281,9 @@ main{ overflow-x:clip; }
    ============================================================ */
 .dish-block--premium{
   position:relative;
-  padding-top:100px; padding-bottom:350px;      /* in basso polpo e gambero restano liberi */
+  /* sopra e sotto lo stesso spazio (450px in tutto): il piatto sta a metà della sezione. La foto ha un margine
+     trasparente interno del 5%: lo si toglie sopra e lo si aggiunge sotto, così a metà ci sta ciò che si VEDE. */
+  padding-top:calc(225px - min(2.2vw, 13px)); padding-bottom:calc(225px + min(2.2vw, 13px));
   background-image:url('../image/sfondi/bg-premium.webp?v=20261121');
   background-repeat:no-repeat; background-size:cover; background-position:center;
   background-color:var(--bg-base);
@@ -313,7 +315,8 @@ main{ overflow-x:clip; }
     width:min(100%, 860px); margin-left:auto; margin-right:auto;
     padding-left:0; padding-right:0;
     aspect-ratio:793 / 1984;
-    padding-top:min(200px, 24vw); padding-bottom:min(560px, 66vw);
+    display:flex; flex-direction:column; justify-content:center;   /* il piatto sta esattamente a metà dell'altezza della sezione */
+    padding-top:0; padding-bottom:min(4.4vw, 26px);   /* come sopra: compensa il margine trasparente del 5% della foto, così a metà ci sta ciò che si vede */
     -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
             mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
   }
