@@ -54,7 +54,7 @@ window.IP_MENU = {
     { n:"Paccheri Tonno fresco e Pomodorini", d:"Su tartare di tonno crudo." },
     { n:"Ravioli Pesce spada e Agrumi", d:"Con calamari, bottarga e pomodorini." },
     { n:"Pansotti Capesante e Gambero Rosa", d:"Su tartare di gambero rosa e basilico.", img:"image/piatti/pansotti-gambero-rosa.webp" },
-    { n:"Gnocchi alla Bati", d:"Scampi e curry con flambè d'Armagnac." },
+    { n:"Gnocchi alla Batì", d:"Scampi e curry con flambè d'Armagnac." },
     { n:"Caciucco", d:"Su ordinazione.", img:"image/piatti/caciucco.webp" },
     { n:"Linguine ai Muscoli", img:"image/piatti/linguine-muscoli.webp" },
     { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto.webp" },
