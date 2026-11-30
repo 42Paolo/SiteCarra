@@ -58,7 +58,7 @@ window.IP_MENU = {
     { n:"Caciucco", d:"Su ordinazione.", img:"image/piatti/caciucco.webp" },
     { n:"Linguine ai Muscoli", img:"image/piatti/linguine-muscoli.webp" },
     { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto.webp" },
-    { n:"Trofie al Pesto di Portovenere" },
+    { n:"Trofie al Pesto di Portovenere", img:"image/piatti/trofie-pesto.webp" },
     { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone." }
   ],
   secondi: [
