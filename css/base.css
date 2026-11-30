@@ -168,7 +168,6 @@ img{ max-width:100%; display:block; }
    FOOTER
    ============================================================ */
 .site-footer{ text-align:center; color:var(--navy); padding:42px var(--pad) 52px; }
-.footer__fish{ width:84px; height:auto; margin:0 auto 12px; color:var(--navy); }
 .logo--foot{ --foot-logo-h:min(110px, 33vw); margin:0 auto calc(var(--foot-logo-h) * .62 + 6px); }   /* spazio per la stella che scende sotto le scritte */
 .logo--foot .logo-mark{ --logo-h:110px; }
 .logo--foot .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }   /* stella sotto, come nel menu */

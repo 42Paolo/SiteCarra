@@ -22,14 +22,16 @@ import re
 radice = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 oggi = datetime.date.today().strftime("%Y%m%d")
 
-# se oggi hai già aggiornato, aggiunge una lettera (a, b, c...) per fare un numero nuovo
+# se oggi hai già aggiornato, aggiunge una lettera in più (a, b, c...) per avere un numero sempre NUOVO
 trovati = set()
 pagine = glob.glob(os.path.join(radice, "*.html"))
 for p in pagine:
     trovati |= set(re.findall(r"\?v=(\d{8}[a-z]?)", open(p, encoding="utf-8").read()))
 nuovo = oggi + "a"
-while nuovo in trovati:
-    nuovo = oggi + chr(ord(nuovo[-1]) + 1)
+di_oggi = sorted(v for v in trovati if v.startswith(oggi))
+if di_oggi:
+    ultima = di_oggi[-1][8:] or "`"       # "`" è il carattere prima di "a"
+    nuovo = oggi + chr(ord(ultima) + 1)
 
 for p in pagine:
     testo = open(p, encoding="utf-8").read()
