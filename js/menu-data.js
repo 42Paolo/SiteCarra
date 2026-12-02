@@ -72,7 +72,7 @@ window.IP_MENU = {
     { n:"Branzino", img:"image/piatti/branzino.webp" }
   ],
   dolci: [
-    { n:"Sorbetto Limone / Mela / Mandarino" },
+    { n:"Sorbetto Limone / Mela / Mandarino", img:"image/piatti/sorbetto-limone.webp" },
     { n:"Crema Catalana flambè" },
     { n:"Flan al Cioccolato con cuore caldo", img:"image/piatti/tortino-cioccolato-3.webp" },
     { n:"Gelato alla Crema dei Medici con frutti di bosco freschi" },
