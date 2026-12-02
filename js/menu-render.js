@@ -24,9 +24,9 @@ window.IPMenu = (function(){
     crudo:     { 1: 'photo-sep--dv11' }    /* Gran Plateau -> Plateau Royale (arco sul sentiero) */
   };
   /* nessun separatore dopo questi blocchi (indice del blocco, per categoria): { categoria: { 0: true } } */
-  var NO_SEP_AFTER = {};
+  var NO_SEP_AFTER = { dolci: { 0: true } };
   /* blocchi con foto e testo scambiati di lato: { categoria: { indiceBlocco: true } } */
-  var FLIP_BLOCK = {};
+  var FLIP_BLOCK = { dolci: { 1: true } };   /* dolci: dopo il 5° piatto (foto a sinistra) il 6° ha la foto a destra */
   /* nome della categoria quando non coincide con l'id (kicker del desktop) */
   var CAT_LABEL = { crudo: 'Il Crudo' };
 
