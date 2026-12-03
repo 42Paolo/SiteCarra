@@ -75,7 +75,7 @@ window.IP_MENU = {
     { n:"Sorbetto al Limone", img:"image/piatti/sorbetto-limone.webp" },
     { n:"Sorbetto alla Mela" },
     { n:"Sorbetto al Mandarino", img:"image/piatti/sorbetto-mandarino.webp" },
-    { n:"Crema Catalana flambè" },
+    { n:"Crema Catalana flambè", img:"image/piatti/crema-catalana.webp" },
     { n:"Flan al Cioccolato con cuore caldo", img:"image/piatti/tortino-cioccolato-3.webp" },
     { n:"Gelato alla Crema dei Medici con frutti di bosco freschi", img:"image/piatti/gelato-crema-medici.webp" },
     { n:"Dolci del giorno" }
