@@ -282,6 +282,18 @@ main{ overflow-x:clip; }
 .plate-block:hover .plate--photo{ box-shadow:none; }
 
 /* ============================================================
+   GRUPPO DI PIATTI (group nel MENU: «Pescato al Forno»): titolo e nota sopra,
+   due piatti affiancati con il nome SOTTO ogni foto, tutto centrato.
+   ============================================================ */
+.dish-pair{ margin-top:40px; text-align:center; }
+.dish-pair__head{ margin:0 auto 6px; max-width:30ch; }
+.dish-pair__plates{ display:flex; justify-content:center; align-items:flex-start; gap:12px; }
+.dish-pair__item{ flex:1 1 0; min-width:0; max-width:230px; }
+.dish-pair .plate-block{ width:100%; margin:0; align-self:auto; }
+.dish-pair__name{ margin-top:-6px; }
+.dish-pair__name .dish__name{ margin:0; font-size:clamp(1.15rem,5vw,1.4rem); }
+
+/* ============================================================
    SEZIONE IN EVIDENZA — i piatti più importanti del menu (premium:true nel MENU):
    Gran Catalana di crostacei e Plateau Royale. Un blocco più alto e arioso, un piatto per volta,
    centrato e grande su telefono e tablet (piatto, titolo e ingredienti sotto); su desktop come gli altri piatti.
@@ -444,6 +456,9 @@ main{ overflow-x:clip; }
   .dishes__col{ display:contents; }
   .plate-block{ width:100%; margin:0; align-self:center; }
   .text-block{ width:100%; align-self:center; }
+  .dish-pair{ margin-top:72px; }
+  .dish-pair__plates{ gap:40px; max-width:560px; margin:0 auto; }
+  .dish-pair__item{ max-width:260px; }
 
   .dishes__col--left  > *:nth-child(1){ order:1; }
   .dishes__col--right > *:nth-child(1){ order:2; }
@@ -632,6 +647,20 @@ main{ overflow-x:clip; }
   .js .text-block.in-view .dish__kicker::after{ transform:scaleX(1); }
   .dish__name{ font-size:3.5rem; line-height:1.06; margin:0 0 24px; }
   .dish__desc{ font-size:17px; line-height:1.75; max-width:44ch; }
+
+  /* gruppo «Pescato al Forno»: qui resta un blocco centrato, con piatti tondi e nome sotto */
+  .dish-pair{ margin-top:48px; padding-bottom:40px; }
+  .dish-pair__head{ max-width:none; }
+  .dish-pair .dish__kicker{ margin-left:auto; margin-right:auto; }
+  .dish-pair .dish__name{ font-size:3rem; margin-bottom:16px; }
+  .dish-pair .dish__desc{ margin:0 auto; }
+  .dish-pair__plates{ max-width:760px; gap:72px; margin-top:32px; }
+  .dish-pair__item{ max-width:340px; }
+  .dish-pair .plate-block{ height:auto; }
+  .dish-pair .plate{ height:auto; aspect-ratio:1/1; border-radius:50%; }
+  .dish-pair .plate::before{ inset:10%; }
+  .dish-pair__name{ margin-top:-12px; }
+  .dish-pair__name .dish__name{ font-size:2rem; margin:0; }
 
   /* reveal coreografato (solo desktop): la foto entra con una lieve scala,
      il testo sale con un filo di ritardo — più lento e cinematografico

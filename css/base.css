@@ -389,7 +389,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   }
   .menu-overlay__social .social-dot > span{ font:700 calc(34 * var(--k))/1 var(--sans); }
   .menu-overlay__social .social-dot svg{ width:calc(47 * var(--k)); height:calc(47 * var(--k)); }
-  .menu-overlay__social a[aria-label="Tripadvisor"] svg{ stroke-width:2.1; }
+  .menu-overlay__social .social-dot--ig svg{ width:calc(42 * var(--k)); height:calc(42 * var(--k)); stroke-width:1.9; }
   .menu-overlay__social a[aria-label="Google"] svg{ width:calc(37 * var(--k)); height:calc(37 * var(--k)); stroke-width:2.7; }
 
   /* chiusura: X piena, come nel modello */
@@ -449,10 +449,8 @@ body.review-open .review-card{ transform:none; opacity:1; }
 body.review-open .review-card:nth-child(2){ transition-delay:.08s; }
 body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
 
-.review-card__ico{ width:72px; height:50px; }
-.review-card__label{
-  font:600 12px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy);
-}
+/* solo il logo, grande (Google: quadrato; Tripadvisor: due occhi, più largo) */
+.review-card__ico{ width:156px; height:104px; }
 
 /* ============================================================
    PULSANTI tondi («Scopri il menu», «Dove siamo», «Come arrivare», «Chiamaci»)

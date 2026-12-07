@@ -16,6 +16,9 @@ window.IPMenu = (function(){
   /* ---------- IMPAGINAZIONE (serve solo per cambiare i divisori) ---------- */
   var DISHES_PER_BLOCK = 5;   /* ogni quanti piatti spunta un divisorio */
   var BLOCK_SIZES = { secondi: 4 };
+  /* suddivisione a mano in blocchi: quanti piatti in ciascun blocco (l'ultimo prende tutti i rimasti).
+     Primi: il secondo blocco deve iniziare da «Gnocchi alla Batì», dove parte lo sfondo con i pesci. */
+  var BLOCK_SPLIT = { primi: [4, 6] };
   /* separatore inline FOTO per categoria (invece dell'onda): classe modificatrice */
   var INLINE_PHOTO = { antipasti: 'photo-sep--dv6', crudo: 'photo-sep--dv7', primi: 'photo-sep--dv9' };
   /* separatori diversi dal predefinito, per posizione (indice del blocco che precede il separatore) */
@@ -24,9 +27,9 @@ window.IPMenu = (function(){
     crudo:     { 1: 'photo-sep--dv11' }    /* Gran Plateau -> Plateau Royale (arco sul sentiero) */
   };
   /* nessun separatore dopo questi blocchi (indice del blocco, per categoria): { categoria: { 0: true } } */
-  var NO_SEP_AFTER = { dolci: { 0: true } };
+  var NO_SEP_AFTER = {};
   /* blocchi con foto e testo scambiati di lato: { categoria: { indiceBlocco: true } } */
-  var FLIP_BLOCK = { dolci: { 1: true } };   /* dolci: dopo il 5° piatto (foto a sinistra) il 6° ha la foto a destra */
+  var FLIP_BLOCK = {};
   /* nome della categoria quando non coincide con l'id (kicker del desktop) */
   var CAT_LABEL = { crudo: 'Il Crudo' };
 
@@ -46,7 +49,7 @@ window.IPMenu = (function(){
       var eager = eagerImgs > 0; if(eager) eagerImgs--;
       var small = d.img.replace(/\.webp$/, '-450.webp');
       inner = '<div class="plate plate--photo"><img src="'+esc(d.img)+'" srcset="'+esc(small)+' 450w, '+esc(d.img)+' 900w"'
-        + ' sizes="'+(d.premium ? '(min-width:1024px) 440px, 88vw' : '(min-width:1024px) 440px, 45vw')+'" width="900" height="900" alt="'+esc(d.n)+'" decoding="async"'
+        + ' sizes="'+(d.premium ? '(min-width:1024px) 440px, 88vw' : (side === 'pair' ? '(min-width:1024px) 320px, 42vw' : '(min-width:1024px) 440px, 45vw'))+'" width="900" height="900" alt="'+esc(d.n)+'" decoding="async"'
         + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' /></div>';
     } else {
       inner = '<div class="plate"><span class="plate__label">Foto piatto</span></div>';
@@ -82,6 +85,16 @@ window.IPMenu = (function(){
   function chunk(arr, catId){
     var size = (BLOCK_SIZES[catId] !== undefined) ? BLOCK_SIZES[catId] : DISHES_PER_BLOCK;
     var blocks = [];
+    var split = BLOCK_SPLIT[catId];
+    if(split){
+      var pos = 0;
+      split.forEach(function(n, k){
+        var end = (k === split.length - 1) ? arr.length : pos + n;
+        blocks.push(arr.slice(pos, end)); pos = end;
+      });
+      if(pos < arr.length) blocks.push(arr.slice(pos));
+      return blocks.filter(function(b){ return b.length; });
+    }
     for(var i=0; i<arr.length; i+=size){ blocks.push(arr.slice(i, i+size)); }
     if(blocks.length > 1 && blocks[blocks.length-1].length < 2){
       var orphan = blocks.pop();
@@ -107,6 +120,21 @@ window.IPMenu = (function(){
       + '</div>';
   }
 
+  /* gruppo di piatti sotto un unico titolo (group nel MENU, es. «Pescato al Forno»):
+     titolo e nota sopra, i piatti affiancati e il loro nome SOTTO ogni foto. */
+  function groupHTML(g, catId){
+    var head = '<article class="text-block dish dish-pair__head">'
+      + '<span class="dish__kicker">'+esc(CAT_LABEL[catId] || catId)+'</span>'
+      + '<h3 class="dish__name">'+esc(g.group)+'</h3>'
+      + (g.d ? '<p class="dish__desc">'+esc(g.d)+'</p>' : '')
+      + '</article>';
+    var items = g.items.map(function(it){
+      return '<div class="dish-pair__item">' + plateHTML('pair', it)
+        + '<div class="text-block dish-pair__name"><h4 class="dish__name">'+esc(it.n)+'</h4></div></div>';
+    }).join('');
+    return '<div class="dish-pair">' + head + '<div class="dish-pair__plates">' + items + '</div></div>';
+  }
+
   /* sezione "in evidenza" (premium:true nel MENU): i piatti di punta, uno per volta, centrati e grandi,
      in un blocco più alto con spazio per uno sfondo dedicato (vedi .dish-block--premium nel CSS). */
   function premiumHTML(list, catId, idx){
@@ -118,13 +146,15 @@ window.IPMenu = (function(){
     var host = document.querySelector('.dish-list[data-cat="'+catId+'"]');
     var data = MENU[catId];
     if(!host || !data) return;
-    var normal  = data.filter(function(d){ return !d.premium; });
+    var normal  = data.filter(function(d){ return !d.premium && !d.group; });
     var premium = data.filter(function(d){ return d.premium; });
+    var groups  = data.filter(function(d){ return d.group; });
     var blocks = chunk(normal, catId);
     var html = '';
     blocks.forEach(function(b, idx){
       html += '<div class="dish-block" data-block-idx="'+idx+'" data-lazy>';
       html += blockHTML(b, catId, FLIP_BLOCK[catId] && FLIP_BLOCK[catId][idx]);
+      if(idx === blocks.length - 1){ html += groups.map(function(g){ return groupHTML(g, catId); }).join(''); }   /* i gruppi chiudono l'ultimo blocco */
       html += '</div>';
       if((idx < blocks.length - 1 || premium.length) && !(NO_SEP_AFTER[catId] && NO_SEP_AFTER[catId][idx])){
         var inlineCls = (INLINE_PHOTO_AT[catId] && INLINE_PHOTO_AT[catId][idx]) || INLINE_PHOTO[catId];
@@ -144,12 +174,17 @@ window.IPMenu = (function(){
       return {
         '@type': 'MenuSection',
         name: CAT_LABEL[cat] || cat.charAt(0).toUpperCase() + cat.slice(1),
-        hasMenuItem: MENU[cat].map(function(d){
-          var item = { '@type': 'MenuItem', name: d.n };
-          if(d.d) item.description = d.d;
-          if(d.img) item.image = new URL(d.img, document.baseURI).href;
-          return item;
-        })
+        hasMenuItem: MENU[cat].reduce(function(list, d){
+          /* un gruppo (es. «Pescato al Forno») diventa una voce per ogni suo piatto */
+          var dishes = d.group ? d.items.map(function(it){ return { n:it.n, d:d.group + (d.d ? ' — ' + d.d : ''), img:it.img }; }) : [d];
+          dishes.forEach(function(x){
+            var item = { '@type': 'MenuItem', name: x.n };
+            if(x.d) item.description = x.d;
+            if(x.img) item.image = new URL(x.img, document.baseURI).href;
+            list.push(item);
+          });
+          return list;
+        }, [])
       };
     });
     var tag = document.createElement('script');

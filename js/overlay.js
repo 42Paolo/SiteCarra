@@ -14,19 +14,20 @@
 
   /* ---------- SOCIAL (UNICO elenco: menu a tendina + footer di tutte le pagine) ----------
      Per cambiare un link modifica SOLO `href` qui sotto. Con href vuoto l'icona resta
-     visibile ma non cliccabile (segnaposto). Ordine = ordine delle icone. */
+     visibile ma non cliccabile (segnaposto). Ordine = ordine delle icone.
+     INSTAGRAM: scrivi il link del profilo in `href` (es. 'https://www.instagram.com/nome-profilo/'). */
   var SOCIAL = [
     { name:'Facebook',    href:'https://www.facebook.com/InPiazzaCaldine/', glyph:'f' },
-    { name:'Tripadvisor', href:'https://www.tripadvisor.com/Restaurant_Review-g12083518-d15848178-Reviews-In_Piazza-Caldine_Tuscany.html',
-      svg:'<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="14" r="4.2"/><circle cx="17" cy="14" r="4.2"/><circle cx="7" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="17" cy="14" r="1.5" fill="currentColor" stroke="none"/><path d="M1 9.2h3.2C6.3 7.2 9.2 6.1 12 6.1s5.7 1.1 7.8 3.1H23"/><path d="M10.6 15.2 12 17l1.4-1.8z" fill="currentColor"/></svg>' },
-    { name:'Google',       href:'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA',   /* stesso link delle recensioni Google */
+    { name:'Instagram',   href:'', cls:'social-dot--ig',
+      svg:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>' },
+    { name:'Google',       href:'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA',
       svg:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 7.4A8 8 0 1 0 20 12h-7.5"/></svg>' }
   ];
   document.querySelectorAll('[data-social]').forEach(function(box){
     SOCIAL.forEach(function(sc){
       var inner = sc.svg || '<span aria-hidden="true">'+sc.glyph+'</span>';
       var el = document.createElement(sc.href ? 'a' : 'span');
-      el.className = 'social-dot';
+      el.className = 'social-dot' + (sc.cls ? ' ' + sc.cls : '');
       if(sc.href){
         el.href = sc.href; el.target = '_blank'; el.rel = 'noopener noreferrer';
         el.setAttribute('aria-label', sc.name);
@@ -38,11 +39,15 @@
     });
   });
 
-  /* la finestra delle recensioni usa gli STESSI link dell'elenco SOCIAL qui sopra (per nome):
-     cambi l'indirizzo una volta sola, vale ovunque. */
-  document.querySelectorAll('.review-card[data-social]').forEach(function(a){
-    var sc = SOCIAL.filter(function(x){ return x.name === a.getAttribute('data-social'); })[0];
-    if(sc && sc.href) a.href = sc.href;
+  /* finestra «Recensisci»: solo i due loghi grandi, con i link delle pagine di recensione
+     (separati dai social qui sopra). Per cambiare un indirizzo modifica solo questo elenco. */
+  var REVIEW_LINKS = {
+    Google:      'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA',
+    Tripadvisor: 'https://www.tripadvisor.com/Restaurant_Review-g12083518-d15848178-Reviews-In_Piazza-Caldine_Tuscany.html'
+  };
+  document.querySelectorAll('.review-card[data-review]').forEach(function(a){
+    var href = REVIEW_LINKS[a.getAttribute('data-review')];
+    if(href) a.href = href;
   });
 
   /* due hamburger possono coesistere nel DOM (header mobile + barra
