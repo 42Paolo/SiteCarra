@@ -46,7 +46,7 @@ window.IP_MENU = {
     { n:"Scampi", img:"image/piatti/scampi.webp" },
     { n:"Mazzancolle", img:"image/piatti/mazzancolle-grigliata.webp" },
     { n:"Tartare di Tonno e Frutti di Bosco", img:"image/piatti/tartare-tonno.webp" },
-    { n:"Tartare di Scampi e Frutti di Bosco" },
+    { n:"Tartare di Scampi e Frutti di Bosco", img:"image/piatti/tartare-scampi.webp" },
     { n:"Plateau di Gambero Rosso e Scampi", d:"Con sorbetto alla mela e fragole.", img:"image/piatti/plateau-gambero-scampi.webp" },
     { n:"Gran Plateau", d:"Tartare di tonno, gambero rosso, gambero rosa, scampi, mazzancolle.", img:"image/piatti/gran-plateau.webp" },
     { n:"Plateau Royale Double x2", d:"Per gli amanti della tradizione.", premium:true, img:"image/piatti/plateau-royale-2.webp" }
