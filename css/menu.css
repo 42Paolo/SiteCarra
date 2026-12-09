@@ -366,7 +366,7 @@ main{ overflow-x:clip; }
 .photo-sep{
   width:100%;
   aspect-ratio:1991 / 790;
-  margin:25px 0;                             /* 25px di spazio (colore pagina) sopra e sotto, senza tagliare la foto */
+  margin:0;                                  /* foto di stacco attaccata al contenuto sopra e sotto: nessuna striscia di colore pagina */
   background-size:cover; background-position:center; background-repeat:no-repeat;
 }
 .photo-sep--antipasti{ background-image:url('../image/separatori/dv_10.webp'); }
@@ -388,7 +388,7 @@ main{ overflow-x:clip; }
   .photo-sep--dv7{ background-image:url('../image/separatori/dv_7-1400.webp'); }
   .photo-sep--crudo{ background-image:url('../image/separatori/dv_8-1400.webp'); }
 }/* separatore foto INLINE (dentro la lista piatti) — sborda a tutta larghezza, flush */
-.photo-sep--inline{ width:calc(100% + 2*var(--pad)); margin:25px calc(-1*var(--pad)); }
+.photo-sep--inline{ width:calc(100% + 2*var(--pad)); margin:0 calc(-1*var(--pad)); }
 /* sezioni adiacenti ai separatori-foto: nessun padding verso la foto (niente spazio) */
 .category[data-cat="antipasti"],
 .category[data-cat="crudo"]{ padding-bottom:0; }
