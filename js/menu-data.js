@@ -31,7 +31,7 @@ window.IP_MENU = {
     { n:"Covaccino stracchino e pesto di Portovenere", img:"image/piatti/covaccino-pesto.webp" },
     { n:"Frittelle di rossetti", img:"image/piatti/frittelle-gianchetti.webp" },
     { n:"Muscoli ripieni della Palmaria", d:"Antica ricetta di Portovenere.", img:"image/piatti/muscoli-ripieni.webp" },
-    { n:"Impepata di cozze della Palmaria" },
+    { n:"Impepata di cozze della Palmaria", img:"image/piatti/impepata-cozze.webp" },
     { n:"Panure di Scampi", img:"image/piatti/panure-scampi.webp" },
     { n:"Spadellata di mare per 2 persone", d:"Cozze, vongole veraci, calamari, scampi, mazzancolle, gamberoni, granchio blu, cicale.", img:"image/piatti/spadellata-di-mare-argento.webp" },
     { n:"Polpo alla ligure", d:"Polpo, patate, fagiolini al vapore, olive taggiasche, pesto di Portovenere.", img:"image/piatti/polpo-ligure.webp" },
