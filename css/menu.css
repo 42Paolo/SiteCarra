@@ -289,6 +289,7 @@ main{ overflow-x:clip; }
 .dish-pair__head{ margin:0 auto 6px; max-width:30ch; }
 .dish-pair__plates{ display:flex; justify-content:center; align-items:flex-start; gap:12px; }
 .dish-pair__item{ flex:1 1 0; min-width:0; max-width:230px; }
+.dish-pair__item:nth-child(2){ margin-top:46px; }   /* il secondo piatto scende un po': stesso zig-zag degli altri piatti, ma restano una coppia centrata */
 .dish-pair .plate-block{ width:100%; margin:0; align-self:auto; }
 .dish-pair__name{ margin-top:-6px; }
 .dish-pair__name .dish__name{ margin:0; font-size:clamp(1.15rem,5vw,1.4rem); }
@@ -459,6 +460,7 @@ main{ overflow-x:clip; }
   .dish-pair{ margin-top:72px; }
   .dish-pair__plates{ gap:40px; max-width:560px; margin:0 auto; }
   .dish-pair__item{ max-width:260px; }
+  .dish-pair__item:nth-child(2){ margin-top:60px; }
 
   .dishes__col--left  > *:nth-child(1){ order:1; }
   .dishes__col--right > *:nth-child(1){ order:2; }
@@ -656,6 +658,7 @@ main{ overflow-x:clip; }
   .dish-pair .dish__desc{ margin:0 auto; }
   .dish-pair__plates{ max-width:760px; gap:72px; margin-top:32px; }
   .dish-pair__item{ max-width:340px; }
+  .dish-pair__item:nth-child(2){ margin-top:80px; }
   .dish-pair .plate-block{ height:auto; }
   .dish-pair .plate{ height:auto; aspect-ratio:1/1; border-radius:50%; }
   .dish-pair .plate::before{ inset:10%; }
