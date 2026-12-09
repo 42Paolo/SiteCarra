@@ -3,12 +3,14 @@
 <head>
 <!-- ============================================================
   PAGINA CHI SIAMO — com'è fatta (guida completa: README.md)
-  • I testi sono qui sotto: ogni sezione ha un titolo in commento (01 LA NOSTRA STORIA, 02 L'AMBIENTE…).
+  • I testi sono qui sotto: ogni sezione ha un titolo in commento (01 SALA, 02 PERSONALE, 03 VINI).
     Cerca la frase con Cmd+F e cambiala.
-  • FOTO VERE: ora ci sono riquadri con la macchina fotografica (classe  ph ). Per mettere una foto:
-    dentro il riquadro, al posto del blocco  <span class="ph__in"> … </span>  scrivi
-        <img src="image/nome-foto.webp" alt="breve descrizione della foto" loading="lazy" />
-    e dal riquadro togli  role="img"  e  aria-label="…" . La foto riempie il riquadro da sola.
+  • La pagina ha 3 sezioni, in questo ordine: SALA, PERSONALE, VINI (ognuna ha il suo titolo in commento).
+  • FOTO: sono in image/chi-siamo/ (nome.webp). Per cambiarne una basta sostituire il file (con un nome nuovo)
+    e aggiornare il src della riga <img> corrispondente. Ogni foto sta in un riquadro (classe chi-tile).
+  • VIDEO (sezione PERSONALE): sono clip brevi, senza audio, in image/chi-siamo/personale-*.mp4 (+ l'immagine di
+    anteprima personale-*.webp). Partono quando entrano nello schermo, si sfocano a fine clip e ripartono.
+    La logica è in js/chi-siamo.js; la sfocatura in css/chi-siamo.css (cerca "chi-tile--video").
   • L'aspetto è in  css/chi-siamo.css  (e css/base.css per le parti uguali in tutto il sito).
   • Il menu a tendina e il footer sono ripetuti nelle altre pagine: se li cambi, cambiali uguali ovunque.
 ============================================================ -->
@@ -17,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1d4670" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole) con radici a Porto Venere: la nostra famiglia, la sala e il modo in cui cuciniamo il pescato." />
+<meta name="description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole) con radici a Porto Venere: la sala, il personale e i vini." />
 <title>In Piazza · Chi siamo</title>
 
 <link rel="canonical" href="https://42paolo.github.io/SiteCarra/chi-siamo.html" />
@@ -28,7 +30,7 @@
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="In Piazza" />
 <meta property="og:title" content="In Piazza · Chi siamo" />
-<meta property="og:description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole) con radici a Porto Venere: la nostra famiglia, la sala e il modo in cui cuciniamo il pescato." />
+<meta property="og:description" content="Chi siamo — In Piazza, cucina di mare alle Caldine (Fiesole) con radici a Porto Venere: la sala, il personale e i vini." />
 <meta property="og:url" content="https://42paolo.github.io/SiteCarra/chi-siamo.html" />
 <meta property="og:image" content="https://42paolo.github.io/SiteCarra/image/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -45,8 +47,8 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261209n" />
-<link rel="stylesheet" href="css/chi-siamo.css?v=20261209n" />
+<link rel="stylesheet" href="css/base.css?v=20261209q" />
+<link rel="stylesheet" href="css/chi-siamo.css?v=20261209q" />
 </head>
 
 <body>
@@ -74,97 +76,87 @@
 
     <div class="chi-seam" aria-hidden="true"></div>
 
-    <!-- ===== 01 · LA NOSTRA STORIA ===== -->
-    <section class="chi-sec reveal">
-      <p class="chi-eyebrow">La nostra storia</p>
-      <h2 class="chi-h2">Da Porto Venere<br/>alle Caldine</h2>
-      <p class="chi-lead">La nostra famiglia viene da Porto Venere, nel Golfo dei Poeti, dove il mare scandisce le giornate prima ancora dei mestieri. Quel modo di stare davanti al pesce — guardarlo, rispettarlo, cucinarlo senza coprirlo — lo abbiamo portato con noi alle Caldine, a due passi da Firenze.</p>
-      <p class="chi-lead">In Piazza è il nostro modo di raccontarlo: ricette liguri così come ci sono state tramandate, un pescato scelto ogni giorno e nessun ingrediente di troppo.</p>
-      <div class="ph ph--portrait" role="img" aria-label="Spazio foto: la storia del locale">
-        <span class="ph__in" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg>
-          <span>Foto del locale</span>
-        </span>
-      </div>
-    </section>
-
-    <!-- ===== 02 · L'AMBIENTE ===== -->
-    <section class="chi-sec reveal">
-      <p class="chi-eyebrow">L'ambiente</p>
-      <h2 class="chi-h2">Una sala<br/>fatta per restare</h2>
+    <!-- ===== 01 · SALA ===== -->
+    <section class="chi-sec reveal" id="sala" aria-labelledby="t-sala">
+      <p class="chi-eyebrow">La sala</p>
+      <h2 class="chi-h2" id="t-sala">Una sala<br/>fatta per restare</h2>
       <p class="chi-lead">Il nome è un indirizzo: Piazza dei Mezzadri, alle Caldine. La sala è pensata per fermarsi — a un pranzo che si allunga, a una cena senza orologio — e per lasciare la scena a ciò che conta: il mare, nel piatto.</p>
+      <p class="chi-lead">Luci calde, lampade azzurre sui tavoli, legno chiaro, canne e foglie secche: dentro, i colori del Golfo dei Poeti.</p>
       <div class="chi-gallery">
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: la sala">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto della sala</span></span>
-        </div>
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: la sala">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto della sala</span></span>
-        </div>
-        <div class="ph ph--landscape ph--span" role="img" aria-label="Spazio foto: la sala">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto della sala</span></span>
-        </div>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/giara-sala.webp" alt="Una grande giara blu in sala, con i tavoli apparecchiati sullo sfondo" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/tavolo-lampada-calici.webp" alt="Un tavolo apparecchiato con calici e una lampada azzurra" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r45 chi-tile--span">
+          <img src="image/chi-siamo/sala-candela.webp" alt="La sala con le lampade di tessuto e una candela sul tavolo" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/lampada-porto-venere.webp" alt="Una lampada azzurra e un calice davanti al quadro di Porto Venere" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/menu-crudo.webp" alt="Il menu del Crudo tenuto in mano al tavolo" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
 
-    <!-- ===== 03 · IL TEAM ===== -->
-    <section class="chi-sec reveal">
-      <p class="chi-eyebrow">Il team</p>
-      <h2 class="chi-h2">Una famiglia<br/>in cucina e in sala</h2>
+    <!-- ===== 02 · PERSONALE ===== -->
+    <section class="chi-sec reveal" id="personale" aria-labelledby="t-personale">
+      <p class="chi-eyebrow">Il personale</p>
+      <h2 class="chi-h2" id="t-personale">Una famiglia<br/>in cucina e in sala</h2>
       <p class="chi-lead">C'è chi sceglie il pescato al mattino, chi lo cucina con pazienza, chi lo porta in tavola con discrezione. Ogni passaggio ha le sue mani, e si riconosce nel piatto.</p>
+      <p class="chi-lead">Dalla Liguria alle Caldine, portiamo lo stesso modo di stare davanti al pesce: guardarlo, rispettarlo, cucinarlo senza coprirlo.</p>
       <div class="chi-gallery">
-        <div class="ph ph--landscape ph--span" role="img" aria-label="Spazio foto: il team">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto del team</span></span>
-        </div>
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: il team">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto del team</span></span>
-        </div>
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: il team">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Foto del team</span></span>
-        </div>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/cameriere-sala.webp" alt="Un cameriere con la maglietta Café del Mar porta un piatto in sala" width="1050" height="1400" loading="lazy" decoding="async" />
+          <figcaption class="chi-tile__cap">In sala</figcaption>
+        </figure>
+        <figure class="chi-tile chi-tile--r34">
+          <img src="image/chi-siamo/barista.webp" alt="Il barista di spalle alla macchina del caffè" width="1050" height="1400" loading="lazy" decoding="async" />
+          <figcaption class="chi-tile__cap">Al bancone</figcaption>
+        </figure>
+        <figure class="chi-tile chi-tile--video chi-tile--r45 chi-tile--span">
+          <video muted playsinline preload="none" poster="image/chi-siamo/personale-pizza.webp" width="480" height="640" aria-label="Il pizzaiolo sistema una pizza sul tavolo di lavoro" data-src="image/chi-siamo/personale-pizza.mp4"></video>
+          <figcaption class="chi-tile__cap">La pizza</figcaption>
+        </figure>
+        <figure class="chi-tile chi-tile--video chi-tile--r34">
+          <video muted playsinline preload="none" poster="image/chi-siamo/personale-cuoca.webp" width="540" height="960" aria-label="Una cuoca di spalle, con la maglietta Café del Mar, al lavoro in cucina" data-src="image/chi-siamo/personale-cuoca.mp4"></video>
+          <figcaption class="chi-tile__cap">In cucina</figcaption>
+        </figure>
+        <figure class="chi-tile chi-tile--video chi-tile--r34">
+          <video muted playsinline preload="none" poster="image/chi-siamo/personale-spaghetti.webp" width="540" height="960" aria-label="Un piatto di spaghetti rifinito a mano" data-src="image/chi-siamo/personale-spaghetti.mp4"></video>
+          <figcaption class="chi-tile__cap">Il piatto</figcaption>
+        </figure>
+        <figure class="chi-tile chi-tile--video chi-tile--r45 chi-tile--span">
+          <video muted playsinline preload="none" poster="image/chi-siamo/personale-crema.webp" width="540" height="960" aria-label="Una crema gialla dosata nel piatto con la sac à poche" data-src="image/chi-siamo/personale-crema.mp4"></video>
+          <figcaption class="chi-tile__cap">Il dettaglio</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ===== 04 · FILOSOFIA ===== -->
-    <section class="chi-sec reveal">
-      <p class="chi-eyebrow">La nostra filosofia</p>
-      <h2 class="chi-h2">Il mare al centro,<br/>poche cose intorno</h2>
-      <div class="chi-pillars">
-        <div class="chi-pillar">
-          <span class="chi-pillar__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 q7 -8 14 0 q7 8 14 0"/><path d="M22 16 l4 -3 v6 z"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/></svg></span>
-          <div><h3 class="chi-pillar__t">Il pescato del giorno</h3><p class="chi-pillar__d">Ogni mattina il meglio dalle barche del Golfo dei Poeti.</p></div>
-        </div>
-        <div class="chi-pillar">
-          <span class="chi-pillar__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5 C10 12 10 20 16 27 C22 20 22 12 16 5 Z"/><path d="M16 5 V27"/></svg></span>
-          <div><h3 class="chi-pillar__t">Tradizione ligure</h3><p class="chi-pillar__d">Dal pesto di Portovenere alla frittura ligure, le ricette di famiglia restano quelle di sempre.</p></div>
-        </div>
-        <div class="chi-pillar">
-          <span class="chi-pillar__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M16 5 q6 11 0 22 q-6 -11 0 -22"/><path d="M5 16 H27"/></svg></span>
-          <div><h3 class="chi-pillar__t">Sapori del territorio</h3><p class="chi-pillar__d">Olio, erbe e vini scelti per accompagnare il mare, mai per coprirlo.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== citazione ===== -->
-    <section class="chi-pull reveal">
-      <p class="chi-pull__q">Il mare si cucina per sottrazione: ciò che resta nel piatto è tutto ciò che serve.</p>
-      <span class="chi-pull__a">— In Piazza, Caldine</span>
-    </section>
-
-    <!-- ===== GALLERIA ===== -->
-    <section class="chi-sec reveal">
-      <p class="chi-eyebrow">Galleria</p>
-      <h2 class="chi-h2">Uno sguardo da vicino</h2>
-      <p class="chi-lead" style="text-align:center;">I piatti, la sala e il Golfo dei Poeti: qualche immagine di ciò che vi aspetta.</p>
+    <!-- ===== 03 · VINI ===== -->
+    <section class="chi-sec reveal" id="vini" aria-labelledby="t-vini">
+      <p class="chi-eyebrow">I vini</p>
+      <h2 class="chi-h2" id="t-vini">Bottiglie scelte<br/>per il pescato</h2>
+      <p class="chi-lead">Rossi, rosati, bianchi e bollicine, in bella vista sugli scaffali bianchi della sala: vini scelti per accompagnare il mare, mai per coprirlo.</p>
+      <p class="chi-lead">Al bancone, la selezione di liquori e distillati per chiudere la serata.</p>
       <div class="chi-gallery">
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: un piatto">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>I piatti</span></span>
-        </div>
-        <div class="ph ph--square" role="img" aria-label="Spazio foto: la sala">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>La sala</span></span>
-        </div>
-        <div class="ph ph--landscape ph--span" role="img" aria-label="Spazio foto: il golfo">
-          <span class="ph__in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="2"/><circle cx="24" cy="25" r="7"/><path d="M18 12l2.5-4h7l2.5 4"/></svg><span>Il golfo</span></span>
-        </div>
+        <figure class="chi-tile chi-tile--r43">
+          <img src="image/chi-siamo/vini-rossi.webp" alt="Scaffale con i vini rossi" width="1100" height="825" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r43">
+          <img src="image/chi-siamo/vini-bollicine.webp" alt="Scaffale con gli spumanti" width="1100" height="825" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r43 chi-tile--span">
+          <img src="image/chi-siamo/vini-baia-del-sole.webp" alt="Bottiglie di vino e olio in cassetta di legno, vicino a un quadro di mare" width="1100" height="825" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r11">
+          <img src="image/chi-siamo/vini-scaffale.webp" alt="Scaffale con vini rosati e bianchi" width="1100" height="825" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="chi-tile chi-tile--r11">
+          <img src="image/chi-siamo/bar-bottiglie.webp" alt="Il bancone del bar con la fila di bottiglie illuminata" width="1050" height="1400" loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
 
@@ -241,7 +233,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261209n"></script>
-<script src="js/chi-siamo.js?v=20261209n"></script>
+<script src="js/overlay.js?v=20261209q"></script>
+<script src="js/chi-siamo.js?v=20261209q"></script>
 </body>
 </html>

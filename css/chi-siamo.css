@@ -2,7 +2,7 @@
    IN PIAZZA — stili della pagina CHI SIAMO (chi-siamo.html)
    Gli stili condivisi (colori, logo, footer, menu a tendina) stanno in base.css.
    Qui: la parte alta con la foto di Porto Venere e l'onda, le sezioni di testo,
-   i riquadri-foto, la citazione e la galleria.
+   i riquadri foto/video delle sezioni Sala, Personale e Vini.
    ============================================================ */
 /* ============================================================
    IN PIAZZA — pagina CHI SIAMO
@@ -84,44 +84,39 @@
 .chi-lead{ font-size:14.5px; font-weight:300; line-height:1.75; color:var(--ink); margin:0; }
 .chi-lead + .chi-lead{ margin-top:14px; }
 
-/* ---------- placeholder foto — sobrio, senza cornici vistose ---------- */
-.ph{
-  position:relative; width:100%; margin-top:30px;
+/* ---------- riquadri foto / video ---------- */
+.chi-gallery{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.chi-tile{
+  position:relative; margin:0; overflow:hidden;
   background:linear-gradient(155deg, #f2ede5, #e8e1d4);
   border:1px solid rgba(29,70,112,.1);
-  display:grid; place-items:center; overflow:hidden;
 }
-.ph__in{ display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink-soft); }
-.ph__in svg{ width:30px; height:30px; opacity:.5; }
-.ph__in span{ font:600 9.5px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; text-align:center; padding:0 20px; }
-.ph--portrait{ aspect-ratio:3/4; }
-.ph--landscape{ aspect-ratio:16/10; }
-.ph--square{ aspect-ratio:1/1; }
-/* foto vera dentro il riquadro: lo riempie tagliando i bordi in eccesso (vedi la guida in testa a chi-siamo.html) */
-.ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-
-/* ---------- pilastri filosofia ---------- */
-.chi-pillars{ margin-top:6px; }
-.chi-pillar{ position:relative; padding:22px 0; border-top:1px solid var(--line); display:flex; gap:16px; align-items:flex-start; }
-.chi-pillar:last-child{ border-bottom:1px solid var(--line); }
-.chi-pillar__ico{ flex:none; width:30px; height:30px; color:var(--gold-line); margin-top:2px; }
-.chi-pillar__ico svg{ width:100%; height:100%; }
-.chi-pillar__t{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.28rem; color:var(--navy); margin:0 0 5px; }
-.chi-pillar__d{ font-size:13.5px; font-weight:300; line-height:1.6; color:var(--ink); margin:0; }
-
-/* ---------- citazione full-bleed ---------- */
-.chi-pull{ position:relative; padding:72px var(--pad); text-align:center; background:var(--navy); color:#fff; overflow:hidden; }
-.chi-pull::before{
-  content:"\201C"; position:absolute; top:10px; left:50%; transform:translateX(-50%);
-  font-family:var(--serif); font-size:112px; line-height:1; color:rgba(233,211,161,.25);
+.chi-tile--span{ grid-column:1 / -1; }
+.chi-tile--r34{ aspect-ratio:3/4; }
+.chi-tile--r45{ aspect-ratio:4/5; }
+.chi-tile--r43{ aspect-ratio:4/3; }
+.chi-tile--r11{ aspect-ratio:1/1; }
+/* la foto/il video riempie il riquadro tagliando i bordi in eccesso */
+.chi-tile img,
+.chi-tile video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.chi-tile__cap{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:34px 14px 12px; pointer-events:none;
+  font:600 10px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:#fff;
+  background:linear-gradient(0deg, rgba(8,19,33,.55), rgba(8,19,33,0));
 }
-.chi-pull__q{ position:relative; font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.34rem,6.4vw,1.82rem); line-height:1.42; margin:0 auto; max-width:15.5em; }
-.chi-pull__a{ position:relative; display:block; margin-top:20px; font:600 10px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:#e9d3a1; }
 
-/* ---------- galleria ---------- */
-.chi-gallery{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.chi-gallery .ph{ margin-top:0; }
-.chi-gallery .ph--span{ grid-column:1 / -1; }
+/* VIDEO — clip brevi senza audio. Il passaggio da una ripetizione alla successiva (e l'ingresso nello schermo)
+   avviene con una sfocatura: il video è sfocato prima di partire e a fine clip, nitido mentre scorre.
+   Durate e curve: --blur-t e --ease. Senza JavaScript o con "riduci animazioni" resta l'immagine di anteprima. */
+.chi-tile--video{ --blur-t:.55s; }
+.chi-tile--video video{
+  filter:blur(0); transform:scale(1);
+  transition:filter var(--blur-t) var(--ease), transform var(--blur-t) var(--ease), opacity var(--blur-t) var(--ease);
+}
+.js .chi-tile--video video{ filter:blur(18px); transform:scale(1.06); }
+.js .chi-tile--video.is-playing video{ filter:blur(0); transform:scale(1); }
+.js .chi-tile--video.is-blur video{ filter:blur(18px); transform:scale(1.06); opacity:.82; }
 
 /* ---------- CTA finale ---------- */
 .chi-cta{ padding:58px var(--pad) 8px; text-align:center; }
@@ -141,6 +136,7 @@
 
 @media (prefers-reduced-motion: reduce){
   .chi-hero__in{ animation:none !important; }
+  .js .chi-tile--video video{ filter:none !important; transform:none !important; transition:none !important; }
   .js .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
 }
 
@@ -152,6 +148,8 @@
    quindi basta ancorare i testi tramite --wide-pad.
    ============================================================ */
 @media (min-width:1024px){
+  .chi-gallery,
+  .chi-lead{ max-width:760px; margin-left:auto; margin-right:auto; }   /* testi e foto restano a misura di colonna, non diventano enormi */
   .chi-hero,
   .chi-sec,
   .chi-cta{

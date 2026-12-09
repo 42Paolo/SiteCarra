@@ -14,7 +14,7 @@ si controlla, si pubblica.
 |---|---|---|
 | **Nome, descrizione o foto di un piatto**, aggiungere o togliere un piatto | `js/menu-data.js` | Ogni piatto è una riga. In cima al file ci sono le istruzioni. |
 | **Preparare la foto di un piatto nuovo** | `strumenti/prepara-foto.py` | Vedi «Foto di un piatto» qui sotto. |
-| **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Ogni sezione ha un titolo in commento. |
+| **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Tre sezioni: Sala, Personale, Vini (titolo in commento). Foto e video: `image/chi-siamo/`. |
 | **Indirizzo, telefono, orari** | `dove-siamo.html` (scheda) e il footer di `index.html` e `chi-siamo.html` | Cerca la vecchia scritta in tutti i file (Cmd+Maiusc+F): compare in più posti. |
 | **Link Facebook / Tripadvisor / Google** | `js/overlay.js` (elenco `SOCIAL`) | Cambia solo l'indirizzo tra virgolette. |
 | **Il logo** | `image/logo/` | Sostituisci `logo-lettering.webp` (scritte) e `logo-ornaments.webp` (stella) con file della stessa forma. |
@@ -74,7 +74,7 @@ python3 -m http.server 8080      # poi apri http://localhost:8080
 
 ```
 index.html            la pagina del MENU (Antipasti · Il Crudo · Primi · Secondi · Dolci)
-chi-siamo.html        la storia del locale
+chi-siamo.html        Sala · Personale · Vini (foto e video in image/chi-siamo/)
 dove-siamo.html       indirizzo, orari, mappa, chiamata
 
 js/
@@ -92,6 +92,7 @@ css/
 
 fonts/                i caratteri del sito (Playfair Display, Inter, Cormorant Garamond)
 image/
+  chi-siamo/          foto e video di «Chi siamo» (sala, personale, vini)
   piatti/             foto dei piatti (due misure: nome.webp e nome-450.webp)
   sfondi/             disegni a china sullo sfondo (solo telefono e tablet)
   separatori/         foto di Porto Venere tra i piatti e in cima alle pagine
