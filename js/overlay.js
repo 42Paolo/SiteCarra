@@ -15,26 +15,24 @@
   /* ---------- SOCIAL (UNICO elenco: menu a tendina + footer di tutte le pagine) ----------
      Per cambiare un link modifica SOLO `href` qui sotto. Con href vuoto l'icona resta
      visibile ma non cliccabile (segnaposto). Ordine = ordine delle icone.
+     I loghi sono i file ufficiali in image/loghi/ (campo `logo`).
      INSTAGRAM: scrivi il link del profilo in `href` (es. 'https://www.instagram.com/nome-profilo/'). */
   var SOCIAL = [
-    { name:'Facebook',    href:'https://www.facebook.com/InPiazzaCaldine/', glyph:'f' },
-    { name:'Instagram',   href:'', cls:'social-dot--ig',
-      svg:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>' },
-    { name:'Google',       href:'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA',
-      svg:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 7.4A8 8 0 1 0 20 12h-7.5"/></svg>' }
+    { name:'Facebook',    href:'https://www.facebook.com/InPiazzaCaldine/', logo:'image/loghi/facebook.svg' },
+    { name:'Instagram',   href:'',                                          logo:'image/loghi/instagram.svg' },
+    { name:'Google',      href:'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA', logo:'image/loghi/google.svg', badge:true }
   ];
   document.querySelectorAll('[data-social]').forEach(function(box){
     SOCIAL.forEach(function(sc){
-      var inner = sc.svg || '<span aria-hidden="true">'+sc.glyph+'</span>';
       var el = document.createElement(sc.href ? 'a' : 'span');
-      el.className = 'social-dot' + (sc.cls ? ' ' + sc.cls : '');
+      el.className = 'social-dot social-dot--logo' + (sc.badge ? ' social-dot--badge' : '');
       if(sc.href){
         el.href = sc.href; el.target = '_blank'; el.rel = 'noopener noreferrer';
         el.setAttribute('aria-label', sc.name);
       } else {
         el.setAttribute('aria-hidden', 'true');
       }
-      el.innerHTML = inner;
+      el.innerHTML = '<img src="'+sc.logo+'" alt="" width="64" height="64" decoding="async">';
       box.appendChild(el);
     });
   });
