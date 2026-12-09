@@ -53,7 +53,7 @@ window.IP_MENU = {
   ],
   primi: [
     { n:"Linguine Vongole veraci e Bottarga", d:"Bottarga tagliata a coltello.", img:"image/piatti/linguine-vongole.webp" },
-    { n:"Paccheri alla Triglia di scoglio" },
+    { n:"Paccheri alla Triglia di scoglio", img:"image/piatti/paccheri-triglia-scoglio.webp" },
     { n:"Paccheri Tonno fresco e Pomodorini", d:"Su tartare di tonno crudo." },
     { n:"Pansotti Capesante e Gambero Rosa", d:"Su tartare di gambero rosa e gambero rosso in purezza.", img:"image/piatti/pansotti-gambero-rosa.webp" },
     { n:"Gnocchi alla Batì", d:"Scampi e curry con flambè d'Armagnac." },
