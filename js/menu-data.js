@@ -67,7 +67,7 @@ window.IP_MENU = {
     { n:"Gran Frittura Ligure", d:"Stecco di cozze, acciughe di Monterosso impanate, sarde, acciughe, triglie, San Pietro, calamari, gamberi, patate fritte.", img:"image/piatti/frittura-ligure.webp" },
     { n:"Gran Grigliata di Pescato", d:"Tonno, gambero rosa, mazzancola, capesante, calamari su letto di verdure.", img:"image/piatti/gran-grigliata.webp" },
     { n:"Grigliata di Calamari", img:"image/piatti/grigliata-calamari.webp" },
-    { n:"Grigliata di Mazzancolle" },
+    { n:"Grigliata di Mazzancolle", img:"image/piatti/grigliata-mazzancolle.webp" },
     { n:"Tagliata di Tonno alla Ligure", img:"image/piatti/tagliata-tonno.webp" },
     { n:"Polpo alla Diavola", img:"image/piatti/polpo-alla-diavola.webp" },
     { group:"Pescato al Forno", d:"In base al pescato.", items:[
