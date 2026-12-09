@@ -225,6 +225,7 @@ main{ overflow-x:clip; }
   background-repeat:no-repeat;
   padding-bottom:200px;
 }
+.category[data-cat="dolci"] .dishes__col{ gap:60px; }   /* Dolci: piu' aria in verticale tra un piatto e l'altro (le altre categorie restano a --stack-gap) */
 
 .cat-head{ position:relative; margin-bottom:26px; }
 .cat-title{ font-family:var(--serif); font-style:italic; font-weight:500;
@@ -343,6 +344,8 @@ main{ overflow-x:clip; }
     -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
             mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
   }
+  /* Dolci: piu' aria tra le righe di piatti (le altre categorie restano a 52px). Su desktop le righe sono alte 86vh: li' non serve. */
+  .category[data-cat="dolci"] .dishes{ row-gap:76px; }
 }
 @media (min-width:1024px){
   /* desktop: nessuno sfondo dedicato, la sezione è identica agli altri piatti */
