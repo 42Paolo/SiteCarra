@@ -56,7 +56,7 @@ window.IP_MENU = {
     { n:"Paccheri alla Triglia di scoglio", img:"image/piatti/paccheri-triglia-scoglio.webp" },
     { n:"Paccheri Tonno fresco e Pomodorini", d:"Su tartare di tonno crudo." },
     { n:"Pansotti Capesante e Gambero Rosa", d:"Su tartare di gambero rosa e gambero rosso in purezza.", img:"image/piatti/pansotti-gambero-rosa.webp" },
-    { n:"Gnocchi alla Batì", d:"Scampi e curry con flambè d'Armagnac." },
+    { n:"Gnocchi alla Batì", d:"Scampi e curry con flambè d'Armagnac.", img:"image/piatti/gnocchi-bati.webp" },
     { n:"Caciucco", d:"Su ordinazione.", img:"image/piatti/caciucco.webp" },
     { n:"Linguine ai Muscoli", d:"Della Palmaria.", img:"image/piatti/linguine-muscoli.webp" },
     { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto-2.webp" },
