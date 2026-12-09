@@ -69,7 +69,7 @@ window.IP_MENU = {
     { n:"Grigliata di Calamari", img:"image/piatti/grigliata-calamari.webp" },
     { n:"Grigliata di Mazzancolle" },
     { n:"Tagliata di Tonno alla Ligure", img:"image/piatti/tagliata-tonno.webp" },
-    { n:"Polpo alla Diavola" },
+    { n:"Polpo alla Diavola", img:"image/piatti/polpo-alla-diavola.webp" },
     { group:"Pescato al Forno", d:"In base al pescato.", items:[
       { n:"Orata", img:"image/piatti/pesce-al-forno.webp" },
       { n:"Branzino", img:"image/piatti/branzino.webp" }
