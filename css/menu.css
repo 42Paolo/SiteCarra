@@ -326,7 +326,7 @@ main{ overflow-x:clip; }
   /* Plateau Royale (secondo piatto): 105px più in basso, solo spostamento visivo */
   .dish-block--premium .dishes__col--right > :nth-child(2),
   .dish-block--premium .dishes__col--left  > :nth-child(2){ position:relative; top:105px; }
-  .dish-block--premium .plate-block{ width:min(88vw, 520px); margin-left:auto; margin-right:auto; align-self:center; height:auto; }
+  .dish-block--premium .plate-block{ width:min(88vw, 520px, 100%); margin-left:auto; margin-right:auto; align-self:center; height:auto; }
   .dish-block--premium .plate{ width:100%; height:auto; aspect-ratio:1/1; border-radius:50%; }
   .dish-block--premium .text-block{ width:100%; max-width:34ch; margin:22px auto 0; align-self:center; }
   .dish-block--premium .dish__name{ font-size:clamp(1.7rem, 7.4vw, 2.3rem); margin-bottom:10px; }
