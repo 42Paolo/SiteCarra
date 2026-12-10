@@ -4,7 +4,8 @@
 <!-- ============================================================
   PAGINA DOVE SIAMO — com'è fatta (guida completa: README.md)
   • Indirizzo: cerca  dove-card__addr  ·  telefono: cerca  tel:  ·  mappa: il pulsante «Come arrivare».
-    Se cambiano, aggiornali anche nel footer di index.html e chi-siamo.html e nei dati per Google (in index.html).
+  • Orari: cerca  orari  (Pizzeria, Cucina di mare, Bar · Pasticceria). Stesso blocco nel footer di index.html e chi-siamo.html.
+    Se cambiano indirizzo o orari, aggiornali anche nei footer e nei dati per Google (in index.html).
   • L'aspetto è in  css/dove-siamo.css  (e css/base.css per le parti uguali in tutto il sito).
 ============================================================ -->
 <meta charset="UTF-8" />
@@ -12,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1d4670" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="description" content="Dove siamo — In Piazza, cucina di mare alle porte di Firenze: Piazza dei Mezzadri, 50014 Caldine · Fiesole (FI). Come arrivare e come chiamarci." />
+<meta name="description" content="Dove siamo — In Piazza, cucina di mare alle porte di Firenze: Piazza dei Mezzadri, 50014 Caldine · Fiesole (FI). Orari, come arrivare e come chiamarci." />
 <title>In Piazza · Dove siamo</title>
 
 <link rel="canonical" href="https://42paolo.github.io/SiteCarra/dove-siamo.html" />
@@ -23,7 +24,7 @@
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="In Piazza" />
 <meta property="og:title" content="In Piazza · Dove siamo" />
-<meta property="og:description" content="Dove siamo — In Piazza, cucina di mare alle porte di Firenze: Piazza dei Mezzadri, 50014 Caldine · Fiesole (FI). Come arrivare e come chiamarci." />
+<meta property="og:description" content="Dove siamo — In Piazza, cucina di mare alle porte di Firenze: Piazza dei Mezzadri, 50014 Caldine · Fiesole (FI). Orari, come arrivare e come chiamarci." />
 <meta property="og:url" content="https://42paolo.github.io/SiteCarra/dove-siamo.html" />
 <meta property="og:image" content="https://42paolo.github.io/SiteCarra/image/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -40,8 +41,8 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261209q" />
-<link rel="stylesheet" href="css/dove-siamo.css?v=20261209q" />
+<link rel="stylesheet" href="css/base.css?v=20261210b" />
+<link rel="stylesheet" href="css/dove-siamo.css?v=20261210b" />
 </head>
 
 <body>
@@ -76,6 +77,26 @@
         <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/>
       </svg>
       <p class="dove-card__addr">Piazza dei Mezzadri<br/>50014 Caldine · Fiesole (FI)</p>
+      <div class="dove-card__rule" aria-hidden="true"></div>
+
+      <div class="orari" role="group" aria-label="Orari di apertura">
+        <p class="orari__titolo">Orari</p>
+        <div class="orari__item">
+          <p class="orari__nome">Pizzeria</p>
+          <p class="orari__riga"><span class="orari__giorni">Tutti i giorni</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · 19:00&nbsp;–&nbsp;22:00</span></p>
+          <p class="orari__nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Anche d'asporto</p>
+        </div>
+        <div class="orari__item">
+          <p class="orari__nome">Cucina di mare</p>
+          <p class="orari__riga"><span class="orari__giorni">Giovedì – Sabato</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · 19:00&nbsp;–&nbsp;22:00</span></p>
+          <p class="orari__riga"><span class="orari__giorni">Domenica</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · solo pranzo</span></p>
+        </div>
+        <div class="orari__item">
+          <p class="orari__nome">Bar · Pasticceria</p>
+          <p class="orari__riga"><span class="orari__giorni">Tutti i giorni</span><span class="orari__ore">07:00&nbsp;–&nbsp;23:00</span></p>
+        </div>
+      </div>
+
       <div class="dove-card__rule" aria-hidden="true"></div>
 
       <div class="dove-card__actions">
@@ -151,6 +172,6 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261209q"></script>
+<script src="js/overlay.js?v=20261210b"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://42paolo.github.io/SiteCarra/image/og-image.jpg" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"In Piazza","url":"https://42paolo.github.io/SiteCarra/","description":"Cucina di mare alle Caldine, a due passi da Firenze.","servesCuisine":"Cucina di mare","image":"https://42paolo.github.io/SiteCarra/image/og-image.jpg","logo":"https://42paolo.github.io/SiteCarra/apple-touch-icon.png","telephone":"+39 055541114","address":{"@type":"PostalAddress","streetAddress":"Piazza dei Mezzadri","postalCode":"50014","addressLocality":"Caldine","addressRegion":"FI","addressCountry":"IT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:00"}],"hasMap":"https://maps.app.goo.gl/5trc5QQUGpTFEYTVA","hasMenu":"https://42paolo.github.io/SiteCarra/#antipasti","sameAs":["https://www.facebook.com/InPiazzaCaldine/","https://www.tripadvisor.com/Restaurant_Review-g12083518-d15848178-Reviews-In_Piazza-Caldine_Tuscany.html"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"In Piazza","url":"https://42paolo.github.io/SiteCarra/","description":"Cucina di mare alle Caldine, a due passi da Firenze.","servesCuisine":"Cucina di mare","image":"https://42paolo.github.io/SiteCarra/image/og-image.jpg","logo":"https://42paolo.github.io/SiteCarra/apple-touch-icon.png","telephone":"+39 055541114","address":{"@type":"PostalAddress","streetAddress":"Piazza dei Mezzadri","postalCode":"50014","addressLocality":"Caldine","addressRegion":"FI","addressCountry":"IT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"12:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"12:00","closes":"15:00"}],"department":[{"@type":"Restaurant","name":"Pizzeria In Piazza","servesCuisine":"Pizza","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"22:00"}]},{"@type":"CafeOrCoffeeShop","name":"Bar Pasticceria In Piazza","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"23:00"}]}],"hasMap":"https://maps.app.goo.gl/5trc5QQUGpTFEYTVA","hasMenu":"https://42paolo.github.io/SiteCarra/#antipasti","sameAs":["https://www.facebook.com/InPiazzaCaldine/","https://www.tripadvisor.com/Restaurant_Review-g12083518-d15848178-Reviews-In_Piazza-Caldine_Tuscany.html"]}
 </script>
 
 <!-- risorse critiche della prima schermata: richieste subito, con priorità alta -->
@@ -45,14 +45,14 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261209q" />
-<link rel="stylesheet" href="css/menu.css?v=20261209q" />
+<link rel="stylesheet" href="css/base.css?v=20261210b" />
+<link rel="stylesheet" href="css/menu.css?v=20261210b" />
 </head>
 
 <body>
 <script>try{var t=+sessionStorage.getItem('ip-menu-return');sessionStorage.removeItem('ip-menu-return');if(t&&Date.now()-t<8000)document.body.classList.add('menu-open','menu-instant')}catch(e){}</script>
-<script src="js/menu-data.js?v=20261209q"></script>
-<script src="js/menu-render.js?v=20261209q"></script>
+<script src="js/menu-data.js?v=20261210b"></script>
+<script src="js/menu-render.js?v=20261210b"></script>
 <div class="app" id="top">
 
   <!-- ===== HEADER STICKY (collassa allo scroll) ===== -->
@@ -183,7 +183,23 @@
   <footer class="site-footer" id="prenota">
     <div class="logo logo--foot"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></div>
     <p class="footer__line">Piazza dei Mezzadri · 50014 Caldine (FI)</p>
-    <p class="footer__line">Aperto tutti i giorni · 12:00 – 23:00</p>
+    <div class="orari orari--foot" role="group" aria-label="Orari di apertura">
+      <p class="orari__titolo">Orari</p>
+      <div class="orari__item">
+        <p class="orari__nome">Pizzeria</p>
+        <p class="orari__riga"><span class="orari__giorni">Tutti i giorni</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · 19:00&nbsp;–&nbsp;22:00</span></p>
+        <p class="orari__nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Anche d'asporto</p>
+      </div>
+      <div class="orari__item">
+        <p class="orari__nome">Cucina di mare</p>
+        <p class="orari__riga"><span class="orari__giorni">Giovedì – Sabato</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · 19:00&nbsp;–&nbsp;22:00</span></p>
+        <p class="orari__riga"><span class="orari__giorni">Domenica</span><span class="orari__ore">12:00&nbsp;–&nbsp;15:00 · solo pranzo</span></p>
+      </div>
+      <div class="orari__item">
+        <p class="orari__nome">Bar · Pasticceria</p>
+        <p class="orari__riga"><span class="orari__giorni">Tutti i giorni</span><span class="orari__ore">07:00&nbsp;–&nbsp;23:00</span></p>
+      </div>
+    </div>
     <div class="footer__social" data-social></div>
   </footer>
 
@@ -234,7 +250,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261209q"></script>
-<script src="js/menu.js?v=20261209q"></script>
+<script src="js/overlay.js?v=20261210b"></script>
+<script src="js/menu.js?v=20261210b"></script>
 </body>
 </html>
