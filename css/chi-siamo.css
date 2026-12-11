@@ -136,8 +136,7 @@
   font-family:var(--serif); font-style:italic; font-weight:500;
   font-size:clamp(1.7rem,7.4vw,2.1rem); line-height:1.15; color:var(--navy); margin:0;
 }
-.chi-cantina__sub{ font:500 10.5px/1.4 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin:8px 0 0; }
-.chi-cantina__testo{ font-size:14px; font-weight:300; line-height:1.7; color:var(--ink); max-width:34ch; margin:16px auto 22px; text-wrap:balance; }
+.chi-cantina__testo{ font-size:14px; font-weight:300; line-height:1.7; color:var(--ink); max-width:40ch; margin:14px auto 24px; text-wrap:balance; }
 .chi-cantina .dove-btn{ display:inline-flex; flex:none; padding:15px 26px; }
 
 /* ---------- CTA finale ---------- */
