@@ -14,7 +14,7 @@ si controlla, si pubblica.
 |---|---|---|
 | **Nome, descrizione o foto di un piatto**, aggiungere o togliere un piatto | `js/menu-data.js` | Ogni piatto è una riga. In cima al file ci sono le istruzioni. |
 | **Preparare la foto di un piatto nuovo** | `strumenti/prepara-foto.py` | Vedi «Foto di un piatto» qui sotto. |
-| **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Tre sezioni: Sala, Personale, Vini (titolo in commento). In fondo ai Vini c'è il riquadro «Dalla cantina» con il collegamento al sito de La Baia del Sole (cerca `chi-cantina` in `chi-siamo.html`). Foto e video: `image/chi-siamo/`. |
+| **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Tre sezioni: L'ambiente, Il personale, I vini (titolo in commento). Foto e video: `image/chi-siamo/`. |
 | **Indirizzo, telefono, orari** | `dove-siamo.html` (scheda), il footer di `index.html` e `chi-siamo.html`, i dati per Google in `index.html` (`openingHoursSpecification`) | Gli orari sono tre blocchi (Pizzeria, Cucina di mare, Bar · Pasticceria): cerca `orari` e cambiali uguali nei tre posti. La frase in fondo a `chi-siamo.html` (`chi-cta__sub`) cita i giorni della cucina di mare. |
 | **Link Facebook / Tripadvisor / Google** | `js/overlay.js` (elenco `SOCIAL`) | Cambia solo l'indirizzo tra virgolette. |
 | **Il logo** | `image/logo/` | Sostituisci `logo-lettering.webp` (scritte) e `logo-ornaments.webp` (stella) con file della stessa forma. |
