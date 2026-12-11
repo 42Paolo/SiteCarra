@@ -61,7 +61,7 @@ window.IP_MENU = {
     { n:"Linguine ai Muscoli", d:"Della Palmaria.", img:"image/piatti/linguine-muscoli.webp" },
     { n:"Linguine ai Frutti di mare", img:"image/piatti/linguine-frutti-di-mare-piatto-2.webp" },
     { n:"Trofie al Pesto di Portovenere", img:"image/piatti/trofie-pesto.webp" },
-    { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone." }
+    { n:"Gran Plateau di spaghetto alla chitarra all'astice", d:"Minimo 2 persone.", img:"image/piatti/spaghetto-chitarra-astice.webp" }
   ],
   secondi: [
     { n:"Gran Frittura Ligure", d:"Stecco di cozze, acciughe di Monterosso impanate, sarde, acciughe, triglie, San Pietro, calamari, gamberi, patate fritte.", img:"image/piatti/frittura-ligure.webp" },
