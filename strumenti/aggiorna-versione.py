@@ -22,21 +22,30 @@ import re
 radice = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 oggi = datetime.date.today().strftime("%Y%m%d")
 
-# se oggi hai già aggiornato, aggiunge una lettera in più (a, b, c...) per avere un numero sempre NUOVO
+# se oggi hai già aggiornato, aggiunge una lettera in più (a, b, c... poi aa, ab, ...) per avere un numero sempre NUOVO
 trovati = set()
 pagine = glob.glob(os.path.join(radice, "*.html"))
 for p in pagine:
-    trovati |= set(re.findall(r"\?v=(\d{8}[a-z]?)", open(p, encoding="utf-8").read()))
+    trovati |= set(re.findall(r"\?v=(\d{8}[a-z]*)", open(p, encoding="utf-8").read()))
 nuovo = oggi + "a"
-di_oggi = sorted(v for v in trovati if v.startswith(oggi))
+di_oggi = sorted((v for v in trovati if v.startswith(oggi)), key=lambda v: (len(v), v))
 if di_oggi:
-    ultima = di_oggi[-1][8:] or "`"       # "`" è il carattere prima di "a"
-    nuovo = oggi + chr(ord(ultima) + 1)
+    # la lettera avanza come un contatore: ...y, z, aa, ab, ... (mai simboli strani dopo la «z»)
+    lettere = list(di_oggi[-1][8:] or "")
+    i = len(lettere) - 1
+    while i >= 0 and lettere[i] == "z":
+        lettere[i] = "a"
+        i -= 1
+    if i >= 0:
+        lettere[i] = chr(ord(lettere[i]) + 1)
+    else:
+        lettere.insert(0, "a")
+    nuovo = oggi + "".join(lettere) if di_oggi[-1][8:] else oggi + "a"
 
 for p in pagine:
     testo = open(p, encoding="utf-8").read()
     # solo i link a css/ e js/ delle pagine (le immagini negli stili hanno il loro numero)
-    nuovo_testo = re.sub(r'((?:css|js)/[\w.-]+\.(?:css|js))\?v=\d{8}[a-z]?', r"\1?v=" + nuovo, testo)
+    nuovo_testo = re.sub(r'((?:css|js)/[\w.-]+\.(?:css|js))\?v=\d{8}[a-z]*', r"\1?v=" + nuovo, testo)
     if nuovo_testo != testo:
         open(p, "w", encoding="utf-8").write(nuovo_testo)
         print("Aggiornato:", os.path.basename(p))

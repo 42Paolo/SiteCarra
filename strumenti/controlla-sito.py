@@ -172,7 +172,7 @@ else:
 print("\n4) Numero di versione dei file css/js (?v=…)")
 versioni = set()
 for p in PAGINE:
-    versioni |= set(re.findall(r'(?:css|js)/[\w.-]+\.(?:css|js)\?v=(\d{8}[a-z]?)', leggi(p)))
+    versioni |= set(re.findall(r'(?:css|js)/[\w.-]+\.(?:css|js)\?v=(\d{8}[a-z]*)', leggi(p)))
 if len(versioni) == 1:
     ok(f"stessa versione ovunque ({next(iter(versioni))})")
 else:
