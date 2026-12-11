@@ -204,6 +204,11 @@ main{ overflow-x:clip; }
   100%{ background-position:-100% 0; }
 }
 .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-antipasti2.webp'); background-size:100% auto; background-position:top center; padding-bottom:64px; }
+/* Il Crudo, secondo blocco (da «Tartare di Tonno e Frutti di Bosco» al Gran Plateau): sfondo con pesce scorpione, tartaruga e pesci bandiera.
+   Stessa misura degli altri sfondi (793x1983), ancorato in alto; il crema è quello del sito, quindi non si vede nessun bordo. */
+.category[data-cat="crudo"]     .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-crudo2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat;
+  /* altezza minima = 82% dell'immagine (2,5 volte la larghezza): i pesci bandiera finiscono all'81%, quindi non vengono mai tagliati */
+  min-height:calc(2.05 * min(100vw, var(--app-max))); }
 /* Primi, secondo blocco. L'immagine bg-primi2-esteso.webp = la vecchia bg-primi2 (pesci + piovra) con SOPRA
    la sua parte alta copiata a specchio (pesci rimessi dritti): così lo sfondo copre anche Gnocchi e Caciucco.
    La parte originale resta a 460px dall'alto (la piovra e il pulsante «Chi siamo» dipendono da questo);
@@ -429,6 +434,7 @@ main{ overflow-x:clip; }
   .category[data-cat="secondi"],
   .category[data-cat="dolci"],
   .category[data-cat="antipasti"] .dish-block[data-block-idx="1"],
+  .category[data-cat="crudo"]     .dish-block[data-block-idx="1"],
   .category[data-cat="primi"]     .dish-block[data-block-idx="1"],
   .category[data-cat="secondi"]   .dish-block[data-block-idx="0"],
   .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{
@@ -436,6 +442,7 @@ main{ overflow-x:clip; }
     background-color:var(--bg-base);
   }
   .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ padding-bottom:0; }
+  .category[data-cat="crudo"]     .dish-block[data-block-idx="1"]{ min-height:0; }   /* lo sfondo c'è solo su telefono: niente altezza minima */
   .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{ padding-bottom:0; }
   .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ margin-top:0; padding-top:0; padding-bottom:0; }
   .category[data-cat="dolci"]{ padding-bottom:40px; }
