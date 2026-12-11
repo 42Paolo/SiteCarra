@@ -105,10 +105,11 @@
 }
 
 /* ============================================================
-   CHIUSURA — rosa dei venti + citazione
+   CHIUSURA — stella del logo + citazione
    ============================================================ */
 .dove-close{ position:relative; text-align:center; padding:52px var(--pad) 64px; }
-.dove-close__compass{ width:52px; height:52px; margin:0 auto 22px; color:var(--ink-soft); opacity:.6; }
+/* la stella del logo (stesso file dell'header), tenue e appena sfocata */
+.dove-close__star{ display:block; width:76px; height:76px; margin:0 auto 14px; object-fit:contain; opacity:.6; filter:blur(.8px); }
 .dove__quote{
   font-family:var(--serif); font-style:italic; font-weight:400;
   font-size:clamp(.92rem,3.9vw,1.04rem); line-height:1.6; color:var(--ink);
