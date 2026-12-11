@@ -393,7 +393,10 @@ main{ overflow-x:clip; }
 .category[data-cat="antipasti"],
 .category[data-cat="crudo"]{ padding-bottom:0; }
 .category[data-cat="secondi"]{ padding-bottom:0; }
-.photo-sep + .category{ padding-top:0; }
+/* ...ma il titolo della sezione che segue la foto non deve toccarla: un po' di respiro */
+.photo-sep + .category{ padding-top:46px; }
+/* idem per il piatto che segue una foto dentro la lista (i blocchi in evidenza hanno già il loro spazio) */
+.photo-sep--inline + .dish-block:not(.dish-block--premium){ padding-top:36px; }
 /* la foto di Porto Venere dopo antipasti e crudo è attaccata alla sezione in evidenza (Gran Catalana / Plateau Royale): niente striscia in mezzo */
 .category[data-cat="antipasti"] + .photo-sep,
 .category[data-cat="crudo"] + .photo-sep{ margin-top:0; }
@@ -436,6 +439,8 @@ main{ overflow-x:clip; }
   .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{ padding-bottom:0; }
   .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ margin-top:0; padding-top:0; padding-bottom:0; }
   .category[data-cat="dolci"]{ padding-bottom:40px; }
+  .photo-sep + .category{ padding-top:64px; }
+  .photo-sep--inline + .dish-block:not(.dish-block--premium){ padding-top:56px; }
 
   /* niente piovra su tablet e desktop: il link "Chi Siamo" (che sta dentro il cartiglio della piovra) non c'è */
   .primi-cta{ display:none; }
@@ -593,6 +598,7 @@ main{ overflow-x:clip; }
       0 40px 70px -32px rgba(22,54,90,.4),
       0 2px 0 0 rgba(255,255,255,.6) inset;
   }
+  .photo-sep--dv9 + .dish-block:not(.dish-block--premium){ padding-top:0; }   /* la cornice ha già 48px di margine */
   .photo-sep--dv9::before{
     content:"";
     position:absolute; inset:10px;
