@@ -79,8 +79,10 @@
 .chi-h2{
   font-family:var(--serif); font-style:italic; font-weight:500;
   font-size:clamp(1.9rem,8.4vw,2.5rem); line-height:1.16; color:var(--navy);
-  margin:0 0 22px; text-align:center;
+  margin:0 0 22px; text-align:center; text-wrap:balance;   /* i titoli lunghi vanno a capo in righe bilanciate */
 }
+/* le frasi lunghe sotto i titoletti (L'ambiente, Il personale, I vini) sono un po' più piccole dei titoli corti, così stanno su tre righe */
+.chi-h2--frase{ font-size:clamp(1.55rem,7.2vw,2.15rem); line-height:1.2; }
 .chi-lead{ font-size:14.5px; font-weight:300; line-height:1.75; color:var(--ink); margin:0; }
 .chi-lead + .chi-lead{ margin-top:14px; }
 
