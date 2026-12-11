@@ -122,10 +122,16 @@
 
 /* ---------- cantina dei vini: da dove arrivano + collegamento al loro sito ---------- */
 .chi-cantina{
-  margin:34px 0 0; padding:30px 8px 32px; text-align:center;
-  border-top:1px solid rgba(200,161,58,.45); border-bottom:1px solid rgba(200,161,58,.45);
+  margin:34px 0 0; padding:0 8px 32px; text-align:center;
+  border-bottom:1px solid rgba(200,161,58,.45);
 }
-.chi-cantina__kicker{ font:600 10.5px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--gold-deep); margin:0 0 12px; }
+/* il filetto in alto è spezzato al centro: «Dalla cantina» sta dentro il taglio */
+.chi-cantina__kicker{
+  display:flex; align-items:center; gap:16px; margin:0 -8px 26px;
+  font:600 10.5px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--gold-deep);
+}
+.chi-cantina__kicker::before,.chi-cantina__kicker::after{ content:""; flex:1; height:1px; background:rgba(200,161,58,.45); }
+.chi-cantina__kicker span{ margin-right:-.32em; }   /* l'ultimo spazio tra le lettere non sposta il testo dal centro */
 .chi-cantina__nome{
   font-family:var(--serif); font-style:italic; font-weight:500;
   font-size:clamp(1.7rem,7.4vw,2.1rem); line-height:1.15; color:var(--navy); margin:0;
