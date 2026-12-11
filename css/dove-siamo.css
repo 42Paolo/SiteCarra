@@ -108,8 +108,8 @@
    CHIUSURA — stella del logo + citazione
    ============================================================ */
 .dove-close{ position:relative; text-align:center; padding:52px var(--pad) 64px; }
-/* la stella del logo (stesso file dell'header), tenue e appena sfocata */
-.dove-close__star{ display:block; width:76px; height:76px; margin:0 auto 14px; object-fit:contain; opacity:.6; filter:blur(.8px); }
+/* la stella del logo (stesso file dell'header), nitida e leggermente trasparente */
+.dove-close__star{ display:block; width:76px; height:76px; margin:0 auto 14px; object-fit:contain; opacity:.65; }
 .dove__quote{
   font-family:var(--serif); font-style:italic; font-weight:400;
   font-size:clamp(.92rem,3.9vw,1.04rem); line-height:1.6; color:var(--ink);
