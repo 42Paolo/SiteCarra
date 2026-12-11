@@ -17,8 +17,8 @@
 })();
 
 /* ============================================================
-   VIDEO della sezione PERSONALE
-   Clip brevi, senza audio. Partono quando il riquadro entra nello schermo e si fermano quando esce.
+   VIDEO di «La sala» e «Il personale»
+   Clip senza audio. Partono quando il riquadro entra nello schermo e si fermano quando esce.
    A fine clip il video resta fermo un momento, si sfoca, riparte dall'inizio e torna nitido
    (la sfocatura è in css/chi-siamo.css, classe .is-blur / .is-playing).
    Con "riduci animazioni" attivo non parte nulla: resta l'immagine di anteprima.

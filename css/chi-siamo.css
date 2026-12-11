@@ -100,6 +100,7 @@
 /* la foto/il video riempie il riquadro tagliando i bordi in eccesso */
 .chi-tile img,
 .chi-tile video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.chi-tile--top video{ object-position:50% 12%; }   /* il soggetto sta nella parte alta dell'inquadratura: il taglio parte dal basso */
 .chi-tile__cap{
   position:absolute; left:0; right:0; bottom:0; z-index:2;
   padding:34px 14px 12px; pointer-events:none;
