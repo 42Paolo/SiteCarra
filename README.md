@@ -16,7 +16,8 @@ si controlla, si pubblica.
 | **Preparare la foto di un piatto nuovo** | `strumenti/prepara-foto.py` | Vedi «Foto di un piatto» qui sotto. |
 | **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Tre sezioni: L'ambiente, Il personale, I vini (titolo in commento). Foto e video: `image/chi-siamo/`. |
 | **Indirizzo, telefono, orari** | `dove-siamo.html` (scheda), il footer di `index.html` e `chi-siamo.html`, i dati per Google in `index.html` (`openingHoursSpecification`) | Gli orari sono tre blocchi (Pizzeria, Cucina di mare, Bar · Pasticceria): cerca `orari` e cambiali uguali nei tre posti. La frase in fondo a `chi-siamo.html` (`chi-cta__sub`) cita i giorni della cucina di mare. |
-| **Link Facebook / Tripadvisor / Google** | `js/overlay.js` (elenco `SOCIAL`) | Cambia solo l'indirizzo tra virgolette. |
+| **Link Facebook / Instagram / Tripadvisor / Google** | `js/overlay.js` (elenco `SOCIAL`) | Cambia solo l'indirizzo tra virgolette. Instagram è ancora vuoto: va scritto il link del profilo (o tolta l'icona). |
+| **Dati dell'impresa (ragione sociale, partita IVA, sede, email), privacy, allergeni** | `privacy.html` e la riga in fondo a ogni pagina (`footer__legal`); l'avviso allergeni anche in fondo a `index.html` (`menu-note`) | I dati ancora da compilare sono scritti `[[COSÌ]]`: cercali con Cmd+F in tutto il progetto. Se cambiano, cambiali in tutte le pagine (`controlla-sito.py` verifica che la riga legale sia uguale ovunque). Le frasi sul pesce crudo e sui prodotti congelati devono essere confermate dal ristorante. |
 | **Il logo** | `image/logo/` | Sostituisci `logo-lettering.webp` (scritte) e `logo-ornaments.webp` (stella) con file della stessa forma. |
 | **Colori e caratteri** | `css/base.css`, in cima (`:root`) | I colori hanno un nome (`--navy`, `--gold`…): cambia il valore. |
 | **Titolo e descrizione su Google** | l'inizio (`<head>`) di ogni pagina | Righe `<title>` e `<meta name="description">`. |
@@ -43,9 +44,12 @@ Se manca Pillow: `pip3 install pillow`.
 ```bash
 python3 strumenti/controlla-sito.py       # controlla foto mancanti, testi dimenticati, parti non uguali
 python3 strumenti/aggiorna-versione.py    # solo se hai toccato file dentro css/ o js/ (anche menu-data.js)
+python3 strumenti/crea-zip.py             # prepara il file ZIP per il nuovo dominio (vedi «Il nuovo dominio» sotto)
 ```
 
 Il controllo ti dice in italiano cosa non va. Se alla fine c'è scritto «nessun errore ✔» sei a posto.
+Nella sezione 7 elenca anche i **dati ancora da compilare** (le scritte `[[COSÌ]]`, il link Instagram vuoto):
+finché ce n'è anche uno solo, la riga finale dice che la consegna non è pronta.
 
 **Pubblicare** (da VS Code, scheda *Source Control*):
 1. Seleziona **solo i file che hai cambiato tu** (le foto nuove comprese). Le cartelle di lavoro come
@@ -76,6 +80,7 @@ python3 -m http.server 8080      # poi apri http://localhost:8080
 index.html            la pagina del MENU (Antipasti · Il Crudo · Primi · Secondi · Dolci)
 chi-siamo.html        Sala · Personale · Vini (foto e video in image/chi-siamo/)
 dove-siamo.html       indirizzo, orari, mappa, chiamata
+privacy.html          privacy, cookie, allergeni e note legali (con i dati dell'impresa)
 
 js/
   menu-data.js        ★ I PIATTI (nomi, descrizioni, foto): il file che si tocca di più
@@ -85,10 +90,11 @@ js/
   chi-siamo.js        apparizione dolce delle sezioni di «Chi siamo»
 
 css/
-  base.css            colori, caratteri, logo, footer, menu a tendina (tutte le pagine)
+  base.css            colori, caratteri, logo, barra in alto, footer, menu a tendina (tutte le pagine)
   menu.css            aspetto della pagina menu
   chi-siamo.css       aspetto di «Chi siamo»
   dove-siamo.css      aspetto di «Dove siamo»
+  legale.css          aspetto di «Privacy e note legali»
 
 fonts/                i caratteri del sito (Playfair Display, Inter, Cormorant Garamond)
 image/
@@ -99,7 +105,7 @@ image/
   logo/               logo del sito (scritte + stella)
   og-image.jpg        anteprima quando il sito si condivide su WhatsApp/Facebook
 
-strumenti/            piccoli programmi di aiuto (foto, controllo, versione)
+strumenti/            piccoli programmi di aiuto (foto, controllo, versione, ZIP per il dominio)
 foto-vecchie/         archivio locale delle foto sostituite (NON va online)
 sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per Google e le schede del browser
 ```
@@ -133,3 +139,23 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   aggiornato), `sitemap.xml`, `robots.txt`. Se cambia l'indirizzo del sito, aggiornare questi file.
 - **Pubblicazione:** GitHub Pages dal ramo `main`, cartella radice (repo `42Paolo/SiteCarra`). Il file vuoto
   `.nojekyll` dice a GitHub di pubblicare i file così come sono, senza elaborarli.
+
+## 7. Il nuovo dominio (inpiazzacaldine.it)
+
+Il sito esce su un dominio proprio, ospitato su Hostinger. Il file da caricare si prepara con un comando:
+
+```bash
+python3 strumenti/crea-zip.py          # crea ~/Downloads/inpiazzacaldine-sito.zip
+```
+
+Dentro il ZIP ci sono solo le pagine, `css/`, `js/`, `fonts/`, `image/` e i file per Google: niente `README.md`,
+`strumenti/`, foto vecchie né file di lavoro. Nelle copie del ZIP (e solo lì) l'indirizzo di GitHub Pages diventa quello
+del nuovo dominio e spariscono commenti e righe vuote: il progetto qui resta com'è, con le sue note.
+Prima di creare il file lo script controlla indirizzi, collegamenti, dati per Google e sintassi dei js; se qualcosa non
+torna, non crea nulla e dice perché. Si rifiuta anche di creare il file finché ci sono dati da compilare:
+`--bozza` serve solo per una prova (il file ha BOZZA nel nome e non va caricato online).
+
+Il ZIP si carica sul gestore file di Hostinger (cartella `public_html`) e si collega il dominio: questa parte
+la fa il titolare dell'account. Se il sito cambia, basta rilanciare il comando e ricaricare il nuovo ZIP.
+Finché il sito resta anche su github.io, gli indirizzi nel repository (canonical, sitemap) restano quelli di GitHub:
+decidere con il titolare se github.io deve restare online o passare al nuovo dominio.
