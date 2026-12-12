@@ -41,8 +41,8 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261212a" />
-<link rel="stylesheet" href="css/dove-siamo.css?v=20261212a" />
+<link rel="stylesheet" href="css/base.css?v=20261212e" />
+<link rel="stylesheet" href="css/dove-siamo.css?v=20261212e" />
 </head>
 
 <body>
@@ -50,7 +50,7 @@
 <div class="app">
 
   <!-- ===== BARRA SUPERIORE (stessa identità dell'header) ===== -->
-  <header class="dove-topbar">
+  <header class="page-topbar">
     <button class="hamburger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="overlay-menu">
       <span></span><span></span><span></span>
     </button>
@@ -117,6 +117,12 @@
       <p class="dove__quote">Il mare non ha paese nemmeno lui,<br/>ed è di tutti quelli che lo sanno ascoltare.</p>
     </section>
   </main>
+
+  <!-- FOOTER (ridotto: solo la riga legale) -->
+  <footer class="site-footer site-footer--min">
+    <p class="footer__legal">© 2026 [[RAGIONE SOCIALE]] · P. IVA [[PARTITA IVA]]<br /><a href="privacy.html">Privacy e note legali</a></p>
+  </footer>
+
   <div class="menu-overlay" id="overlay-menu" role="dialog" aria-modal="true" aria-label="Menu principale" aria-hidden="true" inert>
     <div class="wave-curtain" aria-hidden="true">
       <svg class="wave-curtain__edge" viewBox="0 0 1440 170" preserveAspectRatio="none">
@@ -163,6 +169,6 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261212a"></script>
+<script src="js/overlay.js?v=20261212e"></script>
 </body>
 </html>

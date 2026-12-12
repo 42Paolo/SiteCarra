@@ -45,14 +45,14 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261212a" />
-<link rel="stylesheet" href="css/menu.css?v=20261212a" />
+<link rel="stylesheet" href="css/base.css?v=20261212e" />
+<link rel="stylesheet" href="css/menu.css?v=20261212e" />
 </head>
 
 <body>
 <script>try{var t=+sessionStorage.getItem('ip-menu-return');sessionStorage.removeItem('ip-menu-return');if(t&&Date.now()-t<8000)document.body.classList.add('menu-open','menu-instant')}catch(e){}</script>
-<script src="js/menu-data.js?v=20261212a"></script>
-<script src="js/menu-render.js?v=20261212a"></script>
+<script src="js/menu-data.js?v=20261212e"></script>
+<script src="js/menu-render.js?v=20261212e"></script>
 <div class="app" id="top">
 
   <!-- ===== HEADER STICKY (collassa allo scroll) ===== -->
@@ -177,6 +177,14 @@
       <div class="dish-list" data-cat="dolci"></div>
       <script>IPMenu.render('dolci')</script>
     </section>
+
+    <!-- ---------- AVVISO ALLERGENI (obbligatorio: Reg. UE 1169/2011) ---------- -->
+    <aside class="menu-note" aria-labelledby="t-allergeni">
+      <h2 id="t-allergeni" class="menu-note__titolo">Allergie e intolleranze</h2>
+      <p>Se hai un'allergia o un'intolleranza, dillo al personale prima di ordinare: ti diremo cosa c'è in ogni piatto. Il pesce che si mangia crudo viene abbattuto a bassa temperatura e alcuni prodotti possono essere congelati o decongelati.</p>
+      <p>Il menu cambia con il pescato del giorno e le foto sono indicative.</p>
+      <a class="menu-note__link" href="privacy.html#allergeni">Elenco degli allergeni</a>
+    </aside>
   </main>
 
   <!-- FOOTER -->
@@ -201,6 +209,7 @@
       </div>
     </div>
     <div class="footer__social" data-social></div>
+    <p class="footer__legal">© 2026 [[RAGIONE SOCIALE]] · P. IVA [[PARTITA IVA]]<br /><a href="privacy.html">Privacy e note legali</a></p>
   </footer>
 
   <!-- ===== OVERLAY MENU ===== -->
@@ -250,7 +259,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261212a"></script>
-<script src="js/menu.js?v=20261212a"></script>
+<script src="js/overlay.js?v=20261212e"></script>
+<script src="js/menu.js?v=20261212e"></script>
 </body>
 </html>

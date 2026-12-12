@@ -4,23 +4,6 @@
    Qui: la parte alta con la foto e l'onda, la scheda con indirizzo e orari,
    i pulsanti (chiama / indicazioni) e la mappa.
    ============================================================ */
-/* ============================================================
-   IN PIAZZA — pagina DOVE SIAMO
-   Stili condivisi (tokens, reset, .app, hamburger/logo, footer, overlay
-   menu, modal recensioni, breakpoint di crescita) sono in css/base.css.
-   Qui solo ciò che è specifico di questa pagina.
-   ============================================================ */
-
-/* Barra superiore compatta: hamburger + logo (stessa identità del sito) */
-.dove-topbar{
-  position:sticky; top:0; z-index:50;
-  height:var(--hero-cmp);
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
-  border-bottom:1px solid var(--line);
-}
-.dove-topbar .logo-mark{ --logo-h:38px; --logo-orn-op:0; }   /* barra compatta: solo scritte */
-
 /* sfondo pagina: colore crema uniforme, coerente con il resto del sito. */
 .app{ background-image:none; }
 

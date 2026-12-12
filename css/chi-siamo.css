@@ -4,21 +4,6 @@
    Qui: la parte alta con la foto di Porto Venere e l'onda, le sezioni di testo,
    i riquadri foto/video delle sezioni Sala, Personale e Vini.
    ============================================================ */
-/* ============================================================
-   IN PIAZZA — pagina CHI SIAMO
-   Stili condivisi (tokens, reset, .app, hamburger/logo, footer, overlay
-   menu, modal recensioni, breakpoint di crescita) sono in css/base.css.
-   Qui solo ciò che è specifico di questa pagina.
-   ============================================================ */
-.page-topbar{
-  position:sticky; top:0; z-index:50;
-  height:var(--hero-cmp);
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
-  border-bottom:1px solid var(--line);
-}
-.page-topbar .logo-mark{ --logo-h:38px; --logo-orn-op:0; }   /* barra compatta: solo scritte */
-
 /* ---------- HERO fotografico ---------- */
 .chi-hero{
   position:relative; overflow:hidden;

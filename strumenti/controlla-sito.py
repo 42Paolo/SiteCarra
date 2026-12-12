@@ -8,6 +8,8 @@ Cosa fa (in pochi secondi, non cambia nessun file):
   • controlla che le parti ripetute (menu a tendina, footer) siano uguali in tutte le pagine
   • controlla titolo, descrizione, h1, alt delle immagini (cose che contano per Google)
   • ti dice se ci sono immagini in image/ che nessuno usa più
+  • elenca i dati ancora da compilare (scritti [[COSÌ]], più il link Instagram vuoto): finché ce n'è
+    anche uno solo il sito NON è pronto per la consegna e strumenti/crea-zip.py non prepara il file ZIP
 
 Come si usa (da Terminale, nella cartella del progetto):
     python3 strumenti/controlla-sito.py
@@ -158,15 +160,26 @@ for p in PAGINE:
 if not any("menu a tendina" in e for e in errori):
     ok("menu a tendina identico in tutte le pagine")
 
-footer = {}
+footer, legale = {}, {}
 for p in PAGINE:
     t = leggi(p)
     if "<footer" in t:
-        footer[p] = t[t.index("<footer"):t.index("</footer>")]
+        blocco = t[t.index("<footer"):t.index("</footer>")]
+        m = re.search(r'<p class="footer__legal">.*?</p>', blocco, re.S)
+        legale[p] = m.group(0) if m else None
+        if "site-footer--min" not in blocco:  # il footer completo (con indirizzo e orari) c'è solo nelle pagine «grandi»
+            footer[p] = blocco
 if len(set(footer.values())) > 1:
     err("il footer è diverso tra: " + ", ".join(footer) + " (indirizzo e orari vanno cambiati uguali)")
 else:
-    ok("footer identico (" + ", ".join(footer) + ")")
+    ok("footer completo identico (" + ", ".join(footer) + ")")
+senza_legale = [p for p in PAGINE if not legale.get(p)]
+if senza_legale:
+    err("manca la riga legale (ragione sociale, partita IVA, link a privacy.html) in: " + ", ".join(senza_legale))
+elif len(set(legale.values())) > 1:
+    err("la riga legale in fondo alle pagine è diversa: va cambiata uguale in tutte")
+else:
+    ok("riga legale identica in tutte le " + str(len(PAGINE)) + " pagine")
 
 # ------------------------------------------------------------------ 4. versioni css/js
 print("\n4) Numero di versione dei file css/js (?v=…)")
@@ -239,9 +252,28 @@ if inutili:
 else:
     ok("nessuna immagine inutilizzata")
 
+# ------------------------------------------------------------------ 7. dati ancora da compilare
+print("\n7) Dati ancora da compilare (servono per la consegna)")
+da_compilare = []
+for f in PAGINE + JS:
+    t = pagina(f) if f.endswith(".html") else senza_commenti(leggi(f))
+    for m in sorted(set(re.findall(r"\[\[[^\]]+\]\]", t))):
+        da_compilare.append(f"{f}: {m}")
+if re.search(r"name:\s*'Instagram',\s*href:\s*''", leggi("js/overlay.js")):
+    da_compilare.append("js/overlay.js: link Instagram vuoto (l'icona si vede ma non si può premere: scrivi il link del profilo, o togli l'icona)")
+if da_compilare:
+    for d in da_compilare:
+        print("  ⏳", d)
+else:
+    ok("niente da compilare")
+
 # ------------------------------------------------------------------ esito
 print()
 if errori:
     print(f"RISULTATO: {len(errori)} errori da sistemare, {len(avvisi)} avvisi.")
     sys.exit(1)
 print(f"RISULTATO: nessun errore ✔  ({len(avvisi)} avvisi da guardare)")
+if da_compilare:
+    print(f"CONSEGNA: NON ancora pronta, mancano {len(da_compilare)} dati da compilare (sezione 7).")
+else:
+    print("CONSEGNA: pronta, si può preparare il file ZIP con strumenti/crea-zip.py")

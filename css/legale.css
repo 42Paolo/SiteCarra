@@ -1,0 +1,48 @@
+/* ============================================================
+   IN PIAZZA — stili della pagina PRIVACY E NOTE LEGALI (privacy.html)
+   Gli stili condivisi (colori, logo, barra in alto, footer, menu a tendina) stanno in base.css.
+   Qui: il titolo, l'indice, le sezioni di testo e l'elenco dei dati dell'impresa.
+   ============================================================ */
+.legale{ max-width:680px; margin:0 auto; padding:44px var(--pad) 40px; }
+
+/* ---------- titolo e indice ---------- */
+.legale__head{ text-align:center; }
+.legale__eyebrow{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin:0 0 16px; font:600 11px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--gold-text);
+}
+.legale__eyebrow::before,.legale__eyebrow::after{ content:""; width:22px; height:1px; background:var(--gold-line); }
+.legale__title{
+  margin:0 0 12px; font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(2rem,9vw,2.6rem); line-height:1.1; color:var(--navy);
+}
+.legale__upd{ margin:0; font-size:12px; letter-spacing:.04em; color:var(--ink); }
+.legale__toc{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; margin:26px 0 0; }
+.legale__toc a{ font:600 10.5px/1.3 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--navy); }
+.legale__toc a:hover{ color:var(--gold-text); }
+
+/* ---------- sezioni ---------- */
+.legale__sec{ margin-top:36px; padding-top:34px; border-top:1px solid rgba(200,161,58,.45); scroll-margin-top:calc(var(--hero-cmp) + 8px); }
+.legale h2{
+  margin:0 0 14px; font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(1.5rem,6.4vw,1.85rem); line-height:1.2; color:var(--navy); text-wrap:balance;
+}
+.legale h3{ margin:26px 0 8px; font:600 11px/1.4 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--gold-text); }
+.legale p,
+.legale li{ font-size:14.5px; font-weight:300; line-height:1.75; color:var(--ink); }
+.legale p{ margin:0 0 12px; }
+.legale ul{ margin:0 0 12px; padding-left:20px; }
+.legale li{ margin-bottom:4px; }
+.legale p a,
+.legale li a,
+.legale dd a{ color:var(--navy); text-decoration:underline; text-decoration-color:rgba(200,161,58,.8); text-underline-offset:3px; }
+
+/* ---------- dati dell'impresa ---------- */
+.legale__dati{ display:grid; gap:16px; margin:20px 0 12px; }
+.legale__dati dt{ margin:0 0 3px; font:600 10.5px/1.3 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--gold-text); }
+.legale__dati dd{ margin:0; font-size:15px; font-weight:400; line-height:1.5; color:var(--ink); }
+
+@media (min-width:768px){
+  .legale{ padding-top:64px; padding-bottom:56px; }
+  .legale__dati{ grid-template-columns:repeat(2, 1fr); gap:20px 32px; }
+}
