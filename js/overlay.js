@@ -15,11 +15,10 @@
   /* ---------- SOCIAL (UNICO elenco: menu a tendina + footer di tutte le pagine) ----------
      Per cambiare un link modifica SOLO `href` qui sotto. Con href vuoto l'icona resta
      visibile ma non cliccabile (segnaposto). Ordine = ordine delle icone.
-     I loghi sono i file ufficiali in image/loghi/ (campo `logo`).
-     INSTAGRAM: scrivi il link del profilo in `href` (es. 'https://www.instagram.com/nome-profilo/'). */
+     I loghi sono i file ufficiali in image/loghi/ (campo `logo`). */
   var SOCIAL = [
     { name:'Facebook',    href:'https://www.facebook.com/InPiazzaCaldine/', logo:'image/loghi/facebook.svg' },
-    { name:'Instagram',   href:'',                                          logo:'image/loghi/instagram.svg' },
+    { name:'Instagram',   href:'https://www.instagram.com/inpiazza_/',        logo:'image/loghi/instagram.svg' },
     { name:'Google',      href:'https://maps.app.goo.gl/5trc5QQUGpTFEYTVA', logo:'image/loghi/google.svg', badge:true }
   ];
   document.querySelectorAll('[data-social]').forEach(function(box){

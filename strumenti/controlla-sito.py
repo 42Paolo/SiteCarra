@@ -259,8 +259,8 @@ for f in PAGINE + JS:
     t = pagina(f) if f.endswith(".html") else senza_commenti(leggi(f))
     for m in sorted(set(re.findall(r"\[\[[^\]]+\]\]", t))):
         da_compilare.append(f"{f}: {m}")
-if re.search(r"name:\s*'Instagram',\s*href:\s*''", leggi("js/overlay.js")):
-    da_compilare.append("js/overlay.js: link Instagram vuoto (l'icona si vede ma non si può premere: scrivi il link del profilo, o togli l'icona)")
+for nome in re.findall(r"name:\s*'([^']+)',\s*href:\s*''", leggi("js/overlay.js")):
+    da_compilare.append(f"js/overlay.js: link {nome} vuoto (l'icona si vede ma non si può premere: scrivi il link, o togli l'icona)")
 if da_compilare:
     for d in da_compilare:
         print("  ⏳", d)
