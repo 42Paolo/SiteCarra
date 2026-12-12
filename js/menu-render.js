@@ -26,10 +26,6 @@ window.IPMenu = (function(){
     antipasti: { 1: 'photo-sep--dv12' },   /* Acciughe -> Gran Catalana (chiesa di San Pietro) */
     crudo:     { 1: 'photo-sep--dv11' }    /* Gran Plateau -> Plateau Royale (arco sul sentiero) */
   };
-  /* nessun separatore dopo questi blocchi (indice del blocco, per categoria): { categoria: { 0: true } } */
-  var NO_SEP_AFTER = {};
-  /* blocchi con foto e testo scambiati di lato: { categoria: { indiceBlocco: true } } */
-  var FLIP_BLOCK = {};
   /* nome della categoria quando non coincide con l'id (kicker del desktop) */
   var CAT_LABEL = { crudo: 'Il Crudo' };
 
@@ -108,10 +104,10 @@ window.IPMenu = (function(){
        • indice locale PARI    -> foto a SINISTRA, testo a DESTRA
        • indice locale DISPARI -> testo a SINISTRA, foto a DESTRA (specchiato)
      Le colonne restano bilanciate (stesso n. di elementi) e #foto == #piatti. */
-  function blockHTML(dishes, catId, flip){
+  function blockHTML(dishes, catId){
     var left = [], right = [];
     dishes.forEach(function(d, i){
-      if((i % 2 === 0) !== !!flip){ left.push(plateHTML('left', d));  right.push(textHTML(d, catId)); }
+      if(i % 2 === 0){ left.push(plateHTML('left', d));  right.push(textHTML(d, catId)); }
       else           { left.push(textHTML(d, catId)); right.push(plateHTML('right', d)); }
     });
     return '<div class="dishes">'
@@ -153,10 +149,10 @@ window.IPMenu = (function(){
     var html = '';
     blocks.forEach(function(b, idx){
       html += '<div class="dish-block" data-block-idx="'+idx+'" data-lazy>';
-      html += blockHTML(b, catId, FLIP_BLOCK[catId] && FLIP_BLOCK[catId][idx]);
+      html += blockHTML(b, catId);
       if(idx === blocks.length - 1){ html += groups.map(function(g){ return groupHTML(g, catId); }).join(''); }   /* i gruppi chiudono l'ultimo blocco */
       html += '</div>';
-      if((idx < blocks.length - 1 || premium.length) && !(NO_SEP_AFTER[catId] && NO_SEP_AFTER[catId][idx])){
+      if(idx < blocks.length - 1 || premium.length){
         var inlineCls = (INLINE_PHOTO_AT[catId] && INLINE_PHOTO_AT[catId][idx]) || INLINE_PHOTO[catId];
         html += inlineCls
           ? '<div class="photo-sep photo-sep--inline '+inlineCls+'" aria-hidden="true" data-lazy></div>'
@@ -176,7 +172,7 @@ window.IPMenu = (function(){
         name: CAT_LABEL[cat] || cat.charAt(0).toUpperCase() + cat.slice(1),
         hasMenuItem: MENU[cat].reduce(function(list, d){
           /* un gruppo (es. «Pescato al Forno») diventa una voce per ogni suo piatto */
-          var dishes = d.group ? d.items.map(function(it){ return { n:it.n, d:d.group + (d.d ? ' — ' + d.d : ''), img:it.img }; }) : [d];
+          var dishes = d.group ? d.items.map(function(it){ return { n:it.n, d:d.group + (d.d ? ': ' + d.d : ''), img:it.img }; }) : [d];
           dishes.forEach(function(x){
             var item = { '@type': 'MenuItem', name: x.n };
             if(x.d) item.description = x.d;

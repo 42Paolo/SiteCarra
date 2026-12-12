@@ -98,7 +98,6 @@
 .chi-tile--r45{ aspect-ratio:4/5; }
 .chi-tile--r43{ aspect-ratio:4/3; }
 .chi-tile--r169{ aspect-ratio:16/9; }
-.chi-tile--r11{ aspect-ratio:1/1; }
 /* la foto/il video riempie il riquadro tagliando i bordi in eccesso */
 .chi-tile img,
 .chi-tile video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }

@@ -40,8 +40,7 @@
   /* no height transition: è lo scroll a pilotare */
 }
 
-/* sfondo banner Porto Venere (placeholder) — per la foto reale:
-   .hero__bg{ background-image:url('assets/porto-venere.jpg'); background-size:cover; background-position:center bottom; } */
+/* sfondo sfumato del banner: cambia colore con la categoria (vedi sotto) */
 .hero__bg{
   position:absolute; inset:0;
   background:linear-gradient(180deg,#bcd6e6 0%, #cfe0e8 38%, #e3eae6 72%, var(--bg-bottom) 100%);
@@ -239,7 +238,7 @@ main{ overflow-x:clip; }
 .cat-sub{ margin:0; font-size:14px; font-weight:300; line-height:1.6; color:var(--ink); }
 .cat-doodle{ position:absolute; top:6px; right:0; width:60px; height:22px; color:var(--navy); opacity:.5; }
 
-/* LAYOUT MASONRY a 2 colonne sfalsate (il "vecchio design" preferito da Paolo).
+/* LAYOUT MASONRY a 2 colonne sfalsate.
    Le colonne impilano elementi SEPARATI (foto e testo) alternati e sfalsati:
    la SX parte con una FOTO, la DX con un TESTO -> in alto vedi foto+testo (mai
    due piatti affiancati). Le foto sono grandi e sbordano; il ritmo è fitto e
@@ -278,7 +277,7 @@ main{ overflow-x:clip; }
 .plate-block:hover .plate{ transform:translateY(-4px) scale(1.02); box-shadow:0 42px 66px -28px rgba(22,54,90,.36), 0 12px 24px -12px rgba(22,54,90,.16), inset 0 2px 6px rgba(255,255,255,.9), inset 0 -18px 34px rgba(22,54,90,.1); }
 /* foto reale del piatto (PNG/WebP ritagliato con sfondo trasparente): il piatto
    è già tondo, quindi niente fondo grigio né maschera — solo un'ombra morbida
-   che segue la sagoma, come per il placeholder. */
+   che segue la sagoma. */
 .plate--photo{ background:none; box-shadow:none; overflow:visible; }
 .plate--photo::before{ display:none; }
 .plate--photo img{
@@ -637,9 +636,8 @@ main{ overflow-x:clip; }
     height:min(680px, calc(100vh - 180px));
     justify-self:stretch; min-width:0;
   }
-  /* la foto placeholder diventa una macchia organica ("carattere"), non più
-     un cerchio: riempie tutta la sua metà di schermo invece di restare un
-     medaglione centrato. */
+  /* il riquadro del piatto (quando manca la foto) diventa una macchia organica, non un cerchio:
+     riempie tutta la sua metà di schermo invece di restare un medaglione centrato. */
   .plate{
     width:100%; height:100%; aspect-ratio:auto;
     border-radius:38% 62% 68% 32% / 62% 35% 65% 38%;

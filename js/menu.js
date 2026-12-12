@@ -11,7 +11,6 @@
 (function(){
   'use strict';
 
-
   var HERO_CMP     = 62;                   /* deve combaciare con --hero-cmp */
   var SCROLL_RANGE = 180;                  /* px su cui avviene il collasso: più ampio = più graduale */
   var header      = document.getElementById('header');
@@ -27,7 +26,7 @@
   function smooth(){ return reduceMotion.matches ? 'auto' : 'smooth'; }
 
   /* altezza barra sticky attualmente visibile -> scroll-margin delle sezioni
-     (req. #3: niente clip). Su desktop è la barra fissa, non l'header mobile. */
+     (così i titoli non finiscono sotto la barra). Su desktop è la barra fissa, non l'header mobile. */
   function setSizes(){
     var h = (desktopBar && desktopBar.offsetHeight) ? desktopBar.offsetHeight : (HERO_CMP + tabsNav.offsetHeight);
     document.documentElement.style.setProperty('--stick-h', h + 'px');
