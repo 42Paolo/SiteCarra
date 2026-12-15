@@ -336,7 +336,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
      --hs  altezza con cui lo sfondo è disegnato (si adatta senza deformarsi)
      --k   1 px dell'illustrazione di riferimento = --k px css
      --by  scostamento verticale dello sfondo (mai spazi vuoti sopra/sotto)
-     --yc  punto a metà tra l'onda e la città: le voci sono centrate lì
+     --yc  punto a metà tra la stella del logo e la cima del panorama (Porto Venere): le voci sono centrate lì
    così onde, voci e Porto Venere restano nella stessa proporzione su ogni telefono.
    ============================================================ */
 .menu-overlay__label{ display:none; }
@@ -354,7 +354,9 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
     --gh:calc(65 * var(--k) + var(--dot));                      /* ingombro "Seguici" + cerchi */
     --by:clamp(calc(var(--H) - var(--hs)),
                min(0px, calc(var(--H) - 22px - var(--gh) - 0.782 * var(--hs))), 0px);
-    --yc:calc(var(--by) + 0.5148 * var(--hs));                  /* a metà tra onda e città */
+    /* a metà tra il fondo della stella del logo (400.8 px del modello) e la cima del panorama (73% dell'altezza dello sfondo:
+       tra le cime dei pini, 71%, e la linea dei tetti, 74%): sopra e sotto il blocco delle voci resta la stessa distanza */
+    --yc:calc((400.8 * var(--k) + var(--by) + 0.73 * var(--hs)) / 2);
     --mb:max(14px, min(calc(129 * var(--k)),
                calc(var(--H) - var(--gh) - 8px - var(--by) - 0.782 * var(--hs))));
     padding:0;                             /* niente padding: le unità cq misurano l'area interna del contenitore */
@@ -387,7 +389,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   /* la stella (abbellimento del logo) nel menu: 30% più grande e più in basso, al posto del vecchio sottotitolo */
   .logo--ov .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }
 
-  /* gruppo 2 — navigazione (centrata a metà tra onda e città) */
+  /* gruppo 2 — navigazione (centrata a metà tra la stella del logo e il panorama) */
   .menu-overlay__nav{ box-sizing:border-box; top:0; flex:none; width:100%; padding:0 var(--pad); gap:0; justify-content:flex-start; }
   .ov-link{
     box-sizing:border-box; display:flex; align-items:center; justify-content:center;
