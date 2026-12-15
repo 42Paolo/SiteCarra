@@ -642,7 +642,6 @@ main{ overflow-x:clip; }
   .side-link.is-active{ color:var(--gold-line); border-left-color:var(--gold-line); }
   .side-nav__wave{ width:52px; height:10px; color:var(--gold-line); margin:22px 0 0 18px; display:block; }
   .side-nav__foot{ margin-top:auto; padding-left:18px; }
-  .side-nav__fish{ width:110px; height:auto; color:var(--ink-soft); opacity:.55; margin-bottom:16px; }
   .side-nav__place{ font:600 11px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--navy); margin:0 0 4px; }
   .side-nav__tag{ font-size:10.5px; letter-spacing:.05em; color:var(--ink-soft); margin:0; }
 
