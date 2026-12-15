@@ -148,6 +148,16 @@
     document.querySelectorAll('.plate-block, .text-block, .cat-head').forEach(function(el){ el.classList.add('in-view'); });
   }
 
+  /* ombra delle foto: Safari su iPhone la taglia a riquadro (ai bordi del blocco) se il blocco non è un livello a sé.
+     I piatti vicini allo schermo prendono .is-near (will-change:filter, css/menu.css) e l'ombra viene giusta;
+     quando sono lontani la classe si toglie, così i livelli non occupano memoria su tutta la pagina. */
+  if('IntersectionObserver' in window){
+    var nearIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.target.classList.toggle('is-near', en.isIntersecting); });
+    }, { rootMargin:'60% 0px 60% 0px' });
+    document.querySelectorAll('.plate-block--photo').forEach(function(el){ nearIo.observe(el); });
+  }
+
   /* sfondi illustrati e foto-separatore: si caricano quando mancano ~1,5 schermate */
   var lazyBg = document.querySelectorAll('[data-lazy]');
   if('IntersectionObserver' in window){

@@ -50,7 +50,7 @@ window.IPMenu = (function(){
     } else {
       inner = '<div class="plate"><span class="plate__label">Foto piatto</span></div>';
     }
-    return '<div class="plate-block plate-block--'+side+(d.feature ? ' plate-block--feature' : '')+'">'+inner+'</div>';
+    return '<div class="plate-block plate-block--'+side+(d.img ? ' plate-block--photo' : '')+(d.feature ? ' plate-block--feature' : '')+'">'+inner+'</div>';
   }
 
   /* testo del piatto — nome + ingredienti SEMPRE visibili (niente accordion).

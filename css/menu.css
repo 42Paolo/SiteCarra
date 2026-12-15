@@ -302,15 +302,16 @@ main{ overflow-x:clip; }
 .plate--photo{ background:none; box-shadow:none; overflow:visible; }
 .plate--photo::before{ display:none; }
 .plate--photo img{
-  /* La foto è 90% della colonna, centrata dal grid del .plate. Attorno ha 64px di margine trasparente (padding,
-     compensato dal margin negativo: misure e posizione restano identiche): l'ombra vive dentro il riquadro
-     dell'immagine. Senza, mentre il piatto appare dolcemente Safari su iPhone la tagliava ai bordi della foto
-     e si vedeva un'ombra quadrata, che si correggeva solo alla fine. */
-  box-sizing:border-box; padding:64px; margin:-64px;
-  width:calc(90% + 128px); height:calc(90% + 128px); max-width:none; object-fit:contain;
-  pointer-events:none;
+  width:90%; height:90%; object-fit:contain;   /* 10% più piccola, centrata dal grid del .plate */
+}
+/* Ombra delle foto: sul BLOCCO (.plate-block--photo, classe messa da js/menu-render.js), non sull'immagine.
+   Safari su iPhone la tagliava a riquadro attorno al piatto (ai bordi del blocco) mentre il piatto appariva e dopo
+   lo scorrimento, finché non veniva ridisegnata. Provato sul simulatore iPhone (iOS 18.6): l'ombra sul blocco
+   + .is-near (livello vero, messo da js/menu.js solo ai piatti vicini allo schermo) la elimina. */
+.plate-block--photo{
   filter:drop-shadow(0 28px 24px rgba(22,54,90,.26)) drop-shadow(0 8px 9px rgba(22,54,90,.14));
 }
+.plate-block--photo.is-near{ will-change:filter; }
 .plate-block:hover .plate--photo{ box-shadow:none; }
 
 /* ============================================================

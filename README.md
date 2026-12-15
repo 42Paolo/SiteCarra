@@ -128,9 +128,10 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   (schede) scorre con la pagina e si ferma sotto la barra (`top` negativo). `js/menu.js` muove solo sfondo, sole, skyline e
   logo con `transform` e `opacity`. Se si cambiano `--hero-exp`/`--hero-cmp` (base.css) o il logo (`--logo-h` in menu.css)
   vanno aggiornate le costanti in cima a `js/menu.js` (HERO_CMP, LOGO_EXP, LOGO_CMP).
-- **Ombra delle foto dei piatti:** è un `drop-shadow` sull'immagine, che ha 64px di margine trasparente (padding + margin
-  negativo, misure invariate) così l'ombra non viene tagliata ai bordi mentre il piatto compare (su Safari iPhone si vedeva
-  un'ombra quadrata). Non togliere il padding da `.plate--photo img` in `css/menu.css`.
+- **Ombra delle foto dei piatti:** è un `drop-shadow` sul blocco `.plate-block--photo` (classe messa da
+  `js/menu-render.js`), NON sull'immagine, e i piatti vicini allo schermo prendono `.is-near` (`will-change:filter`,
+  messa e tolta da `js/menu.js`): su Safari iPhone altrimenti l'ombra veniva tagliata a riquadro attorno al piatto
+  (all'apparire e dopo lo scorrimento). Non spostare il filtro sull'`img` e non togliere `.is-near`.
 - **Immagini:** i piatti hanno `srcset` (450 px / 900 px) e `loading="lazy"`; la prima foto visibile è
   precaricata. Gli sfondi e i divisori con `data-lazy` si caricano solo quando stanno per servire
   (classe `.is-loaded`, `css/base.css`).
