@@ -125,9 +125,17 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   `@media (min-width…)`, quindi il telefono non cambia.
 - **Intestazione che si rimpicciolisce:** niente cambia altezza scorrendo (era la causa degli scatti su iPhone: la pagina
   veniva ricalcolata a ogni passo). `.header-bar` (hamburger, sfondo del banner, logo) resta ferma in alto; `.site-header`
-  (schede) scorre con la pagina e si ferma sotto la barra (`top` negativo). `js/menu.js` muove solo sfondo, sole, skyline e
-  logo con `transform` e `opacity`. Se si cambiano `--hero-exp`/`--hero-cmp` (base.css) o il logo (`--logo-h` in menu.css)
-  vanno aggiornate le costanti in cima a `js/menu.js` (HERO_CMP, LOGO_EXP, LOGO_CMP).
+  (schede) scorre con la pagina e si ferma sotto la barra (`top` negativo). Sfondo, sole, skyline e logo si muovono solo
+  con `transform` e `opacity`. Il movimento è legato allo scorrimento in due modi, con lo stesso risultato:
+  1. nei browser che sanno farlo (`animation-timeline`: Safari 26+, Chrome, Edge) lo fa il **CSS** (`@keyframes hdr-*` in
+     fondo al blocco intestazione di `css/menu.css`), senza JavaScript a ogni passo: è l'unico modo fluido su iPhone,
+     dove il JS arriva a ondate e il logo si rimpiccioliva a scatti;
+  2. negli altri browser (iPhone con iOS vecchio) lo fa **`js/menu.js`** a mano, a ogni evento di scroll.
+  `js/menu.js` decide con la stessa condizione del `@supports` del CSS e ricalcola `--hdr-range`, `--hdr-end`, `--logo-k`,
+  `--logo-start` dalle misure vere. In più c'è un controllo di sicurezza: se l'animazione CSS non risponde allo scorrimento
+  (3 volte di fila) mette `html.no-sda` e torna al JS. Se si cambiano `--hero-exp`/`--hero-cmp` (base.css) o il logo
+  (`--logo-h` in menu.css) vanno aggiornate le costanti in cima a `js/menu.js` (HERO_CMP, LOGO_EXP, LOGO_CMP) e, nel CSS,
+  i valori di partenza di `--hdr-end` e `--logo-k`. Chi modifica un movimento deve cambiarlo in tutti e due i posti.
 - **Ombra delle foto dei piatti:** è un `drop-shadow` sul blocco `.plate-block--photo` (classe messa da
   `js/menu-render.js`), NON sull'immagine, e i piatti vicini allo schermo prendono `.is-near` (`will-change:filter`,
   messa e tolta da `js/menu.js`): su Safari iPhone altrimenti l'ombra veniva tagliata a riquadro attorno al piatto

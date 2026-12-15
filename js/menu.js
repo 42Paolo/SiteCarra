@@ -22,6 +22,10 @@
   var heroSky     = bar.querySelector('.hero__sky');
   var logoMark    = bar.querySelector('.logo-mark');
   var heroH = 0, range = 1, logoBase = 1, logoMax = 0;   /* misure dell'intestazione, aggiornate da measure() */
+  /* Se il browser sa legare le animazioni allo scorrimento (stessa condizione del @supports in css/menu.css) il
+     movimento dell'intestazione lo fa il CSS; qui sotto resta solo per gli altri browser. */
+  var cssDriven = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()'));
+  var cssOk = false, cssBad = 0;     /* controllo di sicurezza: l'animazione CSS risponde davvero allo scorrimento? */
   var desktopBar  = document.querySelector('.desktop-bar');
   var progressBar = document.querySelector('.desktop-bar__progress');
   var tabsNav     = document.getElementById('tabs');
@@ -47,6 +51,14 @@
     range    = Math.max(1, heroH - HERO_CMP);
     logoBase = logoMark.offsetHeight || LOGO_EXP;
     logoMax  = document.documentElement.clientWidth * 0.33;   /* come in css/base.css: le scritte non superano il 33% della larghezza */
+    if(cssDriven && heroH){                                    /* valori finali dell'animazione CSS, dalle misure vere */
+      var logoEnd = LOGO_CMP / logoBase;                       /* scala delle scritte a barra compatta */
+      var logoStart = Math.max(0, (LOGO_EXP - logoMax) / (LOGO_EXP - LOGO_CMP)) * range;   /* schermi stretti: le scritte partono già al massimo consentito */
+      bar.style.setProperty('--hdr-range', range + 'px');
+      bar.style.setProperty('--hdr-end', HERO_CMP / heroH);
+      bar.style.setProperty('--logo-k', logoEnd);
+      bar.style.setProperty('--logo-start', logoStart + 'px');
+    }
   }
 
   function updateInk(tab){
@@ -93,9 +105,19 @@
     /* 2. scritture */
     /* intestazione: p va da 0 (espansa) a 1 (compatta) mentre il banner esce dallo schermo.
        Si muovono solo sfondo, sole, skyline e logo, con transform e opacity: la pagina non viene
-       ricalcolata a ogni passo (era la causa degli scatti su iPhone). */
+       ricalcolata a ogni passo. Nei browser con animation-timeline lo fa il CSS (cssDriven) e qui si toglie
+       di mezzo: il JS arrivava a ondate e il logo scattava; qui resta solo is-compact, e il movimento a mano
+       per i browser vecchi. */
     var p = Math.min(1, Math.max(0, y / range));
-    if(heroH){
+    /* Controllo di sicurezza (non posso provare ogni versione di Safari): se il browser dice di saper fare le animazioni
+       legate allo scorrimento ma lo sfondo non è alla scala attesa per 3 volte di fila, si torna al movimento a mano. */
+    if(heroH && cssDriven && !cssOk && y > 8){
+      var m = getComputedStyle(heroBg).transform, d = 1;
+      if(m && m !== 'none'){ var a = m.replace(/^matrix(3d)?\(|\)$/g, '').split(','); d = parseFloat(a[a.length > 6 ? 5 : 3]); }
+      if(Math.abs(d - (1 - (range / heroH) * p)) < 0.05){ cssOk = true; }
+      else if(++cssBad >= 3){ cssDriven = false; document.documentElement.classList.add('no-sda'); }
+    }
+    if(heroH && !cssDriven){
       var s = 1 - (range / heroH) * p;                                  /* altezza attuale del banner / altezza piena */
       heroBg.style.transform  = 'scaleY(' + s + ')';
       heroSky.style.transform = 'translateY(' + (-range * p) + 'px) scaleY(' + s + ')';

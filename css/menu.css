@@ -23,8 +23,9 @@
    INTESTAZIONE (espansa -> compatta scorrendo)
    Due pezzi, entrambi "appiccicati" in alto (sticky):
    • .header-bar: sempre ferma sullo schermo, alta 0. Dentro ci sono lo sfondo del banner, l'hamburger e il logo.
-     Scorrendo, js/menu.js rimpicciolisce e sposta lo sfondo e il logo con transform: niente ricalcolo della pagina,
-     quindi su telefono il movimento resta fluido.
+     Scorrendo, sfondo, sole, skyline e logo si muovono con transform/opacity (niente ricalcolo della pagina). Dove il
+     browser lo sa fare (animation-timeline, vedi in fondo a questo blocco) è il browser a legare il movimento allo
+     scorrimento, senza JavaScript a ogni passo; altrimenti lo fa js/menu.js.
    • .site-header: lo spazio del banner + le schede delle categorie. Ha il "top" negativo: scorre con la pagina,
      alla stessa velocità del dito, e si ferma quando restano visibili solo la barra compatta e le schede.
    ============================================================ */
@@ -97,6 +98,55 @@
   --logo-h:120px;
   transform:translateY(calc((var(--hero-exp) - var(--hero-cmp)) / 2));
   will-change:transform;
+}
+
+/* --- Movimento legato allo scorrimento, fatto dal browser (Safari 26+, Chrome, Edge) ---
+   Dove esiste animation-timeline, sfondo, sole, skyline e logo si muovono da soli, in sincronia con le schede e con
+   il dito, senza JavaScript a ogni passo: su iPhone il JS veniva chiamato a ondate e il logo si rimpiccioliva a scatti.
+   Gli stessi identici movimenti li fa a mano js/menu.js nei browser che non lo supportano (stessa condizione: se
+   cambi questo @supports cambia anche quello in js/menu.js). I valori finali (--hdr-*, --logo-*) sono qui sotto;
+   js/menu.js li ricalcola dalle misure vere (schermi stretti, rotazione). */
+.header-bar{
+  --hdr-range:calc(var(--hero-exp) - var(--hero-cmp));   /* quanto scorre il banner prima di diventare barra */
+  --hdr-end:.20667;      /* altezza barra / altezza banner (62 / 300) */
+  --logo-k:.31667;       /* scritte a barra compatta / scritte a banner espanso (38 / 120) */
+  --logo-start:0px;      /* solo schermi stretti: scroll a cui le scritte iniziano a rimpicciolirsi */
+}
+@keyframes hdr-bg    { from{ transform:scaleY(1); } to{ transform:scaleY(var(--hdr-end)); } }
+@keyframes hdr-sky   { from{ transform:translateY(0) scaleY(1); opacity:.5; }
+                       to{ transform:translateY(calc(var(--hdr-range) * -1)) scaleY(var(--hdr-end)); opacity:0; } }
+@keyframes hdr-sun   { from{ transform:translateY(0); opacity:1; }
+                       to{ transform:translateY(calc(var(--hdr-range) * -.28)); opacity:0; } }
+@keyframes hdr-logo-y{ from{ translate:0 calc(var(--hdr-range) / 2); } to{ translate:0 0; } }
+@keyframes hdr-logo-s{ from{ scale:1; } to{ scale:var(--logo-k); } }
+@keyframes hdr-orn   { from{ opacity:1; } to{ opacity:0; } }
+@supports (animation-timeline: scroll()){
+  .header-bar .hero__bg{
+    animation:hdr-bg linear both;
+    animation-timeline:scroll(root block); animation-range:0px var(--hdr-range);
+  }
+  .header-bar .hero__sky{
+    animation:hdr-sky linear both;
+    animation-timeline:scroll(root block); animation-range:0px var(--hdr-range);
+  }
+  .header-bar .hero__sun{
+    animation:hdr-sun linear both;
+    animation-timeline:scroll(root block); animation-range:0px var(--hdr-range);
+  }
+  .header-bar .logo-mark{
+    transform:none; translate:0 calc(var(--hdr-range) / 2);      /* stato di partenza: banner espanso */
+    animation:hdr-logo-y linear both, hdr-logo-s linear both;
+    animation-timeline:scroll(root block), scroll(root block);
+    animation-range:0px var(--hdr-range), var(--logo-start) var(--hdr-range);
+  }
+  .header-bar .logo-mark::before{                                 /* abbellimenti: svaniscono nel primo terzo */
+    animation:hdr-orn linear both;
+    animation-timeline:scroll(root block); animation-range:0px calc(var(--hdr-range) / 3);
+  }
+  /* sicurezza: se js/menu.js vede che l'animazione non risponde allo scorrimento mette html.no-sda e torna al movimento a mano */
+  html.no-sda .header-bar .hero__bg, html.no-sda .header-bar .hero__sky, html.no-sda .header-bar .hero__sun,
+  html.no-sda .header-bar .logo-mark, html.no-sda .header-bar .logo-mark::before{ animation:none !important; }
+  html.no-sda .header-bar .logo-mark{ translate:none; scale:none; transform:translateY(calc((var(--hero-exp) - var(--hero-cmp)) / 2)); }
 }
 
 /* --- TABS (dentro l'header, sempre visibili) --- */
