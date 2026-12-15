@@ -7,9 +7,11 @@ Cosa fa (in pochi secondi, non cambia nessun file):
   • controlla che ogni piatto con foto abbia anche la versione piccola (-450)
   • controlla che le parti ripetute (menu a tendina, footer) siano uguali in tutte le pagine
   • controlla titolo, descrizione, h1, alt delle immagini (cose che contano per Google)
+  • controlla che gli indirizzi (canonical, anteprime social, sitemap, robots) siano quelli del dominio vero
+    e che .htaccess nasconda README.md, strumenti/ e i file di git sul sito
   • ti dice se ci sono immagini in image/ che nessuno usa più
   • elenca i dati ancora da compilare (scritti [[COSÌ]], più il link Instagram vuoto): finché ce n'è
-    anche uno solo il sito NON è pronto per la consegna e strumenti/crea-zip.py non prepara il file ZIP
+    anche uno solo il sito NON è pronto per la consegna (e strumenti/crea-zip.py non prepara il file ZIP)
 
 Come si usa (da Terminale, nella cartella del progetto):
     python3 strumenti/controlla-sito.py
@@ -228,6 +230,46 @@ sm = leggi("sitemap.xml") if os.path.exists("sitemap.xml") else ""
 for p in PAGINE:
     if p != "index.html" and p not in sm:
         avv(f"{p} non è nella sitemap.xml")
+
+# indirizzo del sito: ogni pagina deve dichiarare quello vero (il sito esce da Hostinger, non più da github.io)
+DOMINIO = "https://inpiazzacaldine.it"
+problemi_ind = []
+for p in PAGINE:
+    t = pagina(p)
+    atteso = DOMINIO + "/" + ("" if p == "index.html" else p)
+    for nome, rx in (("canonical", r'<link rel="canonical" href="([^"]*)"'), ("og:url", r'property="og:url" content="([^"]*)"')):
+        m = re.search(rx, t)
+        if m and m.group(1) != atteso:
+            problemi_ind.append(f"{p}: {nome} è «{m.group(1)}», doveva essere «{atteso}»")
+    for nome, rx in (("og:image", r'property="og:image" content="([^"]*)"'), ("twitter:image", r'name="twitter:image" content="([^"]*)"')):
+        m = re.search(rx, t)
+        if m:
+            if not m.group(1).startswith(DOMINIO + "/"):
+                problemi_ind.append(f"{p}: {nome} non parte da {DOMINIO}/ («{m.group(1)}»)")
+            elif not os.path.exists(m.group(1)[len(DOMINIO) + 1:]):
+                problemi_ind.append(f"{p}: {nome} punta a un file che non esiste («{m.group(1)}»)")
+for loc in re.findall(r"<loc>([^<]*)</loc>", sm):
+    if not loc.startswith(DOMINIO + "/"):
+        problemi_ind.append(f"sitemap.xml: «{loc}» non parte da {DOMINIO}/")
+rb = leggi("robots.txt") if os.path.exists("robots.txt") else ""
+if f"Sitemap: {DOMINIO}/sitemap.xml" not in rb:
+    problemi_ind.append(f"robots.txt: manca la riga «Sitemap: {DOMINIO}/sitemap.xml»")
+for f in PAGINE + CSS + JS + ["sitemap.xml", "robots.txt"]:
+    if os.path.exists(f) and re.search(r"github\.io|42paolo", pagina(f) if f.endswith(".html") else leggi(f), re.I):
+        problemi_ind.append(f"{f}: c'è ancora un indirizzo di github.io o dell'account git")
+for pr in problemi_ind:
+    err(pr)
+if not problemi_ind:
+    ok(f"indirizzo del sito ({DOMINIO}): canonical, anteprime social, sitemap e robots sono coerenti")
+
+# .htaccess: nasconde sul sito i file di lavoro che stanno nella repo
+ht = leggi(".htaccess") if os.path.exists(".htaccess") else ""
+if not ht:
+    err(".htaccess mancante: README.md e strumenti/ sarebbero pubblici sul dominio")
+elif "README" not in ht or "strumenti" not in ht or r"\.(git" not in ht:
+    err(".htaccess non nasconde tutti i file di lavoro (README.md, strumenti/, file di git)")
+else:
+    ok(".htaccess presente: README.md, strumenti/ e file di git non sono visibili sul sito")
 
 # ------------------------------------------------------------------ 6. immagini non usate
 print("\n6) Immagini che nessuno usa")

@@ -1,0 +1,5 @@
+# Sito statico su Hostinger. Questo file nasconde i file di lavoro che stanno nella repo
+# ma non devono essere visibili sul sito (README, strumenti, file di git).
+# Non aggiungere altro senza provarlo: un errore qui manda in errore tutto il sito.
+RedirectMatch 404 ^/(README\.md|strumenti(/|$))
+RedirectMatch 404 /\.(git|nojekyll)

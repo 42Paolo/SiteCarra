@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
-CREA IL FILE ZIP DA CARICARE SUL NUOVO DOMINIO (Hostinger)
+CREA IL FILE ZIP DA CARICARE A MANO SU HOSTINGER (alternativa al collegamento con GitHub)
+
+Di solito il sito si aggiorna da solo: Hostinger è collegato al ramo main della repo e non serve nessun
+ZIP. Questo strumento serve per caricare il sito a mano (o per fare una prova) in versione ancora più
+pulita: senza commenti e con le date della sitemap aggiornate.
 
 Cosa fa: prepara in ~/Downloads il file  inpiazzacaldine-sito.zip  con SOLO ciò che serve per
-mettere il sito online, già pronto per il nuovo indirizzo. Il progetto in questa cartella
-NON viene toccato (commenti, appunti e indirizzo github.io restano qui, nel ZIP no).
+mettere il sito online. Il progetto in questa cartella NON viene toccato (i commenti restano qui,
+nel ZIP no).
 
-Nel ZIP finiscono:  le pagine .html, css/, js/, fonts/, image/, favicon, robots.txt, sitemap.xml
+Nel ZIP finiscono:  le pagine .html, css/, js/, fonts/, image/, favicon, robots.txt, sitemap.xml, .htaccess
                     (solo file già salvati in git: niente foto-vecchie, niente file di lavoro)
 Nel ZIP NON ci sono: README.md, strumenti/, .gitignore, .nojekyll, file nascosti del Mac
 Cosa cambia nelle copie dentro il ZIP (e solo lì):
-  • l'indirizzo https://42paolo.github.io/SiteCarra diventa quello del nuovo dominio
-    (canonical, anteprima social, dati per Google, sitemap, robots)
   • spariscono tutti i commenti (html, css, js) e le righe vuote che restano
   • nella sitemap la data di ogni pagina è quella dell'ultima modifica salvata in git
+  • se si usa --dominio con un altro indirizzo, quello della repo viene sostituito con il nuovo
 
 Prima di creare il file controlla tutto: indirizzi, collegamenti, JSON per Google, sintassi dei js,
 nessun commento rimasto, nessun file inutile. Se qualcosa non torna non crea nulla e spiega perché.
@@ -44,8 +47,7 @@ import zipfile
 RADICE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.chdir(RADICE)
 
-INDIRIZZO_VECCHIO = "https://42paolo.github.io/SiteCarra"
-DOMINIO_STANDARD = "https://inpiazzacaldine.it"
+DOMINIO_STANDARD = "https://inpiazzacaldine.it"  # è l'indirizzo scritto nei file della repo
 NOMI_ESCLUSI = {".gitignore", ".nojekyll", "README.md"}
 CARTELLE_ESCLUSE = ("strumenti/",)
 TESTO = (".html", ".css", ".js", ".xml", ".txt")
@@ -259,7 +261,7 @@ def prepara(files, dominio):
                     testo = senza_righe_vuote(testo)
             except Stop as e:
                 ferma(f"{f}: {e}")
-            testo = testo.replace(INDIRIZZO_VECCHIO, dominio)
+            testo = testo.replace(DOMINIO_STANDARD, dominio)
             if f == "sitemap.xml":
                 def data_pagina(m):
                     loc = m.group(1)
@@ -336,7 +338,7 @@ def verifica(contenuto, dominio, bozza):
     # file nel ZIP che nessuno nomina
     sorgenti = "".join(testo(f) for f in nomi if f.endswith((".html", ".css", ".js")))
     for f in sorted(nomi):
-        if f.endswith((".html", ".css", ".js")) or f in ("robots.txt", "sitemap.xml"):
+        if f.endswith((".html", ".css", ".js")) or f in ("robots.txt", "sitemap.xml", ".htaccess"):
             continue
         base = os.path.basename(f)
         grezzo = re.sub(r"-(450|1400)\.webp$", ".webp", base)
@@ -359,13 +361,15 @@ def verifica(contenuto, dominio, bozza):
                 rifatto = togli_commenti_css(t) if f.endswith(".css") else togli_commenti_js(t)
                 if senza_righe_vuote(rifatto) != t:
                     errori.append(f"{f}: sono rimasti dei commenti")
-        if re.search(r"(^|/)(\.|__MACOSX)", f) or f.endswith(".DS_Store"):
+        if f != ".htaccess" and (re.search(r"(^|/)(\.|__MACOSX)", f) or f.endswith(".DS_Store")):
             errori.append(f"nel ZIP c'è un file nascosto: {f}")
     for f in ("robots.txt", "sitemap.xml"):
         if f in nomi and dominio not in testo(f):
             errori.append(f"{f}: non cita il nuovo dominio")
     if "index.html" not in nomi:
         errori.append("manca index.html alla radice")
+    if ".htaccess" not in nomi:
+        errori.append("manca .htaccess (nasconde README, strumenti e file di git sul sito)")
     return errori
 
 
