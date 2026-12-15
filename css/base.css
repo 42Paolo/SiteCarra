@@ -165,7 +165,7 @@ img{ max-width:100%; display:block; }
 .site-footer{ text-align:center; color:var(--navy); padding:42px var(--pad) 52px; }
 .logo--foot{ --foot-logo-h:min(110px, 33vw); margin:0 auto calc(var(--foot-logo-h) * .62 + 6px); }   /* spazio per la stella che scende sotto le scritte */
 .logo--foot .logo-mark{ --logo-h:110px; }
-.logo--foot .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }   /* stella sotto, come nel menu */
+.logo--foot .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }   /* stella sotto le scritte */
 .footer__line{ margin:3px 0; font-size:12px; font-weight:300; letter-spacing:.02em; color:var(--ink); }
 /* ORARI — stesso blocco nella scheda di "Dove siamo" (grande) e nel footer (compatto, .orari--foot) */
 .orari{ max-width:360px; margin:0 auto; text-align:center; }
@@ -288,6 +288,7 @@ body.menu-open .menu-overlay__skyline{ opacity:1; transition-delay:.32s; }
 .overlay-close{ width:42px; height:42px; font-size:26px; line-height:1; color:var(--navy); }
 .logo--ov{ margin-top:6px; color:var(--navy); }
 .logo--ov .logo-mark{ --logo-h:92px; }
+.logo--ov .logo-mark::before{ display:none; }   /* nel menu a tendina niente stella sotto il logo (su telefono con la barra di traduzione di Google finiva sopra «Chi siamo») */
 .menu-overlay__nav{
   top:-30px;                       /* le voci salgono di 30px, più lontane dal panorama */
   flex:1 1 auto;
@@ -336,7 +337,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
      --hs  altezza con cui lo sfondo è disegnato (si adatta senza deformarsi)
      --k   1 px dell'illustrazione di riferimento = --k px css
      --by  scostamento verticale dello sfondo (mai spazi vuoti sopra/sotto)
-     --yc  punto a metà tra la stella del logo e la cima del panorama (Porto Venere): le voci sono centrate lì
+     --yc  punto a metà tra il fondo delle scritte del logo e la cima del panorama (Porto Venere): le voci sono centrate lì
    così onde, voci e Porto Venere restano nella stessa proporzione su ogni telefono.
    ============================================================ */
 .menu-overlay__label{ display:none; }
@@ -354,9 +355,9 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
     --gh:calc(65 * var(--k) + var(--dot));                      /* ingombro "Seguici" + cerchi */
     --by:clamp(calc(var(--H) - var(--hs)),
                min(0px, calc(var(--H) - 22px - var(--gh) - 0.782 * var(--hs))), 0px);
-    /* a metà tra il fondo della stella del logo (400.8 px del modello) e la cima del panorama (73% dell'altezza dello sfondo:
+    /* a metà tra il fondo delle scritte del logo (284.8 px del modello) e la cima del panorama (73% dell'altezza dello sfondo:
        tra le cime dei pini, 71%, e la linea dei tetti, 74%): sopra e sotto il blocco delle voci resta la stessa distanza */
-    --yc:calc((400.8 * var(--k) + var(--by) + 0.73 * var(--hs)) / 2);
+    --yc:calc((284.8 * var(--k) + var(--by) + 0.73 * var(--hs)) / 2);
     --mb:max(14px, min(calc(129 * var(--k)),
                calc(var(--H) - var(--gh) - 8px - var(--by) - 0.782 * var(--hs))));
     padding:0;                             /* niente padding: le unità cq misurano l'area interna del contenitore */
@@ -379,17 +380,15 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
     top:calc(52.5 * var(--k) - 21px); left:calc(61 * var(--k) - 21px);
   }
 
-  /* gruppo 1 — logo + stella */
+  /* gruppo 1 — logo */
   .logo--ov{
     --ov-logo-h:calc(211.7 * var(--k));
     margin-top:calc(80.2 * var(--k));
     min-height:calc(var(--yc) - 247.5 * var(--k) - 80.2 * var(--k));   /* le voci partono da yc - metà blocco */
   }
   .logo--ov .logo-mark{ --logo-h:var(--ov-logo-h); }
-  /* la stella (abbellimento del logo) nel menu: 30% più grande e più in basso, al posto del vecchio sottotitolo */
-  .logo--ov .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }
 
-  /* gruppo 2 — navigazione (centrata a metà tra la stella del logo e il panorama) */
+  /* gruppo 2 — navigazione (centrata a metà tra il logo e il panorama) */
   .menu-overlay__nav{ box-sizing:border-box; top:0; flex:none; width:100%; padding:0 var(--pad); gap:0; justify-content:flex-start; }
   .ov-link{
     box-sizing:border-box; display:flex; align-items:center; justify-content:center;
