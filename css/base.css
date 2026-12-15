@@ -122,7 +122,7 @@ img{ max-width:100%; display:block; }
 
 /* ---------- Hamburger + logo — versione base statica ----------
    index.html ridefinisce sopra queste le proprietà scroll-driven
-   (via --scroll-p) del proprio header che collassa. */
+   (via transform, js/menu.js) del proprio header che collassa. */
 .hamburger{
   position:absolute; top:0; left:var(--pad); height:var(--hero-cmp); z-index:5;
   display:grid; align-content:center; gap:5px; padding:0 9px; width:42px;

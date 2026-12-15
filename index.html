@@ -45,27 +45,34 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261212f" />
-<link rel="stylesheet" href="css/menu.css?v=20261212f" />
+<link rel="stylesheet" href="css/base.css?v=20261215a" />
+<link rel="stylesheet" href="css/menu.css?v=20261215a" />
 </head>
 
 <body>
 <script>try{var t=+sessionStorage.getItem('ip-menu-return');sessionStorage.removeItem('ip-menu-return');if(t&&Date.now()-t<8000)document.body.classList.add('menu-open','menu-instant')}catch(e){}</script>
-<script src="js/menu-data.js?v=20261212f"></script>
-<script src="js/menu-render.js?v=20261212f"></script>
+<script src="js/menu-data.js?v=20261215a"></script>
+<script src="js/menu-render.js?v=20261215a"></script>
 <div class="app" id="top">
 
-  <!-- ===== HEADER STICKY (collassa allo scroll) ===== -->
-  <header class="site-header" id="header" data-cat="antipasti">
-    <div class="header__hero">
-      <div class="hero__bg" aria-hidden="true"></div>
-
-      <button class="hamburger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="overlay-menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="logo logo--img"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></div>
+  <!-- ===== BARRA IN ALTO (ferma sullo schermo): sfondo del banner, hamburger e logo che si rimpicciolisce scorrendo ===== -->
+  <header class="header-bar" id="header-bar" data-cat="antipasti">
+    <div class="header-bar__bg" aria-hidden="true">
+      <div class="hero__bg"></div>
+      <div class="hero__sun"></div>
+      <div class="hero__sky"></div>
     </div>
+
+    <button class="hamburger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="overlay-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="logo logo--img"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></div>
+  </header>
+
+  <!-- ===== SCHEDE DELLE CATEGORIE (scorrono con la pagina e si fermano sotto la barra) ===== -->
+  <div class="site-header" id="header" data-cat="antipasti">
+    <div class="header__hero" aria-hidden="true"></div>
 
     <nav class="tabs" id="tabs" aria-label="Categorie del menu">
       <a class="tab is-active" href="#antipasti" data-target="antipasti">Antipasti</a>
@@ -75,7 +82,7 @@
       <a class="tab"           href="#dolci"     data-target="dolci">Dolci</a>
       <span class="tabs__ink" aria-hidden="true"></span>
     </nav>
-  </header>
+  </div>
 
   <!-- ===== BARRA + SIDEBAR DESKTOP (solo ≥1024px, sostituisce l'header mobile qui sopra) ===== -->
   <header class="desktop-bar">
@@ -259,7 +266,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261212f"></script>
-<script src="js/menu.js?v=20261212f"></script>
+<script src="js/overlay.js?v=20261215a"></script>
+<script src="js/menu.js?v=20261215a"></script>
 </body>
 </html>

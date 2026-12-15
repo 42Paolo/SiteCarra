@@ -12,8 +12,16 @@
   'use strict';
 
   var HERO_CMP     = 62;                   /* deve combaciare con --hero-cmp */
-  var SCROLL_RANGE = 180;                  /* px su cui avviene il collasso: più ampio = più graduale */
+  var LOGO_EXP     = 120;                  /* altezza delle scritte del logo a banner espanso: deve combaciare con --logo-h in menu.css */
+  var LOGO_CMP     = 38;                   /* e a barra compatta */
   var header      = document.getElementById('header');
+  var bar         = document.getElementById('header-bar');
+  var hero        = header.querySelector('.header__hero');
+  var heroBg      = bar.querySelector('.hero__bg');
+  var heroSun     = bar.querySelector('.hero__sun');
+  var heroSky     = bar.querySelector('.hero__sky');
+  var logoMark    = bar.querySelector('.logo-mark');
+  var heroH = 0, range = 1, logoBase = 1, logoMax = 0;   /* misure dell'intestazione, aggiornate da measure() */
   var desktopBar  = document.querySelector('.desktop-bar');
   var progressBar = document.querySelector('.desktop-bar__progress');
   var tabsNav     = document.getElementById('tabs');
@@ -30,6 +38,15 @@
   function setSizes(){
     var h = (desktopBar && desktopBar.offsetHeight) ? desktopBar.offsetHeight : (HERO_CMP + tabsNav.offsetHeight);
     document.documentElement.style.setProperty('--stick-h', h + 'px');
+  }
+
+  /* misure dell'intestazione espansa. A schermo largo (desktop) l'intestazione mobile è nascosta: heroH resta 0 e
+     non si anima niente. Il banner scorre con la pagina per "range" px (altezza espansa - barra compatta). */
+  function measure(){
+    heroH    = hero.offsetHeight;
+    range    = Math.max(1, heroH - HERO_CMP);
+    logoBase = logoMark.offsetHeight || LOGO_EXP;
+    logoMax  = document.documentElement.clientWidth * 0.33;   /* come in css/base.css: le scritte non superano il 33% della larghezza */
   }
 
   function updateInk(tab){
@@ -56,7 +73,8 @@
     });
     sideLinks.forEach(function(l){ l.classList.toggle('is-active', l.dataset.target === id); });
     updateInk(active);
-    header.dataset.cat = id;              /* sfondo hero dinamico */
+    header.dataset.cat = id;              /* sfondo del banner dinamico */
+    bar.dataset.cat = id;
   }
 
   function onScroll(){
@@ -73,10 +91,22 @@
     var max = progressBar ? document.documentElement.scrollHeight - window.innerHeight : 0;
 
     /* 2. scritture */
-    /* header: progress continuo 0→1 lungo SCROLL_RANGE px */
-    var p = Math.min(1, Math.max(0, y / SCROLL_RANGE));
-    header.style.setProperty('--scroll-p', p);
-    /* is-compact solo a fine corsa (box-shadow, sole, skyline) */
+    /* intestazione: p va da 0 (espansa) a 1 (compatta) mentre il banner esce dallo schermo.
+       Si muovono solo sfondo, sole, skyline e logo, con transform e opacity: la pagina non viene
+       ricalcolata a ogni passo (era la causa degli scatti su iPhone). */
+    var p = Math.min(1, Math.max(0, y / range));
+    if(heroH){
+      var s = 1 - (range / heroH) * p;                                  /* altezza attuale del banner / altezza piena */
+      heroBg.style.transform  = 'scaleY(' + s + ')';
+      heroSky.style.transform = 'translateY(' + (-range * p) + 'px) scaleY(' + s + ')';
+      heroSky.style.opacity   = 0.5 * (1 - p);
+      heroSun.style.transform = 'translateY(' + (-0.28 * range * p) + 'px)';
+      heroSun.style.opacity   = 1 - p;
+      var lh = Math.min(LOGO_EXP - (LOGO_EXP - LOGO_CMP) * p, logoMax);   /* altezza delle scritte in questo momento */
+      logoMark.style.transform = 'translateY(' + ((range / 2) * (1 - p)) + 'px) scale(' + (lh / logoBase) + ')';
+      logoMark.style.setProperty('--logo-orn-op', Math.max(0, 1 - p * 3));   /* gli abbellimenti svaniscono nel primo terzo */
+    }
+    /* is-compact solo a fine corsa (ombra sotto le schede) */
     header.classList.toggle('is-compact', p >= 1);
     setActive(id);
     /* filo di lettura nella barra desktop: quanto manca alla fine del menu */
@@ -131,9 +161,11 @@
 
   /* init */
   window.addEventListener('scroll', onScrollRaf, { passive:true });
-  window.addEventListener('resize', function(){ setSizes(); updateInk(activeTabEl()); });
+  window.addEventListener('resize', function(){ setSizes(); measure(); onScroll(); updateInk(activeTabEl()); });
   setSizes();
-  requestAnimationFrame(function(){ setSizes(); onScroll(); updateInk(tabs[0]); });
+  measure();
+  onScroll();                                   /* subito: se la pagina si riapre già scorsa, niente salto al primo fotogramma */
+  requestAnimationFrame(function(){ setSizes(); measure(); onScroll(); updateInk(tabs[0]); });
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ setSizes(); updateInk(activeTabEl()); }); }
 })();
 

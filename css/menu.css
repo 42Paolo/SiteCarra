@@ -20,62 +20,83 @@
    ============================================================ */
 
 /* ============================================================
-   HEADER STICKY (espanso -> compatto)
+   INTESTAZIONE (espansa -> compatta scorrendo)
+   Due pezzi, entrambi "appiccicati" in alto (sticky):
+   • .header-bar: sempre ferma sullo schermo, alta 0. Dentro ci sono lo sfondo del banner, l'hamburger e il logo.
+     Scorrendo, js/menu.js rimpicciolisce e sposta lo sfondo e il logo con transform: niente ricalcolo della pagina,
+     quindi su telefono il movimento resta fluido.
+   • .site-header: lo spazio del banner + le schede delle categorie. Ha il "top" negativo: scorre con la pagina,
+     alla stessa velocità del dito, e si ferma quando restano visibili solo la barra compatta e le schede.
    ============================================================ */
-.site-header{
-  position:sticky; top:0; z-index:50;
-  transition:box-shadow .35s var(--ease);
+.header-bar{
+  position:sticky; top:0; z-index:49;
+  height:0;
 }
+.site-header{
+  position:sticky; top:calc(var(--hero-cmp) - var(--hero-exp)); z-index:50;
+  transition:box-shadow .35s var(--ease);
+  pointer-events:none;          /* lo spazio vuoto del banner lascia passare i tocchi all'hamburger che sta sotto */
+}
+.site-header .tabs{ pointer-events:auto; }
 .site-header.is-compact{ box-shadow:0 14px 28px -20px var(--shadow); }
 
 /* barra + sidebar desktop: nascoste su mobile, attivate in @media più sotto */
 .desktop-bar, .side-nav{ display:none; }
 
-/* --- HERO (parte che collassa — scroll-driven via --scroll-p) --- */
-.header__hero{
-  position:relative; overflow:hidden;
-  height:calc(var(--hero-exp) - (var(--hero-exp) - var(--hero-cmp))*var(--scroll-p,0));
-  display:flex; align-items:center; justify-content:center;
-  color:var(--navy); text-align:center;
-  /* no height transition: è lo scroll a pilotare */
-}
+/* spazio del banner (vuoto): l'altezza è fissa, il banner vero sta in .header-bar */
+.header__hero{ height:var(--hero-exp); }
 
-/* sfondo sfumato del banner: cambia colore con la categoria (vedi sotto) */
+/* --- SFONDO DEL BANNER (js/menu.js lo accorcia con scaleY mentre si scorre) --- */
+.header-bar__bg{
+  position:absolute; left:0; right:0; top:0; height:var(--hero-exp);
+  overflow:hidden; pointer-events:none;
+}
+/* sfondo sfumato: cambia colore con la categoria (vedi sotto) */
 .hero__bg{
   position:absolute; inset:0;
+  transform-origin:50% 0;
+  will-change:transform;
   background:linear-gradient(180deg,#bcd6e6 0%, #cfe0e8 38%, #e3eae6 72%, var(--bg-bottom) 100%);
   transition:background .8s ease;
 }
-.site-header[data-cat="dolci"]     .hero__bg{ background:linear-gradient(180deg,#e9d8c2,#f0e6d6 38%,#f2ebe0 72%,var(--bg-bottom)); }
-.site-header[data-cat="antipasti"] .hero__bg{ background:linear-gradient(180deg,#c2d9e7,#d4e2e9 38%,#e6ece7 72%,var(--bg-bottom)); }
-.site-header[data-cat="crudo"]     .hero__bg{ background:linear-gradient(180deg,#bbd8e6,#cfe2e8 38%,#e3ebe7 72%,var(--bg-bottom)); }
-.site-header[data-cat="primi"]     .hero__bg{ background:linear-gradient(180deg,#b2cee0,#c8dbe5 38%,#e0e9e6 72%,var(--bg-bottom)); }
-.site-header[data-cat="secondi"]   .hero__bg{ background:linear-gradient(180deg,#e2cfb0,#ecdfc8 38%,#eee6d6 72%,var(--bg-bottom)); }
-/* sole */
-.hero__bg::before{
-  content:""; position:absolute; left:18%; top:28%;
+.header-bar[data-cat="dolci"]     .hero__bg{ background:linear-gradient(180deg,#e9d8c2,#f0e6d6 38%,#f2ebe0 72%,var(--bg-bottom)); }
+.header-bar[data-cat="antipasti"] .hero__bg{ background:linear-gradient(180deg,#c2d9e7,#d4e2e9 38%,#e6ece7 72%,var(--bg-bottom)); }
+.header-bar[data-cat="crudo"]     .hero__bg{ background:linear-gradient(180deg,#bbd8e6,#cfe2e8 38%,#e3ebe7 72%,var(--bg-bottom)); }
+.header-bar[data-cat="primi"]     .hero__bg{ background:linear-gradient(180deg,#b2cee0,#c8dbe5 38%,#e0e9e6 72%,var(--bg-bottom)); }
+.header-bar[data-cat="secondi"]   .hero__bg{ background:linear-gradient(180deg,#e2cfb0,#ecdfc8 38%,#eee6d6 72%,var(--bg-bottom)); }
+/* sole: svanisce scorrendo */
+.hero__sun{
+  position:absolute; left:18%; top:28%;
   width:84px; height:84px; border-radius:50%;
   background:radial-gradient(circle, rgba(255,247,224,.9), rgba(255,247,224,0) 70%);
-  opacity:calc(1 - var(--scroll-p,0));        /* il sole svanisce col collasso (scroll-driven) */
+  will-change:transform, opacity;
 }
-/* skyline acquerello in basso */
-.hero__bg::after{
-  content:""; position:absolute; left:-4%; right:-4%; bottom:0; height:42%;
+/* skyline acquerello in basso: svanisce scorrendo */
+.hero__sky{
+  position:absolute; left:-4%; right:-4%; bottom:0; height:42%;
+  transform-origin:50% 100%;
+  opacity:.5;
+  will-change:transform, opacity;
   background:
     radial-gradient(26% 120% at 10% 100%, rgba(29,70,112,.55), transparent 60%),
     radial-gradient(16% 90%  at 24% 100%, rgba(29,70,112,.42), transparent 64%),
     radial-gradient(12% 70%  at 38% 100%, rgba(29,70,112,.38), transparent 66%),
     radial-gradient(22% 130% at 80% 100%, rgba(29,70,112,.55), transparent 60%),
     radial-gradient(14% 90%  at 94% 100%, rgba(29,70,112,.45), transparent 64%);
-  opacity:calc(.5*(1 - var(--scroll-p,0)));   /* lo skyline svanisce col collasso (scroll-driven) */
 }
 
-/* logo — il disegno vive in css/base.css (.logo-mark); qui solo la parte scroll-driven
-   via --scroll-p (0=espanso, 1=compatto): scritte 120px → 38px, abbellimenti che svaniscono
-   nel primo terzo dello scroll. */
-.header__hero .logo-mark{
-  --logo-h:calc(120px - 82px*var(--scroll-p,0));
-  --logo-orn-op:calc(1 - var(--scroll-p,0)*3);
+/* logo — il disegno vive in css/base.css (.logo-mark). Qui solo la posizione nella barra: a riposo (compatto) è al
+   centro della barra alta --hero-cmp; da espanso js/menu.js lo sposta al centro del banner e lo ingrandisce
+   (scritte 120px → 38px, abbellimenti che svaniscono nel primo terzo dello scroll). Il valore di partenza qui sotto
+   è lo stato "espanso", così non c'è nessun salto prima che parta il js. */
+.header-bar .logo{
+  position:absolute; left:0; right:0; top:0; height:var(--hero-cmp);
+  justify-content:center;
+}
+.header-bar .logo-mark{
+  --logo-h:120px;
+  transform:translateY(calc((var(--hero-exp) - var(--hero-cmp)) / 2));
+  will-change:transform;
 }
 
 /* --- TABS (dentro l'header, sempre visibili) --- */
@@ -281,7 +302,13 @@ main{ overflow-x:clip; }
 .plate--photo{ background:none; box-shadow:none; overflow:visible; }
 .plate--photo::before{ display:none; }
 .plate--photo img{
-  width:90%; height:90%; object-fit:contain;   /* 10% più piccola, centrata dal grid del .plate */
+  /* La foto è 90% della colonna, centrata dal grid del .plate. Attorno ha 64px di margine trasparente (padding,
+     compensato dal margin negativo: misure e posizione restano identiche): l'ombra vive dentro il riquadro
+     dell'immagine. Senza, mentre il piatto appare dolcemente Safari su iPhone la tagliava ai bordi della foto
+     e si vedeva un'ombra quadrata, che si correggeva solo alla fine. */
+  box-sizing:border-box; padding:64px; margin:-64px;
+  width:calc(90% + 128px); height:calc(90% + 128px); max-width:none; object-fit:contain;
+  pointer-events:none;
   filter:drop-shadow(0 28px 24px rgba(22,54,90,.26)) drop-shadow(0 8px 9px rgba(22,54,90,.14));
 }
 .plate-block:hover .plate--photo{ box-shadow:none; }
@@ -518,7 +545,7 @@ main{ overflow-x:clip; }
      linguaggio visivo della topbar già usata in Dove Siamo/Chi Siamo. Il
      menu overlay (Chi Siamo, Dove Siamo, Recensisci) resta invariato,
      raggiungibile dallo stesso hamburger. */
-  .site-header{ display:none; }
+  .site-header, .header-bar{ display:none; }
 
   .desktop-bar{
     position:sticky; top:0; z-index:40;
