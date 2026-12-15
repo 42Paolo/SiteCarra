@@ -152,6 +152,12 @@ img{ max-width:100%; display:block; }
   background:url('../image/logo/logo-lettering.webp') center / 100% 100% no-repeat;
   user-select:none;
 }
+/* Il logo in alto è un link a «Menu Galleria» (index.html#antipasti). Il tocco vale solo sulle scritte del logo
+   (non su tutta la barra) e il contorno della tastiera segue le scritte, anche quando si muovono scorrendo. */
+.logo-link{ display:block; pointer-events:none; color:inherit; -webkit-tap-highlight-color:transparent; }
+.logo-link .logo-mark{ pointer-events:auto; cursor:pointer; }
+.logo-link:focus-visible{ outline:none; }
+.logo-link:focus-visible .logo-mark{ outline:2px solid var(--gold); outline-offset:6px; border-radius:6px; }
 .logo-mark::before{                           /* abbellimenti: livello separato posizionato in % sulle scritte */
   content:""; position:absolute; left:40.886%; top:87%; width:18.229%; height:45.868%;
   background:url('../image/logo/logo-ornaments.webp') center / 100% 100% no-repeat;
