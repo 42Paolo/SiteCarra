@@ -226,15 +226,13 @@ main{ overflow-x:clip; }
 }
 .primi-cta{
   position:relative; z-index:2;
-  /* la piovra si scala con la larghezza (background-size:100% auto): il testo
-     deve seguire la stessa scala per restare centrato nel cartiglio a ogni
-     larghezza, non un offset fisso in px. Calibrata via analisi pixel
-     dell'immagine (centro verticale del cartiglio = 1500/1642 dell'altezza
-     nativa) + misura DOM della posizione naturale del pulsante a 375px e
-     480px, con lo sfondo a background-position:460px. Interpolata
-     linearmente, tetto a 480px (--app-max) dove la piovra smette di
-     crescere. */
-  margin-top:calc(-493px + 0.735 * min(100vw, 480px));
+  /* Il pulsante sta al centro del cartiglio della piovra (sfondo del secondo blocco dei Primi). Piovra e pulsante sono
+     entrambi ancorati al FONDO del blocco (vedi sotto), quindi restano allineati qualunque sia l'altezza dei piatti.
+     Il centro del cartiglio sta a (0,2165 x larghezza + Z) dal fondo del blocco, con Z = 515,5px - 0,9665 x larghezza:
+     in tutto 515,5px - 0,75 x larghezza (la larghezza si ferma a 480px, --app-max, dove il disegno smette di crescere).
+     translateY(-50%) centra il pulsante su quel punto, qualunque sia la sua altezza. */
+  margin-top:calc(-515.5px + 0.75 * min(100vw, var(--app-max)));
+  transform:translateY(-50%);
   display:flex; justify-content:center;
   padding-bottom:0;
 }
@@ -281,14 +279,17 @@ main{ overflow-x:clip; }
   min-height:calc(2.05 * min(100vw, var(--app-max))); }
 /* Primi, secondo blocco. L'immagine bg-primi2-esteso.webp = la vecchia bg-primi2 (pesci + piovra) con SOPRA
    la sua parte alta copiata a specchio (pesci rimessi dritti): così lo sfondo copre anche Gnocchi e Caciucco.
-   La parte originale resta a 460px dall'alto (la piovra e il pulsante «Chi siamo» dipendono da questo);
-   la copia a specchio sta sopra (1000px nativi su 656 di larghezza, quindi 1000/656 = 1.5244 volte la larghezza).
+   Il disegno è ancorato al FONDO del blocco (come il pulsante «Chi siamo», vedi .primi-cta): la piovra sta sempre
+   sotto l'ultimo piatto alla stessa distanza, anche se i piatti cambiano altezza o numero. L'immagine misura 656x2642
+   (la copia a specchio, 1000px nativi, sta sopra la parte originale di 1642px). Il centro del cartiglio è a 142px nativi
+   dal fondo dell'immagine, cioè 0,2165 volte la larghezza. Lo scostamento Z (515,5px - 0,9665 x larghezza) tiene il centro
+   del cartiglio a (0,75 x larghezza + 4,5px) sotto l'ultimo piatto: a 430px sono 327px, come prima della nuova griglia.
    Il primo livello è una dissolvenza che nasconde il bordo alto, così nessun pesce viene tagliato di netto. */
 .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{
   background-color:var(--bg-base);
   background-image:linear-gradient(180deg, #F9F5F1 0%, rgba(249,245,241,0) 100%), url('../image/sfondi/bg-primi2-esteso.webp');
   background-size:100% 130px, 100% auto;
-  background-position:center top, center calc(460px - 1.5244 * min(100vw, var(--app-max)));
+  background-position:center top, center calc(100% - (515.5px - 0.9665 * min(100vw, var(--app-max))));
   padding-bottom:520px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="0"]{ background-image:url('../image/sfondi/bg-secondi.webp'); background-position:center -171px; }
 .category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-secondi2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat; overflow:hidden; margin-top:-43px; padding-top:43px; padding-bottom:64px; }
@@ -300,7 +301,7 @@ main{ overflow-x:clip; }
   background-repeat:no-repeat;
   padding-bottom:200px;
 }
-.category[data-cat="dolci"] .dishes__col{ gap:60px; }   /* Dolci: piu' aria in verticale tra un piatto e l'altro (le altre categorie restano a --stack-gap) */
+.category[data-cat="dolci"]{ --row-gap:calc(var(--row-gap-base) + 20px); }   /* Dolci: piu' aria in verticale tra un piatto e l'altro (le altre categorie restano a --row-gap) */
 
 .cat-head{ position:relative; margin-bottom:26px; }
 .cat-title{ font-family:var(--serif); font-style:italic; font-weight:500;
@@ -325,6 +326,26 @@ main{ overflow-x:clip; }
 .plate-block--right{ align-self:flex-start; }  /* eccede a destra (fuori schermo) */
 .plate-block--feature{ margin-top:28px; }      /* piatto "in evidenza" (feature:true nel MENU): un filo di respiro sopra — solo mobile, da 768px .plate-block azzera il margine */
 .text-block{ align-self:stretch; }             /* il testo resta dentro la colonna */
+
+/* TELEFONO: i piatti stanno su RIGHE UGUALI. Ogni piatto ha la sua riga: foto da un lato e, di fronte, il suo testo
+   centrato in verticale; la riga dopo è specchiata. Così la distanza tra un piatto e il successivo è sempre la stessa
+   (prima dipendeva dall'altezza dei testi: a volte due foto quasi affiancate, a volte molto distanti).
+   Per dare più o meno aria basta cambiare --row-gap. Le due colonne restano nel codice (servono a tablet e desktop)
+   ma qui spariscono (display:contents): ogni elemento si mette nella riga --i, che scrive js/menu-render.js.
+   La sezione «in evidenza» (premium) ha un suo layout e non è toccata. */
+@media (max-width:767px){
+  .dish-block:not(.dish-block--premium) .dishes{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:var(--col-gap); row-gap:var(--row-gap); align-items:center;
+  }
+  .dish-block:not(.dish-block--premium) .dishes__col{ display:contents; }
+  .dish-block:not(.dish-block--premium) .dishes__col--left  > *{ grid-column:1; grid-row:var(--i); }
+  .dish-block:not(.dish-block--premium) .dishes__col--right > *{ grid-column:2; grid-row:var(--i); }
+  .dish-block:not(.dish-block--premium) .plate-block{ align-self:center; }
+  .dish-block:not(.dish-block--premium) .plate-block--left{ justify-self:end; }     /* sborda a sinistra */
+  .dish-block:not(.dish-block--premium) .plate-block--right{ justify-self:start; }  /* sborda a destra */
+  .dish-block:not(.dish-block--premium) .text-block{ align-self:center; justify-self:stretch; }
+}
 
 /* testo del piatto: nome + ingredienti SEMPRE visibili (più gerarchia, pagina piena) */
 .dish__kicker{ display:none; }   /* solo desktop: vedi media query più sotto */

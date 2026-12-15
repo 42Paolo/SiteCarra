@@ -61,7 +61,9 @@
   /* Piatti (usati dalla griglia del menu in index.html) */
   --plate-bleed: 8px;   /* quanto il piatto sborda oltre il bordo schermo */
   --col-gap:     20px;  /* spazio centrale tra le due colonne */
-  --stack-gap:   40px;  /* spazio verticale tra gli elementi di una colonna */
+  --stack-gap:   40px;  /* spazio verticale tra gli elementi di una colonna (tablet e desktop) */
+  --row-gap-base:24px;  /* telefono: spazio verticale tra un piatto e il successivo (righe uguali, vedi .dishes in menu.css) */
+  --row-gap:     var(--row-gap-base);
 
   /* Header */
   --hero-exp:  300px;   /* altezza hero espanso (index.html) */

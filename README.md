@@ -120,9 +120,15 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   Le impostazioni dei divisori (`INLINE_PHOTO`, `INLINE_PHOTO_AT`, `BLOCK_SIZES`…) sono in cima a `menu-render.js`.
   Ogni categoria in `index.html` ha un `<div class="dish-list">` seguito da `IPMenu.render('…')`:
   i piatti compaiono mentre la pagina viene letta, quindi niente salti di layout.
-- **Layout:** telefono (< 768px) a due colonne sfalsate; tablet (768–1023px) piatto e titolo allineati a righe;
+- **Layout:** telefono (< 768px) a righe uguali: ogni piatto ha la sua riga, con la foto da un lato e il testo di fronte,
+  centrato in verticale; la riga dopo è specchiata. La distanza tra un piatto e il successivo è sempre la stessa e si
+  regola con `--row-gap-base` in `css/base.css` (Dolci ha 20px in più). Foto e testo dello stesso piatto condividono la
+  riga grazie a `--i`, che scrive `js/menu-render.js`. Tablet (768–1023px) piatto e titolo allineati a righe;
   desktop (≥ 1024px) un piatto per schermata con barra laterale. Le regole per tablet e desktop sono tutte in
-  `@media (min-width…)`, quindi il telefono non cambia.
+  `@media (min-width…)`, quindi non cambiano con quelle del telefono. Gli sfondi disegnati stanno dietro ai piatti e non
+  si adattano all'altezza: se si cambia la distanza o il numero dei piatti i disegni possono finire dietro a un testo.
+  Eccezione: nel secondo blocco dei Primi la piovra e il pulsante «Chi siamo» sono ancorati al fondo del blocco (vedi
+  `.primi-cta` e lo sfondo in `css/menu.css`) e restano sempre sotto l'ultimo piatto.
 - **Intestazione che si rimpicciolisce:** niente cambia altezza scorrendo (era la causa degli scatti su iPhone: la pagina
   veniva ricalcolata a ogni passo). `.header-bar` (hamburger, sfondo del banner, logo) resta ferma in alto; `.site-header`
   (schede) scorre con la pagina e si ferma sotto la barra (`top` negativo). Sfondo, sole, skyline e logo si muovono solo

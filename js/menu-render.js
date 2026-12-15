@@ -35,11 +35,15 @@ window.IPMenu = (function(){
     });
   }
 
+  /* numero della riga (1, 2, 3...) a cui appartiene l'elemento: su telefono foto e testo dello stesso piatto
+     stanno sulla stessa riga della griglia (vedi .dishes in css/menu.css); su tablet e desktop non serve */
+  function rowAttr(row){ return row ? ' style="--i:'+row+'"' : ''; }
+
   /* foto del piatto — elemento a sé, sborda dal lato esterno della colonna.
      Due versioni (450px e 900px): il browser sceglie in base a schermo e densità.
      La prima foto della pagina è quella visibile subito: niente lazy-loading, priorità alta. */
   var eagerImgs = 1;
-  function plateHTML(side, d){
+  function plateHTML(side, d, row){
     var inner;
     if(d.img){
       var eager = eagerImgs > 0; if(eager) eagerImgs--;
@@ -50,15 +54,15 @@ window.IPMenu = (function(){
     } else {
       inner = '<div class="plate"><span class="plate__label">Foto piatto</span></div>';
     }
-    return '<div class="plate-block plate-block--'+side+(d.img ? ' plate-block--photo' : '')+(d.feature ? ' plate-block--feature' : '')+'">'+inner+'</div>';
+    return '<div class="plate-block plate-block--'+side+(d.img ? ' plate-block--photo' : '')+(d.feature ? ' plate-block--feature' : '')+'"'+rowAttr(row)+'>'+inner+'</div>';
   }
 
   /* testo del piatto — nome + ingredienti SEMPRE visibili (niente accordion).
      dish__kicker (nome categoria) è nascosto su mobile via CSS: serve solo
      da desktop, dove ogni piatto è la sua schermata e perde di vista il
      titolone della categoria scrollando. */
-  function textHTML(d, catId){
-    var html = '<article class="text-block dish">'
+  function textHTML(d, catId, row){
+    var html = '<article class="text-block dish"'+rowAttr(row)+'>'
       + '<span class="dish__kicker">'+esc(CAT_LABEL[catId] || catId)+'</span>'
       + '<h3 class="dish__name">'+esc(d.n)+'</h3>';
     if(d.d){ html += '<p class="dish__desc">'+esc(d.d)+'</p>'; }
@@ -107,8 +111,9 @@ window.IPMenu = (function(){
   function blockHTML(dishes, catId){
     var left = [], right = [];
     dishes.forEach(function(d, i){
-      if(i % 2 === 0){ left.push(plateHTML('left', d));  right.push(textHTML(d, catId)); }
-      else           { left.push(textHTML(d, catId)); right.push(plateHTML('right', d)); }
+      var row = i + 1;   /* foto e testo dello stesso piatto condividono la riga */
+      if(i % 2 === 0){ left.push(plateHTML('left', d, row));  right.push(textHTML(d, catId, row)); }
+      else           { left.push(textHTML(d, catId, row)); right.push(plateHTML('right', d, row)); }
     });
     return '<div class="dishes">'
       + '<div class="dishes__col dishes__col--left">'  + left.join('')  + '</div>'
