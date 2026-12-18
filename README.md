@@ -130,6 +130,14 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   (`data-sig`) e, se i piatti nell'HTML sono già quelli giusti, non ridisegna niente; se invece `menu-data.js` è stato
   cambiato senza rigenerare l'HTML, ridisegna tutto da zero come prima (il sito mostra sempre i dati veri).
   `controlla-sito.py` segnala un errore se i piatti nell'HTML non sono aggiornati.
+- **SEO (come Google legge il sito):** ogni pagina ha titolo e descrizione suoi, un solo `<h1>`, l'indirizzo `canonical` e i
+  dati strutturati (JSON-LD) nella testa. Sulla home ci sono il ristorante (`Restaurant`, con `@id` `…/#ristorante`), il nome del
+  sito (`WebSite`, serve a Google per scrivere «In Piazza» sopra il risultato) e il menu (`Menu`, generato, vedi sopra); sulle
+  altre pagine una scheda di pagina (`AboutPage`/`ContactPage`/`WebPage`) più le «briciole» (`BreadcrumbList`). Gli `<h1>` di Chi siamo e
+  Dove siamo mostrano solo «In Piazza» ma contengono anche un testo nascosto (`sr-only`) con il nome della pagina e la zona:
+  non toglierlo. Se cambi indirizzo, telefono o orari aggiornali anche nei dati della home. **`sitemap.xml`:** quando
+  una pagina cambia in modo importante, aggiorna la sua data `<lastmod>` (formato `2026-12-18`). Le coordinate GPS non sono
+  nei dati perché non sono scritte da nessuna parte nel sito: se le avete, si possono aggiungere come `geo`.
 - **Layout:** telefono (< 768px) a due colonne sfalsate (la colonna destra parte 24px più in basso: zig-zag); la distanza
   verticale tra un piatto e il successivo è `--stack-gap` in `css/base.css` (56px; Dolci ha 20px in più). Tablet
   (768–1023px) piatto e titolo allineati a righe; desktop (≥ 1024px) un piatto per schermata con barra laterale. Le regole
