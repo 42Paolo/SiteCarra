@@ -12,7 +12,7 @@ si modifica un file, si salva, si controlla, si pubblica.
 
 | Voglio cambiare | Apro questo file | Come faccio |
 |---|---|---|
-| **Nome, descrizione o foto di un piatto**, aggiungere o togliere un piatto | `js/menu-data.js` | Ogni piatto è una riga. In cima al file ci sono le istruzioni. |
+| **Nome, descrizione o foto di un piatto**, aggiungere o togliere un piatto | `js/menu-data.js` | Ogni piatto è una riga. In cima al file ci sono le istruzioni. Poi lancia `python3 strumenti/aggiorna-versione.py`: riscrive anche i piatti dentro `index.html` (li legge Google). |
 | **Preparare la foto di un piatto nuovo** | `strumenti/prepara-foto.py` | Vedi «Foto di un piatto» qui sotto. |
 | **I testi di «Chi siamo»** | `chi-siamo.html` | Cerca la frase con Cmd+F e cambiala. Tre sezioni: L'ambiente, Il personale, I vini (titolo in commento). Foto e video: `image/chi-siamo/`. |
 | **Indirizzo, telefono, orari** | `dove-siamo.html` (scheda), il footer di `index.html` e `chi-siamo.html`, i dati per Google in `index.html` (`openingHoursSpecification`) | Gli orari sono tre blocchi (Pizzeria, Cucina di mare, Bar · Pasticceria): cerca `orari` e cambiali uguali nei tre posti. La frase in fondo a `chi-siamo.html` (`chi-cta__sub`) cita i giorni della cucina di mare. |
@@ -43,7 +43,7 @@ Se manca Pillow: `pip3 install pillow`.
 
 ```bash
 python3 strumenti/controlla-sito.py       # controlla foto mancanti, testi dimenticati, parti non uguali, indirizzi
-python3 strumenti/aggiorna-versione.py    # solo se hai toccato file dentro css/ o js/ (anche menu-data.js)
+python3 strumenti/aggiorna-versione.py    # solo se hai toccato file dentro css/ o js/ (anche menu-data.js): cambia il numero di versione e riscrive i piatti in index.html
 ```
 
 Il controllo ti dice in italiano cosa non va. Se alla fine c'è scritto «nessun errore ✔» sei a posto.
@@ -106,7 +106,7 @@ image/
   logo/               logo del sito (scritte + stella)
   og-image.jpg        anteprima quando il sito si condivide su WhatsApp/Facebook
 
-strumenti/            piccoli programmi di aiuto (foto, controllo, versione, ZIP per il caricamento a mano)
+strumenti/            piccoli programmi di aiuto (foto, controllo, versione, piatti nell'HTML per Google, ZIP per il caricamento a mano)
 foto-vecchie/         archivio locale delle foto sostituite (NON va online)
 sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per Google e le schede del browser
 .htaccess             istruzioni per Hostinger: nasconde README.md, strumenti/ e i file di git (non toccare)
@@ -121,6 +121,15 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   Le impostazioni dei divisori (`INLINE_PHOTO`, `INLINE_PHOTO_AT`, `BLOCK_SIZES`…) sono in cima a `menu-render.js`.
   Ogni categoria in `index.html` ha un `<div class="dish-list">` seguito da `IPMenu.render('…')`:
   i piatti compaiono mentre la pagina viene letta, quindi niente salti di layout.
+- **I piatti sono scritti anche nell'HTML (per Google):** Google di solito esegue il JavaScript, ma può farlo in ritardo o
+  non riuscire a caricare qualche file (è successo alla prima visita, vedi Search Console). Per questo `index.html` contiene
+  già i piatti pronti dentro ogni `<div class="dish-list">`, tra `<!--MENU-STATICO-->` e `<!--/MENU-STATICO-->`, più l'elenco
+  del menu per Google (`<!--MENU-SCHEMA-->`, nella testa della pagina). Li scrive `node strumenti/prerender-menu.js`
+  (lo lancia da solo `aggiorna-versione.py`; serve Node.js) usando lo STESSO `menu-render.js`, quindi il risultato è identico.
+  **Non vanno modificati a mano** (si rigenerano). Nel browser nulla cambia: `menu-render.js` confronta la «firma»
+  (`data-sig`) e, se i piatti nell'HTML sono già quelli giusti, non ridisegna niente; se invece `menu-data.js` è stato
+  cambiato senza rigenerare l'HTML, ridisegna tutto da zero come prima (il sito mostra sempre i dati veri).
+  `controlla-sito.py` segnala un errore se i piatti nell'HTML non sono aggiornati.
 - **Layout:** telefono (< 768px) a due colonne sfalsate (la colonna destra parte 24px più in basso: zig-zag); la distanza
   verticale tra un piatto e il successivo è `--stack-gap` in `css/base.css` (56px; Dolci ha 20px in più). Tablet
   (768–1023px) piatto e titolo allineati a righe; desktop (≥ 1024px) un piatto per schermata con barra laterale. Le regole

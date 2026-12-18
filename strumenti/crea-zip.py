@@ -317,7 +317,7 @@ def verifica(contenuto, dominio, bozza):
             atteso = dominio + "/" + ("" if p == "index.html" else p)
             if url != atteso:
                 errori.append(f"{p}: canonical/og:url è «{url}», doveva essere «{atteso}»")
-        for blocco in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, flags=re.S):
+        for blocco in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', t, flags=re.S):
             try:
                 json.loads(blocco)
             except ValueError as e:

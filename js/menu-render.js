@@ -7,6 +7,9 @@
    Come funziona: ogni categoria in index.html ha un <div class="dish-list"> seguito
    da  <script>IPMenu.render('nome-categoria')</script>. I piatti vengono disegnati
    mentre la pagina viene letta, così niente si sposta dopo che è apparso.
+   I piatti sono scritti anche dentro index.html (tra <!--MENU-STATICO--> e <!--/MENU-STATICO-->) da
+   strumenti/prerender-menu.js, perché Google li legga subito anche senza JavaScript. Se qui sotto non
+   cambia niente, il codice li lascia dov'è; se i piatti sono cambiati li ridisegna.
    ============================================================ */
 window.IPMenu = (function(){
   'use strict';
@@ -138,6 +141,13 @@ window.IPMenu = (function(){
       + blockHTML(list, catId) + '</div>';
   }
 
+  /* «firma» di un testo: serve solo a capire se i piatti nell'HTML sono gli stessi di menu-data.js */
+  function signature(s){
+    var x = 5381;
+    for(var i=0; i<s.length; i++){ x = ((x << 5) + x + s.charCodeAt(i)) | 0; }
+    return (x >>> 0).toString(36) + '-' + s.length;
+  }
+
   function renderCategory(catId){
     var host = document.querySelector('.dish-list[data-cat="'+catId+'"]');
     var data = MENU[catId];
@@ -160,7 +170,13 @@ window.IPMenu = (function(){
       }
     });
     if(premium.length){ html += premiumHTML(premium, catId, blocks.length); }
+    /* Se la pagina contiene già questi stessi piatti scritti nell'HTML (li mette strumenti/prerender-menu.js, serve a
+       Google) non si ridisegna niente: sono identici. Se invece i piatti sono cambiati (menu-data.js modificato e HTML
+       non rigenerato) le firme sono diverse e si ridisegna tutto da zero, quindi il sito mostra sempre i dati veri. */
+    var sig = signature(html);
+    if(host.getAttribute('data-sig') === sig) return;
     host.innerHTML = html;
+    host.setAttribute('data-sig', sig);
   }
 
   /* dati per Google: l'elenco dei piatti (preso da menu-data.js, quindi sempre aggiornato) viene
@@ -183,9 +199,14 @@ window.IPMenu = (function(){
         }, [])
       };
     });
+    var json = JSON.stringify({ '@context':'https://schema.org', '@type':'Menu', name:'Menu di In Piazza', inLanguage:'it', hasMenuSection:sections });
+    /* lo stesso elenco è già scritto nell'HTML (strumenti/prerender-menu.js): se è identico non si aggiunge una copia */
+    var old = document.getElementById('menu-schema');
+    if(old){ if(old.textContent === json) return; old.parentNode.removeChild(old); }
     var tag = document.createElement('script');
     tag.type = 'application/ld+json';
-    tag.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'Menu', name:'Menu di In Piazza', inLanguage:'it', hasMenuSection:sections });
+    tag.id = 'menu-schema';
+    tag.textContent = json;
     document.head.appendChild(tag);
   }
 

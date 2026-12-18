@@ -12,14 +12,25 @@ una pagina .html o un'immagine NON serve.
 
 Come si usa (da Terminale, nella cartella del progetto):
     python3 strumenti/aggiorna-versione.py
-Mette la data di oggi come nuovo numero in tutte le pagine.
+Mette la data di oggi come nuovo numero in tutte le pagine e, già che c'è, riscrive i piatti dentro
+index.html (strumenti/prerender-menu.js) perché Google li legga subito.
 """
 import datetime
 import glob
 import os
 import re
+import shutil
+import subprocess
 
 radice = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+# prima di tutto riscrive i piatti dentro index.html (li legge Google): usa gli stessi js/menu-data.js e js/menu-render.js
+nodo = shutil.which("node")
+if nodo:
+    r = subprocess.run([nodo, os.path.join(radice, "strumenti", "prerender-menu.js")], capture_output=True, text=True)
+    print((r.stdout + r.stderr).strip())
+else:
+    print("ATTENZIONE: Node.js non trovato, i piatti scritti nell'HTML di index.html NON sono stati aggiornati (node strumenti/prerender-menu.js)")
 oggi = datetime.date.today().strftime("%Y%m%d")
 
 # se oggi hai già aggiornato, aggiunge una lettera in più (a, b, c... poi aa, ab, ...) per avere un numero sempre NUOVO

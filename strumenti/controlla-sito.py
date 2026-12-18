@@ -21,6 +21,7 @@ Legenda:  ✔ tutto bene   ⚠ da guardare (non blocca)   ✖ errore da sistemar
 import glob
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -135,6 +136,17 @@ if len(errori) == errori_prima:
     ok(f"{len(piatti)} piatti, tutte le foto indicate ci sono (grandi e piccole)")
 if senza_foto:
     print(f"    (senza foto per ora: {len(senza_foto)} piatti — va bene, compare il cerchio vuoto)")
+
+# i piatti sono scritti anche nell'HTML di index.html (per Google): devono essere uguali a menu-data.js
+nodo = shutil.which("node")
+if nodo:
+    r = subprocess.run([nodo, "strumenti/prerender-menu.js", "--check"], capture_output=True, text=True)
+    if r.returncode == 0:
+        ok("i piatti scritti nell'HTML di index.html (per Google) sono aggiornati")
+    else:
+        err("i piatti scritti nell'HTML di index.html non sono aggiornati (lancia: node strumenti/prerender-menu.js)  " + (r.stderr or r.stdout).strip())
+else:
+    avv("Node.js non trovato: non posso controllare che i piatti scritti nell'HTML di index.html siano aggiornati")
 
 # ------------------------------------------------------------------ 3. parti ripetute
 print("\n3) Parti uguali in tutte le pagine (menu a tendina, footer)")
