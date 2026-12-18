@@ -109,6 +109,9 @@ image/
 strumenti/            piccoli programmi di aiuto (foto, controllo, versione, piatti nell'HTML per Google, ZIP per il caricamento a mano)
 foto-vecchie/         archivio locale delle foto sostituite (NON va online)
 sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per Google e le schede del browser
+                      (le icone sono la stella del logo in un tondo color crema; i link nelle pagine hanno `?v=3`: se si
+                      rifanno le icone, cambiare il numero in tutte e 4 le pagine, altrimenti i browser tengono le vecchie.
+                      L'anteprima quando si condivide il link è `image/og-image.jpg`: logo e stella su fondo crema)
 .htaccess             istruzioni per Hostinger: nasconde README.md, strumenti/ e i file di git (non toccare)
 ```
 
