@@ -54,7 +54,8 @@ def pagina(p):
     return re.sub(r"<!--.*?-->", "", leggi(p), flags=re.S)
 
 
-PAGINE = sorted(glob.glob("*.html"))
+# I file google*.html (verifica di Google Search Console) non sono pagine del sito: restano fuori dai controlli.
+PAGINE = sorted(f for f in glob.glob("*.html") if not os.path.basename(f).startswith("google"))
 CSS = sorted(glob.glob("css/*.css"))
 JS = sorted(glob.glob("js/*.js"))
 

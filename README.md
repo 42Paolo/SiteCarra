@@ -81,6 +81,7 @@ index.html            la pagina del MENU (Antipasti · Il Crudo · Primi · Seco
 chi-siamo.html        Sala · Personale · Vini (foto e video in image/chi-siamo/)
 dove-siamo.html       indirizzo, orari, mappa, chiamata
 privacy.html          privacy, cookie, allergeni e note legali (con i dati dell'impresa)
+google19e04eda292cbef3.html   NON TOCCARE: prova a Google Search Console che il sito è nostro (se lo cancelli, Google toglie la verifica)
 
 js/
   menu-data.js        ★ I PIATTI (nomi, descrizioni, foto): il file che si tocca di più
