@@ -101,7 +101,7 @@ fonts/                i caratteri del sito (Playfair Display, Inter, Cormorant G
 image/
   chi-siamo/          foto e video di «Chi siamo» (sala, personale, vini)
   piatti/             foto dei piatti (due misure: nome.webp e nome-450.webp)
-  sfondi/             disegni a china sullo sfondo (solo telefono e tablet)
+  sfondi/             disegni a china sullo sfondo (telefono e desktop)
   separatori/         foto di Porto Venere tra i piatti e in cima alle pagine
   logo/               logo del sito (scritte + stella)
   og-image.jpg        anteprima quando il sito si condivide su WhatsApp/Facebook
@@ -145,9 +145,9 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   verticale tra un piatto e il successivo è `--stack-gap` in `css/base.css` (56px; Dolci ha 20px in più). Tablet
   (768–1023px) piatto e titolo allineati a righe; desktop (≥ 1024px) un piatto per schermata con barra laterale. Le regole
   per tablet e desktop sono tutte in `@media (min-width…)`, quindi non cambiano con quelle del telefono. Gli sfondi
-  disegnati stanno dietro ai piatti e non si adattano all'altezza: se si cambia la distanza o il numero dei piatti i disegni
-  possono finire dietro a un testo. Eccezione: nel secondo blocco dei Primi la piovra e il pulsante «Chi siamo» sono
-  ancorati al fondo del blocco (vedi `.primi-cta` e lo sfondo in `css/menu.css`) e restano sempre sotto l'ultimo piatto.
+  su telefono si adattano alla larghezza. Nel secondo blocco dei Primi la piovra e il pulsante «Chi siamo» sono
+  ancorati al fondo (vedi `.primi-cta` in `css/menu.css`). Su desktop, le illustrazioni panoramiche
+  `bg-*-desktop.webp` si ripetono in verticale per seguire le righe dei piatti.
   (Provata anche una disposizione a righe uguali, una per piatto: troppo spazio, scartata.)
 - **Intestazione che si rimpicciolisce:** niente cambia altezza scorrendo (era la causa degli scatti su iPhone: la pagina
   veniva ricalcolata a ogni passo). `.header-bar` (hamburger, sfondo del banner, logo) resta ferma in alto; `.site-header`

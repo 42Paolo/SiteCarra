@@ -431,8 +431,7 @@ main{ overflow-x:clip; }
   .category[data-cat="dolci"] .dishes{ row-gap:76px; }
 }
 @media (min-width:1024px){
-  /* desktop: nessuno sfondo dedicato, la sezione è identica agli altri piatti */
-  .dish-block--premium{ background-image:none; background-color:transparent; padding-top:0; padding-bottom:0; }
+  .dish-block--premium{ padding-top:0; padding-bottom:0; }
 }
 }
 
@@ -500,10 +499,8 @@ main{ overflow-x:clip; }
 /* ============================================================
    RESPONSIVE — TABLET (≥768px) & DESKTOP (≥1024px)
    La versione mobile qui sopra (senza media query) resta invariata.
-   Il contenitore si allarga (--app-max/--wide-pad: vedi css/base.css);
-   le illustrazioni a china (disegnate su misura per la larghezza mobile)
-   lasciano il posto a un colore neutro crema, in attesa delle foto
-   desktop dedicate che Paolo aggiungerà in seguito.
+   Il tablet usa il fondo crema. Su desktop entrano gli sfondi
+   panoramici, definiti nel breakpoint da 1024px.
    ============================================================ */
 @media (min-width:768px){
   .category[data-cat="antipasti"],
@@ -527,7 +524,7 @@ main{ overflow-x:clip; }
   .photo-sep + .category{ padding-top:64px; }
   .photo-sep--inline + .dish-block:not(.dish-block--premium){ padding-top:56px; }
 
-  /* niente piovra su tablet e desktop: il link "Chi Siamo" (che sta dentro il cartiglio della piovra) non c'è */
+  /* Il link «Chi siamo» nel cartiglio del disegno è solo su telefono. */
   .primi-cta{ display:none; }
 
   /* PIATTI (tablet) — le due colonne "a deriva indipendente" del masonry
@@ -657,6 +654,25 @@ main{ overflow-x:clip; }
     margin-left:calc(-1*var(--wide-pad)); margin-right:calc(-1*var(--wide-pad));
     padding-left:var(--wide-pad); padding-right:var(--wide-pad);
   }
+  /* Sfondi panoramici dietro titoli e piatti, anche nei blocchi lunghi. */
+  .category[data-cat="antipasti"]{ --menu-art:url('../image/sfondi/bg-antipasti-desktop.webp'); }
+  .category[data-cat="crudo"]{ --menu-art:url('../image/sfondi/bg-crudo-desktop.webp'); }
+  .category[data-cat="primi"]{ --menu-art:url('../image/sfondi/bg-primi-desktop.webp'); }
+  .category[data-cat="secondi"]{ --menu-art:url('../image/sfondi/bg-secondi-desktop.webp'); }
+  .category[data-cat="dolci"]{ --menu-art:url('../image/sfondi/bg-dolci-desktop.webp'); }
+  .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-antipasti2-desktop.webp'); }
+  .category[data-cat="crudo"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-crudo2-desktop.webp'); }
+  .category[data-cat="primi"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-primi2-desktop.webp'); }
+  .category[data-cat="secondi"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-secondi2-desktop.webp'); }
+  .dish-block--premium{ --menu-art:url('../image/sfondi/bg-premium-desktop.webp'); }
+
+  .category[data-cat],
+  .category[data-cat] .dish-block:is([data-block-idx="1"], .dish-block--premium){
+    background:var(--bg-base) var(--menu-art) center top / 100% auto repeat-y;
+  }
+  /* Il primo blocco dei Secondi lascia visibile lo sfondo della categoria. */
+  .category[data-cat="secondi"] .dish-block[data-block-idx="0"]{ background:none; }
+
   /* i separatori foto inline restano invece a tutta larghezza del cartellino */
   .photo-sep--inline{
     width:calc(100% + 2*var(--wide-pad));
