@@ -596,14 +596,17 @@ main{ overflow-x:clip; }
      raggiungibile dallo stesso hamburger. */
   .site-header, .header-bar{ display:none; }
 
+  /* stessa barra delle altre pagine (Chi siamo, Dove siamo, Privacy): crema, filo dorato, hamburger a sinistra, logo al centro, link a destra */
   .desktop-bar{
+    --edge:max(40px, calc((var(--app-max) - 1240px)/2));
     position:sticky; top:0; z-index:40;
-    display:flex; align-items:center; justify-content:space-between;
-    height:88px; padding:0 40px;
-    background:linear-gradient(180deg,#dfeaf1 0%, #e9f0f2 55%, var(--bg-base) 100%);
-    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    height:76px; padding:0;
+    background:rgba(249,245,241,.9);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid rgba(200,161,58,.3);
   }
-  .desktop-bar .hamburger{ position:static; }
+  .desktop-bar .hamburger{ position:absolute; top:0; left:var(--edge); height:100%; }
   /* filo di lettura: quanta strada resta nel menu, aggiornato dallo scroll */
   .desktop-bar__progress{
     position:absolute; left:0; bottom:-1px; height:2px; width:0%;
@@ -617,11 +620,11 @@ main{ overflow-x:clip; }
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
     flex-direction:row; align-items:center; gap:10px; color:var(--navy);
   }
-  .desktop-bar__logo .logo-mark{ --logo-h:50px; --logo-orn-op:0; }   /* barra sempre compatta: niente abbellimenti */
+  .desktop-bar__logo .logo-mark{ --logo-h:46px; --logo-orn-op:0; }   /* barra sempre compatta: niente abbellimenti */
 
   .side-nav{
     display:flex; flex-direction:column;
-    position:fixed; left:0; top:88px; bottom:0;
+    position:fixed; left:0; top:76px; bottom:0;
     width:var(--side-w);
     padding:56px 44px 40px;
     border-right:1px solid var(--line);
@@ -813,3 +816,29 @@ main{ overflow-x:clip; }
 /* messaggio per chi ha JavaScript spento (compare solo in quel caso) */
 .noscript-msg{ padding:28px var(--pad); text-align:center; color:var(--navy); }
 .noscript-msg a{ color:inherit; text-decoration:underline; }
+
+/* ============================================================
+   DESKTOP (≥1024px) — nota su allergie e intolleranze
+   Fascia larga: titolo a sinistra, testo a destra. Il testo è lo stesso del telefono.
+   Il piè di pagina qui sotto usa le regole di css/base.css (classe site-footer--cols).
+   ============================================================ */
+@media (min-width:1024px){
+  .menu-note{
+    max-width:none; margin:0; padding:88px var(--wide-pad) 92px; text-align:left;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:clamp(48px,6.5vw,96px); align-items:start;
+    border-top:0; background:rgba(232,221,203,.38);
+  }
+  .menu-note__titolo{
+    grid-column:1; grid-row:1 / span 3; margin:0; padding-top:22px; position:relative;
+    font:italic 500 clamp(1.9rem,2.5vw,2.5rem)/1.2 var(--serif); letter-spacing:0; text-transform:none; color:var(--navy);
+  }
+  .menu-note__titolo::before{ content:""; position:absolute; left:0; top:0; width:46px; height:1px; background:var(--gold-line); }
+  .menu-note p{ grid-column:2; margin:0 0 14px; font-size:16px; line-height:1.85; max-width:38em; }
+  .menu-note__link{
+    grid-column:2; justify-self:start; margin-top:14px; padding:15px 28px; border-radius:999px;
+    border:1px solid rgba(29,70,112,.32); text-decoration:none; font-size:11px; letter-spacing:.14em;
+    transition:background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .menu-note__link:hover{ color:var(--navy); border-color:var(--navy); background:rgba(29,70,112,.045); }
+}
+

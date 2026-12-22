@@ -149,6 +149,18 @@ sitemap.xml, robots.txt, favicon.ico, icon-192.png, apple-touch-icon.png   per G
   ancorati al fondo (vedi `.primi-cta` in `css/menu.css`). Su desktop, le illustrazioni panoramiche
   `bg-*-desktop.webp` si ripetono in verticale per seguire le righe dei piatti.
   (Provata anche una disposizione a righe uguali, una per piatto: troppo spazio, scartata.)
+- **Desktop di Chi siamo, Dove siamo e Privacy (≥ 1024px):** layout a parte, ridisegnato il 22 dicembre 2026. Le tre pagine hanno
+  `<body class="pg-int">`: è la classe che attiva le regole condivise in fondo a `css/base.css` (barra in alto con hamburger a sinistra, logo al centro e i link
+  Menu / Chi siamo / Dove siamo a destra; piè di pagina a colonne). La home non ha questa classe, ma la sua barra in alto (`.desktop-bar` + `.topbar-nav`) è identica a quella delle altre pagine: stessa altezza (76px), sfondo, hamburger, logo e link. Se si cambia una, va cambiata anche l'altra.
+  Il resto sta nei file di ogni pagina, dentro `@media (min-width:1024px)`: apertura a tutto schermo con titolo a sinistra,
+  sezioni di Chi siamo a due colonne con testo fisso e foto a mosaico, scheda di Dove siamo che sale sopra la foto, indice fisso
+  a sinistra in Privacy. Sotto i 1024px tutto è come prima (misurato: stesse posizioni di ogni elemento a 430 e 820px). I link
+  nuovi della barra (`<nav class="topbar-nav">`) sono nascosti sotto i 1024px, dove resta l'hamburger;
+  In Chi siamo il testo di ogni sezione è dentro `<div class="chi-sec__txt">` (serve a tenerlo
+  fermo mentre le foto scorrono). La foto di apertura di Chi siamo sul desktop è `image/separatori/dv_4-ampia.webp`: la stessa
+  di `dv_4.webp` senza le due fasce chiare ai lati, che su schermi larghi si vedrebbero.
+  Anche la fine della home sul desktop è ridisegnata: la nota su allergie e intolleranze (`.menu-note`, regole in fondo a `css/menu.css`)
+  e il piè di pagina a colonne, che è lo stesso di Chi siamo (classe `site-footer--cols`, regole in `css/base.css`). Il testo non cambia.
 - **Intestazione che si rimpicciolisce:** niente cambia altezza scorrendo (era la causa degli scatti su iPhone: la pagina
   veniva ricalcolata a ogni passo). `.header-bar` (hamburger, sfondo del banner, logo) resta ferma in alto; `.site-header`
   (schede) scorre con la pagina e si ferma sotto la barra (`top` negativo). Sfondo, sole, skyline e logo si muovono solo

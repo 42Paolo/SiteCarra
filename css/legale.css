@@ -46,3 +46,40 @@
   .legale{ padding-top:64px; padding-bottom:56px; }
   .legale__dati{ grid-template-columns:repeat(2, 1fr); gap:20px 32px; }
 }
+
+/* ============================================================
+   DESKTOP (≥1024px) — indice fisso a sinistra, testo a destra
+   Sotto i 1024px resta tutto com'era.
+   ============================================================ */
+@media (min-width:1024px){
+  .legale{
+    max-width:none; display:grid; grid-template-columns:minmax(240px,300px) minmax(0,720px);
+    justify-content:center; column-gap:clamp(56px,8vw,120px); align-items:start;
+    padding:110px var(--edge) 130px;
+  }
+  .legale__head{ grid-column:1; grid-row:1 / span 99; position:sticky; top:130px; text-align:left; }
+  .legale__eyebrow{ justify-content:flex-start; font-size:11px; letter-spacing:.24em; white-space:nowrap; }
+  .legale__eyebrow::after{ display:none; }
+  .legale__title{ font-size:clamp(2.7rem,3.4vw,3.5rem); margin-bottom:16px; }
+  .legale__upd{ font-size:13px; }
+  .legale__toc{
+    flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:0;
+    margin-top:44px; border-left:1px solid rgba(200,161,58,.5);
+  }
+  .legale__toc a{ padding:12px 0 12px 22px; font-size:11px; position:relative; transition:color .25s ease, padding .25s ease; }
+  .legale__toc a::before{ content:""; position:absolute; left:-1px; top:50%; width:1px; height:0; background:var(--gold-line); transition:height .3s var(--ease), top .3s var(--ease); }
+  .legale__toc a:hover,.legale__toc a:focus-visible{ padding-left:28px; }
+  .legale__toc a:hover::before,.legale__toc a:focus-visible::before{ top:20%; height:60%; }
+
+  .legale__sec{ grid-column:2; margin-top:0; padding-top:64px; margin-bottom:64px; }
+  .legale__sec:first-of-type{ padding-top:0; border-top:0; }
+  .legale__sec:last-of-type{ margin-bottom:0; }
+  .legale h2{ font-size:clamp(2rem,2.6vw,2.4rem); margin-bottom:22px; }
+  .legale h3{ margin-top:34px; font-size:11.5px; }
+  .legale p,
+  .legale li{ font-size:16.5px; line-height:1.85; }
+  .legale__dati{ gap:26px 40px; margin:30px 0 16px; }
+  .legale__dati dt{ font-size:11px; }
+  .legale__dati dd{ font-size:16px; }
+}
+

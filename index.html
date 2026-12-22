@@ -50,14 +50,14 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261222ab" />
-<link rel="stylesheet" href="css/menu.css?v=20261222ab" />
+<link rel="stylesheet" href="css/base.css?v=20261222ac" />
+<link rel="stylesheet" href="css/menu.css?v=20261222ac" />
 </head>
 
 <body>
 <script>try{var t=+sessionStorage.getItem('ip-menu-return');sessionStorage.removeItem('ip-menu-return');if(t&&Date.now()-t<8000)document.body.classList.add('menu-open','menu-instant')}catch(e){}</script>
-<script src="js/menu-data.js?v=20261222ab"></script>
-<script src="js/menu-render.js?v=20261222ab"></script>
+<script src="js/menu-data.js?v=20261222ac"></script>
+<script src="js/menu-render.js?v=20261222ac"></script>
 <div class="app" id="top">
 
   <!-- ===== BARRA IN ALTO (ferma sullo schermo): sfondo del banner, hamburger e logo che si rimpicciolisce scorrendo ===== -->
@@ -95,6 +95,11 @@
       <span></span><span></span><span></span>
     </button>
     <div class="desktop-bar__logo logo logo--img"><a class="logo-link" href="#antipasti" aria-label="In Piazza Café del Mar: vai al Menu Galleria"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></a></div>
+    <nav class="topbar-nav" aria-label="Pagine del sito">
+      <a href="index.html#antipasti" aria-current="page">Menu</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="dove-siamo.html">Dove siamo</a>
+    </nav>
     <span class="desktop-bar__progress" aria-hidden="true"></span>
   </header>
 
@@ -195,9 +200,11 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer" id="prenota">
-    <div class="logo logo--foot"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></div>
-    <p class="footer__line">Piazza dei Mezzadri · 50014 Caldine (FI)</p>
+  <footer class="site-footer site-footer--cols" id="prenota">
+    <div class="footer__brand">
+      <div class="logo logo--foot"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></div>
+      <p class="footer__line">Piazza dei Mezzadri · 50014 Caldine (FI)</p>
+    </div>
     <div class="orari orari--foot" role="group" aria-label="Orari di apertura">
       <p class="orari__titolo">Orari</p>
       <div class="orari__item">
@@ -267,7 +274,7 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261222ab"></script>
-<script src="js/menu.js?v=20261222ab"></script>
+<script src="js/overlay.js?v=20261222ac"></script>
+<script src="js/menu.js?v=20261222ac"></script>
 </body>
 </html>

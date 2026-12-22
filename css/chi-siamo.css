@@ -133,20 +133,77 @@
 }
 
 /* ============================================================
-   RESPONSIVE — TABLET (≥768px) & DESKTOP (≥1024px)
-   La versione mobile qui sopra (senza media query) resta invariata.
-   Il contenitore si allarga (--app-max/--wide-pad: vedi css/base.css).
-   Questa pagina usa già solo foto reali (niente illustrazioni a china),
-   quindi basta ancorare i testi tramite --wide-pad.
+   DESKTOP (≥1024px) — pagina ridisegnata
+   Sotto i 1024px resta tutto com'era (la parte qui sopra, senza media query).
+   Apertura a tutto schermo con il titolo a sinistra; ogni sezione a due colonne:
+   il testo resta fermo a lato mentre le foto scorrono (a mosaico sfalsato);
+   chiusura su fascia blu. Barra in alto e piè di pagina: vedi la fine di css/base.css.
    ============================================================ */
 @media (min-width:1024px){
-  .chi-gallery,
-  .chi-lead{ max-width:760px; margin-left:auto; margin-right:auto; }   /* testi e foto restano a misura di colonna, non diventano enormi */
-  .chi-cta::before,
-  .chi-cta::after{ max-width:760px; margin-left:auto; margin-right:auto; }   /* le due linee restano a misura di colonna */
-  .chi-hero,
-  .chi-sec,
-  .chi-cta{
-    padding-left:var(--wide-pad); padding-right:var(--wide-pad);
+  /* ---------- apertura ---------- */
+  .chi-hero{
+    height:min(calc(100vh - var(--hero-cmp)), 880px); min-height:560px;
+    justify-content:flex-start;
+    padding:0 var(--edge) 104px;
+    background-image:url('../image/separatori/dv_4-ampia.webp');   /* stessa foto senza le due fasce chiare ai lati, che su schermi larghi si vedrebbero */
+    background-position:center 40%;
   }
+  .chi-hero::before{
+    background:
+      linear-gradient(90deg, rgba(8,19,33,.74) 0%, rgba(8,19,33,.4) 40%, rgba(8,19,33,0) 74%),
+      linear-gradient(180deg, rgba(8,19,33,0) 50%, rgba(8,19,33,.5) 100%);
+  }
+  .chi-hero__in{ text-align:left; max-width:780px; }
+  .chi-hero__eyebrow{ display:flex; align-items:center; gap:18px; font-size:12px; margin-bottom:24px; }
+  .chi-hero__eyebrow::before{ content:""; width:46px; height:1px; background:#e9d3a1; }
+  .chi-hero__title{ font-size:clamp(5.2rem,9vw,9.4rem); letter-spacing:-.012em; }
+  .chi-hero__rule{ justify-content:flex-start; width:200px; margin:34px 0 26px; }
+  .chi-hero__sub{ font-size:clamp(1.3rem,1.7vw,1.6rem); max-width:23em; margin:0; }
+  .chi-seam{ display:none; }
+
+  /* ---------- sezioni a due colonne ---------- */
+  .chi-sec{
+    display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    column-gap:clamp(48px,6.5vw,96px); align-items:start;
+    padding:150px var(--edge);
+  }
+  .chi-sec__txt{ position:sticky; top:130px; }
+  .chi-eyebrow{ justify-content:flex-start; font-size:12px; margin-bottom:22px; }
+  .chi-sec .chi-eyebrow{ display:none; }   /* sul desktop le sezioni partono direttamente dal titolo */
+  .chi-h2{ text-align:left; font-size:clamp(2.4rem,3.2vw,3.2rem); margin-bottom:32px; }
+  .chi-h2--frase{ font-size:clamp(2rem,2.7vw,2.7rem); line-height:1.22; }
+  .chi-lead{ font-size:17px; line-height:1.85; }
+  .chi-lead + .chi-lead{ margin-top:18px; }
+
+  /* «Il personale»: foto a sinistra, testo a destra; sfondo appena più scuro per staccare le sezioni */
+  #personale{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); background:rgba(232,221,203,.38); }
+  #personale .chi-sec__txt{ order:2; }
+  #personale .chi-gallery{ order:1; }
+
+  /* ---------- mosaico foto: due colonne, la seconda e la quinta scendono un po' ---------- */
+  .chi-gallery{ margin-top:0; max-width:none; gap:22px; align-items:start; }
+  .chi-tile{ border:0; box-shadow:0 34px 60px -38px rgba(22,54,90,.5); }
+  .chi-tile:nth-child(2),
+  .chi-tile:nth-child(5){ margin-top:72px; }
+  .chi-tile--span{ aspect-ratio:3/2; }
+  .chi-tile img{ transition:transform 1.4s var(--ease); }
+  .chi-tile:hover img{ transform:scale(1.045); }
+  .chi-tile__cap{ font-size:11px; padding:46px 20px 18px; }
+
+  /* ---------- chiusura su fascia blu ---------- */
+  .chi-cta{
+    padding:160px var(--edge);
+    background:radial-gradient(120% 150% at 50% 0%, #1d4670 0%, #163659 52%, #10294a 100%);
+  }
+  .chi-cta::before,.chi-cta::after{ display:none; }
+  .chi-cta .chi-eyebrow{ justify-content:center; color:#e9d3a1; }
+  .chi-cta .chi-eyebrow::before,.chi-cta .chi-eyebrow::after{ background:rgba(233,211,161,.6); }
+  .chi-cta .chi-h2{ color:#fff; font-size:clamp(3.4rem,6vw,5.8rem); text-align:center; margin-bottom:26px; }
+  .chi-cta__sub{ color:rgba(255,255,255,.84); font-size:18px; line-height:1.7; max-width:34em; margin:0 auto 52px; }
+  .chi-cta__actions{ max-width:none; justify-content:center; gap:18px; }
+  .chi-cta .dove-btn{ flex:0 0 auto; padding:20px 40px; font-size:12px; }
+  .chi-cta .dove-btn--solid{ background:#f9f5f1; color:var(--navy); box-shadow:none; }
+  .chi-cta .dove-btn--solid:hover{ background:#fff; }
+  .chi-cta .dove-btn--ghost{ color:#fff; border-color:rgba(255,255,255,.5); }
+  .chi-cta .dove-btn--ghost:hover{ border-color:#fff; background:rgba(255,255,255,.08); }
 }

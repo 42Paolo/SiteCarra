@@ -171,6 +171,7 @@ img{ max-width:100%; display:block; }
 .site-footer{ text-align:center; color:var(--navy); padding:42px var(--pad) 52px; }
 .logo--foot{ --foot-logo-h:min(110px, 33vw); margin:0 auto calc(var(--foot-logo-h) * .62 + 6px); }   /* spazio per la stella che scende sotto le scritte */
 .logo--foot .logo-mark{ --logo-h:110px; }
+.footer__brand{ display:contents; }
 .logo--foot .logo-mark::before{ left:38.151%; top:98%; width:23.698%; height:59.628%; }   /* stella sotto le scritte */
 .footer__line{ margin:3px 0; font-size:12px; font-weight:300; letter-spacing:.02em; color:var(--ink); }
 /* ORARI — stesso blocco nella scheda di "Dove siamo" (grande) e nel footer (compatto, .orari--foot) */
@@ -558,4 +559,112 @@ body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
     --app-max: max(1080px, 100vw);
     --wide-pad: max(var(--pad), calc((var(--app-max) - 1080px)/2));
   }
+}
+
+/* ============================================================
+   PAGINE INTERNE — DESKTOP (≥1024px)
+   Vale solo per Chi siamo, Dove siamo e Privacy (body.pg-int): barra in alto
+   con i link diretti e piè di pagina a colonne. La home (Menu Galleria) non
+   usa questa classe e resta com'è. Sotto i 1024px non cambia nulla.
+   --edge = margine laterale del contenuto: cresce con lo schermo, il contenuto
+   resta largo al massimo 1240px.
+   ============================================================ */
+.topbar-nav{ display:none; }
+
+@media (min-width:1024px){
+  .pg-int{
+    --edge:max(40px, calc((var(--app-max) - 1240px)/2));
+    --hero-cmp:76px;
+  }
+
+  /* ---------- barra in alto: hamburger a sinistra, logo al centro, link a destra ---------- */
+  .pg-int .page-topbar{
+    background:rgba(249,245,241,.9);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid rgba(200,161,58,.3);
+  }
+  .pg-int .page-topbar .logo-mark{ --logo-h:46px; }
+  .pg-int .hamburger{ left:var(--edge); }
+  .topbar-nav{
+    position:absolute; right:var(--edge); top:0; height:100%;
+    display:flex; align-items:center; gap:34px;
+  }
+  .topbar-nav a{
+    position:relative; padding:8px 0;
+    font:600 11px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--navy);
+  }
+  .topbar-nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--gold-line);
+    transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease);
+  }
+  .topbar-nav a:hover::after,
+  .topbar-nav a[aria-current="page"]::after{ transform:scaleX(1); }
+  .topbar-nav a:focus-visible{ outline:2px solid var(--gold); outline-offset:6px; border-radius:4px; }
+
+  /* ---------- piè di pagina a colonne (Chi siamo e Menu Galleria, classe site-footer--cols) ----------
+     Scala degli spazi: 8 · 16 · 32 · 64 · 88. Gerarchia: marchio e orari partono dalla stessa riga (primo livello),
+     indirizzo e dettagli degli orari (secondo livello), poi un filo e la riga legale con i social (terzo livello). */
+  .pg-int .site-footer,
+  .site-footer--cols{ border-top:1px solid rgba(200,161,58,.4); }
+  .site-footer--cols{
+    display:grid; grid-template-columns:minmax(250px,.9fr) minmax(0,2.6fr);
+    column-gap:clamp(40px,4.5vw,64px); align-items:start; text-align:left;
+    padding:88px var(--edge, var(--wide-pad)) 56px;   /* --edge: pagine interne; --wide-pad: home con la barra laterale */
+  }
+  /* colonna sinistra: logo (senza la stella sotto) e indirizzo, centrati in altezza rispetto agli orari */
+  .site-footer--cols .footer__brand{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; grid-column:1; grid-row:1 / span 2; align-self:stretch; gap:20px; }
+  .site-footer--cols .logo--foot{ --foot-logo-h:96px; align-items:flex-start; margin:0; }
+  .site-footer--cols .logo--foot .logo-mark{ --logo-h:96px; }
+  .site-footer--cols .logo--foot .logo-mark::before{ display:none; }   /* sul desktop niente stella sotto le scritte */
+  .site-footer--cols .footer__line{ margin:0; font-size:14px; line-height:1.6; }
+  /* colonna destra: orari su tre colonne, tutte con la stessa struttura */
+  .site-footer--cols .orari--foot{
+    grid-column:2; grid-row:1 / span 2; margin:0;
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:32px; text-align:left;
+  }
+  .site-footer--cols .orari--foot .orari__titolo{ grid-column:1 / -1; margin:0 !important; padding:0; font-size:11px; line-height:1; }
+  .site-footer--cols .orari--foot .orari__item{ padding-top:24px; }
+  .site-footer--cols .orari--foot .orari__item + .orari__item::before{ display:none; }
+  .site-footer--cols .orari--foot .orari__nome{ font-size:1.3rem; margin-bottom:16px !important; }
+  .site-footer--cols .orari--foot .orari__riga{ flex-direction:column; align-items:flex-start; gap:6px; }   /* giorni sopra, orari sotto: tre colonne uguali */
+  .site-footer--cols .orari--foot .orari__riga + .orari__riga{ margin-top:16px !important; }
+  .site-footer--cols .orari--foot .orari__giorni{ font-size:10px; }
+  .site-footer--cols .orari--foot .orari__ore{ font-size:14px; }
+  /* «Anche d'asporto»: etichetta compatta attaccata agli orari della Pizzeria (solo la pizza è d'asporto), non una riga larga quanto la colonna */
+  .site-footer--cols .orari--foot .orari__nota{ justify-content:flex-start; width:fit-content; max-width:100%; margin:14px 0 0 !important; gap:9px; letter-spacing:.16em; padding:7px 14px 7px 10px; border:1px solid rgba(200,161,58,.55); border-radius:999px; }
+  .site-footer--cols .orari--foot .orari__nota::before,
+  .site-footer--cols .orari--foot .orari__nota::after{ display:none; }
+  .site-footer--cols .orari--foot .orari__nota span{ margin-right:-.16em; }
+  /* filo di separazione e riga in fondo: legale a sinistra, social a destra */
+  .site-footer--cols::before{ content:""; grid-column:1 / -1; grid-row:3; height:1px; margin-top:64px; background:rgba(29,70,112,.14); }
+  .site-footer--cols .footer__legal{ grid-column:1; grid-row:4; max-width:none; margin:32px 0 0; text-align:left; }
+  .site-footer--cols .footer__social{ display:none; }   /* sul desktop i loghi dei social non compaiono nel piè di pagina (restano nel menu a tendina) */
+  .site-footer--cols .footer__credit{ grid-column:2; grid-row:4; justify-self:end; margin:32px 0 0; text-align:right; }   /* firma tutta a destra, sulla riga della nota legale */
+
+  /* desktop stretto: una colonna sola; gli orari passano sotto al logo, su tre colonne.
+     Sotto i 1280px per tutte le pagine; sulla home (dove c'è la barra laterale, .side-nav) fino a 1439px, perché la barra laterale toglie 280px di larghezza. */
+  @media (max-width:1279px){
+    .site-footer--cols{ grid-template-columns:minmax(0,1fr); }
+    .site-footer--cols .footer__brand{ grid-row:1; }
+    .site-footer--cols .orari--foot{ grid-column:1; grid-row:4; margin-top:56px; }
+    .site-footer--cols::before{ grid-row:5; }
+    .site-footer--cols .footer__legal{ grid-column:1; grid-row:6; }
+    .site-footer--cols .footer__credit{ grid-column:1; grid-row:6; }
+  }
+  @media (min-width:1280px) and (max-width:1439px){
+    .side-nav ~ .site-footer--cols{ grid-template-columns:minmax(0,1fr); }
+    .side-nav ~ .site-footer--cols .footer__brand{ grid-row:1; }
+    .side-nav ~ .site-footer--cols .orari--foot{ grid-column:1; grid-row:4; margin-top:56px; }
+    .side-nav ~ .site-footer--cols::before{ grid-row:5; }
+    .side-nav ~ .site-footer--cols .footer__legal{ grid-column:1; grid-row:6; }
+    .side-nav ~ .site-footer--cols .footer__credit{ grid-column:1; grid-row:6; }
+  }
+
+  /* ---------- piè di pagina ridotto (Dove siamo, Privacy): riga legale a sinistra, firma a destra ---------- */
+  .pg-int .site-footer--min{
+    display:flex; align-items:center; justify-content:space-between; gap:32px;
+    padding:40px var(--edge) 44px; text-align:left;
+  }
+  .pg-int .site-footer--min .footer__legal{ margin:0; max-width:none; text-align:left; }
+  .pg-int .site-footer--min .footer__credit{ margin:0; }
 }
