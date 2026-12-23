@@ -8,6 +8,28 @@ si modifica un file, si salva, si controlla, si pubblica.
 
 ---
 
+## Dove sta ogni cosa
+
+```
+index.html, chi-siamo.html, dove-siamo.html, privacy.html   le pagine
+css/  js/  fonts/                  stile, codice, caratteri
+image/
+  piatti/           foto dei piatti (grande + -450)
+  chi-siamo/        foto e video di «Chi siamo»
+  sfondi/mobile/    disegni di sfondo per telefono
+  sfondi/desktop/   i 32 disegni di sfondo per computer (e il panorama del menu a tendina, anche su tablet)
+  separatori/       foto panoramiche tra le sezioni (-1400 = versione telefono)
+  logo/  social/    logo del locale, icone dei social
+strumenti/          script di controllo e di preparazione; avvia-sito.command apre il sito in locale
+archivio/           originali delle foto, sorgenti del logo, documenti: resta solo sul computer, mai online
+foto-vecchie/       foto sostituite: solo sul computer, mai online
+```
+
+I file nella cartella principale (favicon, icone, `robots.txt`, `sitemap.xml`, `.htaccess`, il file `google…html`)
+devono restare lì: li cercano il browser e Google.
+
+---
+
 ## 1. Voglio cambiare… → dove vado
 
 | Voglio cambiare | Apro questo file | Come faccio |
@@ -21,7 +43,7 @@ si modifica un file, si salva, si controlla, si pubblica.
 | **Il logo** | `image/logo/` | Sostituisci `logo-lettering.webp` (scritte) e `logo-ornaments.webp` (stella) con file della stessa forma. Il logo in alto è un link a «Menu Galleria» (`index.html#antipasti`) in tutte le pagine: il tocco vale solo sulle scritte (classe `logo-link`, in `css/base.css`). |
 | **Colori e caratteri** | `css/base.css`, in cima (`:root`) | I colori hanno un nome (`--navy`, `--gold`…): cambia il valore. |
 | **Titolo e descrizione su Google** | l'inizio (`<head>`) di ogni pagina | Righe `<title>` e `<meta name="description">`. |
-| **Sfondi disegnati e foto di Porto Venere tra i piatti** | cartelle `image/sfondi/` e `image/separatori/` | Sono usati da `css/menu.css`. Meglio tenere stessa forma e nome. |
+| **Sfondi disegnati e foto di Porto Venere tra i piatti** | cartelle `image/sfondi/desktop/`, `image/sfondi/mobile/` e `image/separatori/` | Sono usati da `css/menu.css`. Su computer i 32 disegni e il loro ordine sono in `js/menu-art.js` (`SEQUENZE`): ogni disegno sta in una sola sezione, mai lo stesso due volte di fila. Meglio tenere stessa forma e nome. |
 
 ---
 

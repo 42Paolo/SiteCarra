@@ -216,7 +216,7 @@ img{ max-width:100%; display:block; }
 a.social-dot{ text-decoration:none; transition:background .25s ease, color .25s ease, transform .25s ease; }
 a.social-dot:hover,a.social-dot:focus-visible{ background:var(--navy); color:#fff; transform:translateY(-2px); }
 .social-dot svg{ display:block; }
-/* loghi ufficiali (image/loghi/*.svg): niente cerchio disegnato, il logo e' l'icona */
+/* loghi ufficiali (image/social/*.svg): niente cerchio disegnato, il logo e' l'icona */
 .social-dot--logo,
 .menu-overlay__social .social-dot.social-dot--logo{ border:0; background:none; padding:0; overflow:hidden; }
 .social-dot--logo img{ display:block; width:100%; height:100%; object-fit:contain; }
@@ -342,7 +342,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
    OVERLAY MENU — RESTYLING MOBILE (< 768px)
    Solo telefono: da 768px in su il menu resta quello di prima.
 
-   Sfondo: image/sfondi/menu-mobile.webp (791×1989: cielo, onde in alto, Porto
+   Sfondo: image/sfondi/mobile/menu-mobile.webp (791×1989: cielo, onde in alto, Porto
    Venere e mare in basso), servito dalla tenda che scende all'apertura.
    Tutte le misure del menu derivano dalla scala dello sfondo:
      --hs  altezza con cui lo sfondo è disegnato (si adatta senza deformarsi)
@@ -378,7 +378,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   }
 
   .wave-curtain{
-    background:#e9f2f8 url('../image/sfondi/menu-mobile.webp') no-repeat;
+    background:#e9f2f8 url('../image/sfondi/mobile/menu-mobile.webp') no-repeat;
     background-size:auto var(--hs);
     background-position:center var(--by);
   }
@@ -493,7 +493,7 @@ body.review-open .review-card{ transform:none; opacity:1; }
 body.review-open .review-card:nth-child(2){ transition-delay:.08s; }
 body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
 
-/* solo il logo ufficiale, grande (file in image/loghi/) */
+/* solo il logo ufficiale, grande (file in image/social/) */
 .review-card__ico{ display:block; width:132px; height:132px; object-fit:contain; }
 
 /* ============================================================

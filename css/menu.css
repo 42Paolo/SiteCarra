@@ -198,27 +198,27 @@ main{ overflow-x:clip; }
   background-repeat:no-repeat;
 }
 .category[data-cat="antipasti"]{
-  background-image:url('../image/sfondi/bg-antipasti.webp');
+  background-image:url('../image/sfondi/mobile/bg-antipasti.webp');
   background-size:100% auto;
   background-position:top center;
   background-repeat:no-repeat;
 }
 /* Il Crudo: sfondo con la razza (lo stesso disegno che prima stava dietro a Gambero Rosso, Gambero Rosa e Scampi) */
 .category[data-cat="crudo"]{
-  background-image:url('../image/sfondi/bg-gamberi.webp?v=20261128a');
+  background-image:url('../image/sfondi/mobile/bg-gamberi.webp?v=20261128a');
   background-size:100% auto;
   background-position:center top;
   background-repeat:no-repeat;
 }
 .category[data-cat="primi"]{
-  background-image:url('../image/sfondi/bg-primi.webp');
+  background-image:url('../image/sfondi/mobile/bg-primi.webp');
   background-size:100% auto;
   background-position:top center;
   background-repeat:no-repeat;
   padding-bottom:0;
 }
 .category[data-cat="secondi"]{
-  background-image:url('../image/sfondi/bg-secondi.webp');
+  background-image:url('../image/sfondi/mobile/bg-secondi.webp');
   background-size:100% auto;
   background-position:top center;
   background-repeat:no-repeat;
@@ -271,10 +271,10 @@ main{ overflow-x:clip; }
   0%  { background-position:200% 0; }
   100%{ background-position:-100% 0; }
 }
-.category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-antipasti2.webp'); background-size:100% auto; background-position:top center; padding-bottom:64px; }
+.category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/mobile/bg-antipasti2.webp'); background-size:100% auto; background-position:top center; padding-bottom:64px; }
 /* Il Crudo, secondo blocco (da «Tartare di Tonno e Frutti di Bosco» al Gran Plateau): sfondo con pesce scorpione, tartaruga e pesci bandiera.
    Stessa misura degli altri sfondi (793x1983), ancorato in alto; il crema è quello del sito, quindi non si vede nessun bordo. */
-.category[data-cat="crudo"]     .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-crudo2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat;
+.category[data-cat="crudo"]     .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/mobile/bg-crudo2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat;
   /* altezza minima = 82% dell'immagine (2,5 volte la larghezza): i pesci bandiera finiscono all'81%, quindi non vengono mai tagliati */
   min-height:calc(2.05 * min(100vw, var(--app-max))); }
 /* Primi, secondo blocco. L'immagine bg-primi2-esteso.webp = la vecchia bg-primi2 (pesci + piovra) con SOPRA
@@ -287,15 +287,15 @@ main{ overflow-x:clip; }
    Il primo livello è una dissolvenza che nasconde il bordo alto, così nessun pesce viene tagliato di netto. */
 .category[data-cat="primi"]     .dish-block[data-block-idx="1"]{
   background-color:var(--bg-base);
-  background-image:linear-gradient(180deg, #F9F5F1 0%, rgba(249,245,241,0) 100%), url('../image/sfondi/bg-primi2-esteso.webp');
+  background-image:linear-gradient(180deg, #F9F5F1 0%, rgba(249,245,241,0) 100%), url('../image/sfondi/mobile/bg-primi2-esteso.webp');
   background-size:100% 130px, 100% auto;
   background-position:center top, center calc(100% - (515.5px - 0.9665 * min(100vw, var(--app-max))));
   padding-bottom:520px; }
-.category[data-cat="secondi"]   .dish-block[data-block-idx="0"]{ background-image:url('../image/sfondi/bg-secondi.webp'); background-position:center -171px; }
-.category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/bg-secondi2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat; overflow:hidden; margin-top:-43px; padding-top:43px; padding-bottom:64px; }
+.category[data-cat="secondi"]   .dish-block[data-block-idx="0"]{ background-image:url('../image/sfondi/mobile/bg-secondi.webp'); background-position:center -171px; }
+.category[data-cat="secondi"]   .dish-block[data-block-idx="1"]{ background-image:url('../image/sfondi/mobile/bg-secondi2.webp'); background-size:100% auto; background-position:top center; background-repeat:no-repeat; overflow:hidden; margin-top:-43px; padding-top:43px; padding-bottom:64px; }
 .category[data-cat="secondi"] .separator{ display:none; }
 .category[data-cat="dolci"]{
-  background-image:url('../image/sfondi/bg-dolci.webp');
+  background-image:url('../image/sfondi/mobile/bg-dolci.webp');
   background-size:100% auto;
   background-position:bottom center;
   background-repeat:no-repeat;
@@ -382,7 +382,7 @@ main{ overflow-x:clip; }
    SEZIONE IN EVIDENZA — i piatti più importanti del menu (premium:true nel MENU):
    Gran Catalana di crostacei e Plateau Royale. Un blocco più alto e arioso, un piatto per volta,
    centrato e grande su telefono e tablet (piatto, titolo e ingredienti sotto); su desktop come gli altri piatti.
-   SFONDO: image/sfondi/bg-premium.webp (disegno a china: fondale con coralli, polpo e gambero). Per cambiarlo basta
+   SFONDO: image/sfondi/mobile/bg-premium.webp (disegno a china: fondale con coralli, polpo e gambero). Per cambiarlo basta
    sostituire quel file o modificare background-image in .dish-block--premium (si carica da solo solo
    quando serve, grazie a data-lazy).
    ============================================================ */
@@ -391,7 +391,7 @@ main{ overflow-x:clip; }
   /* sopra e sotto lo stesso spazio (450px in tutto): il piatto sta a metà della sezione. La foto ha un margine
      trasparente interno del 5%: lo si toglie sopra e lo si aggiunge sotto, così a metà ci sta ciò che si VEDE. */
   padding-top:calc(225px - min(2.2vw, 13px)); padding-bottom:calc(225px + min(2.2vw, 13px));
-  background-image:url('../image/sfondi/bg-premium.webp?v=20261121');
+  background-image:url('../image/sfondi/mobile/bg-premium.webp?v=20261121');
   background-repeat:no-repeat; background-size:cover; background-position:center;
   background-color:var(--bg-base);
 }
@@ -657,24 +657,19 @@ main{ overflow-x:clip; }
     margin-left:calc(-1*var(--wide-pad)); margin-right:calc(-1*var(--wide-pad));
     padding-left:var(--wide-pad); padding-right:var(--wide-pad);
   }
-  /* Sfondi panoramici dietro titoli e piatti, anche nei blocchi lunghi. */
-  .category[data-cat="antipasti"]{ --menu-art:url('../image/sfondi/bg-antipasti-desktop.webp'); }
-  .category[data-cat="crudo"]{ --menu-art:url('../image/sfondi/bg-crudo-desktop.webp'); }
-  .category[data-cat="primi"]{ --menu-art:url('../image/sfondi/bg-primi-desktop.webp'); }
-  .category[data-cat="secondi"]{ --menu-art:url('../image/sfondi/bg-secondi-desktop.webp'); }
-  .category[data-cat="dolci"]{ --menu-art:url('../image/sfondi/bg-dolci-desktop.webp'); }
-  .category[data-cat="antipasti"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-antipasti2-desktop.webp'); }
-  .category[data-cat="crudo"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-crudo2-desktop.webp'); }
-  .category[data-cat="primi"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-primi2-desktop.webp'); }
-  .category[data-cat="secondi"] .dish-block[data-block-idx="1"]{ --menu-art:url('../image/sfondi/bg-secondi2-desktop.webp'); }
-  .dish-block--premium{ --menu-art:url('../image/sfondi/bg-premium-desktop.webp'); }
-
-  .category[data-cat],
-  .category[data-cat] .dish-block:is([data-block-idx="1"], .dish-block--premium){
-    background:var(--bg-base) var(--menu-art) center top / 100% auto repeat-y;
-  }
-  /* Il primo blocco dei Secondi lascia visibile lo sfondo della categoria. */
+  /* Sfondi del menu su computer (image/sfondi/desktop/). Il posto di ciascun disegno lo decide js/menu-art.js;
+     queste righe valgono solo se JavaScript non parte. */
+  .category[data-cat="antipasti"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-28-delfino-e-pesci.webp'); }
+  .category[data-cat="crudo"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-14-tonni-e-pesci-spada.webp'); }
+  .category[data-cat="primi"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-10-polpo-e-mormore.webp'); }
+  .category[data-cat="secondi"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-13-spigole-e-draghi-marini.webp'); }
+  .category[data-cat="dolci"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-16-pesce-angelo-e-trombetta.webp'); }
+  .category[data-cat]{ background:var(--bg-base) var(--menu-art) center top / 100% auto repeat-y; }
+  .category[data-cat] .dish-block:is([data-block-idx="1"], .dish-block--premium),
   .category[data-cat="secondi"] .dish-block[data-block-idx="0"]{ background:none; }
+  /* piatti in evidenza: un disegno tutto loro (granchi per la Gran Catalana, pesci di Portovenere per il Plateau Royale) */
+  .category[data-cat="antipasti"] .dish-block.dish-block--premium[data-block-idx]{ background:url('../image/sfondi/desktop/bg-desktop-27-granchi-e-pesci.webp') center / 100% auto no-repeat; }
+  .category[data-cat="crudo"] .dish-block.dish-block--premium[data-block-idx]{ background:url('../image/sfondi/desktop/bg-desktop-29-pesci-di-portovenere.webp') center / 100% auto no-repeat; }
 
   /* i separatori foto inline restano invece a tutta larghezza del cartellino */
   .photo-sep--inline{
@@ -682,32 +677,10 @@ main{ overflow-x:clip; }
     margin-left:calc(-1*var(--wide-pad)); margin-right:calc(-1*var(--wide-pad));
   }
 
-  /* PRIMI — la foto (dv9) ha un formato meno panoramico delle altre 3
-     (quasi 2:1 invece di 2,5:1): tirata a tutto schermo verrebbe tagliata
-     troppo. Su desktop le diamo quindi una cornice con carattere, in stile
-     con il resto del sito, invece di forzarla a sbordare — mat crema, filo
-     dorato, bordo navy sottile, ombra profonda come le altre superfici
-     "in rilievo" del sito (piatti, bottoni). */
-  .photo-sep--dv9{
-    position:relative;
-    width:min(100%, 880px);
-    aspect-ratio:1745/901;
-    margin:48px auto;
-    background-color:var(--bg-base);
-    background-origin:content-box;
-    padding:20px;
-    border:1px solid rgba(29,70,112,.18);
-    box-shadow:
-      0 40px 70px -32px rgba(22,54,90,.4),
-      0 2px 0 0 rgba(255,255,255,.6) inset;
-  }
-  .photo-sep--dv9 + .dish-block:not(.dish-block--premium){ padding-top:0; }   /* la cornice ha già 48px di margine */
-  .photo-sep--dv9::before{
-    content:"";
-    position:absolute; inset:10px;
-    border:1px solid var(--gold-line);
-    pointer-events:none;
-  }
+  /* PRIMI — la foto (dv9) è un po' meno panoramica delle altre, ma su desktop sborda a tutta larghezza come gli altri divisori:
+     così il disegno di sfondo dei Primi (piovra) non viene più tagliato di netto da un bordo orizzontale. */
+  .photo-sep--dv9{ margin-top:0; margin-bottom:0; }
+  .photo-sep--dv9 + .dish-block:not(.dish-block--premium){ padding-top:36px; }
 
   /* ============================================================
      PIATTI (desktop) — "una schermata, un piatto": ogni piatto occupa
@@ -842,3 +815,26 @@ main{ overflow-x:clip; }
   .menu-note__link:hover{ color:var(--navy); border-color:var(--navy); background:rgba(29,70,112,.045); }
 }
 
+/* Divisore tra Primi e Secondi: solo desktop. Su telefono il passaggio è la dissolvenza con la piovra, sul tablet il fondo è crema (nessun taglio). */
+.photo-sep--primi{ display:none; }
+@media (min-width:1024px){
+  .photo-sep--primi{ display:block; background-image:url('../image/separatori/dv_3-ampia.webp'); }
+  .fade-to-secondi{ display:none; }
+  .category[data-cat="primi"]{ padding-bottom:0; }
+  .category[data-cat="primi"] + .photo-sep{ margin-top:0; }
+}
+
+/* Sfondi del menu su computer, uno dopo l'altro (li dispone js/menu-art.js). Senza JavaScript resta lo sfondo ripetuto. */
+@media (min-width:1024px){
+  .category.has-art[data-cat]{ position:relative; background:var(--bg-base); }
+  .category.has-art[data-cat] .dish-block.dish-block[data-block-idx]:not(.dish-block--premium){ background:none; }
+  .category.has-art > :not(.menu-art){ position:relative; z-index:1; }
+  .menu-art{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .menu-art__disegno{
+    position:absolute; left:0; width:100%;
+    background-repeat:no-repeat; background-position:center; background-size:cover;
+    -webkit-mask-image:linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image:linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .menu-art__disegno.is-specchiato{ transform:scaleX(-1); }
+}

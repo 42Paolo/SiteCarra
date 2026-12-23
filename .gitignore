@@ -7,3 +7,9 @@
 
 # Foto sostituite (archivio locale, non va online)
 foto-vecchie/
+
+# File di lavoro: originali delle foto, sorgenti del logo, documenti (mai online)
+archivio/
+
+# Archivi ZIP creati per scaricare le immagini (mai online)
+image/sfondi/*.zip
