@@ -50,14 +50,15 @@
 <link rel="preload" href="fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/base.css?v=20261223g" />
-<link rel="stylesheet" href="css/menu.css?v=20261223g" />
+<link rel="stylesheet" href="css/base.css?v=20261223j" />
+<link rel="stylesheet" href="css/menu.css?v=20261223j" />
 </head>
 
 <body>
 <script>try{var t=+sessionStorage.getItem('ip-menu-return');sessionStorage.removeItem('ip-menu-return');if(t&&Date.now()-t<8000)document.body.classList.add('menu-open','menu-instant')}catch(e){}</script>
-<script src="js/menu-data.js?v=20261223g"></script>
-<script src="js/menu-render.js?v=20261223g"></script>
+<script>/* un tocco sull'hamburger dato prima che il sito sia pronto (rete lenta) non va perso: lo riprende js/overlay.js */document.addEventListener('click',function(e){if(window.ipMenuPronto||!e.target.closest||!e.target.closest('.hamburger'))return;window.ipMenuInAttesa=true;document.body.classList.add('menu-open');setTimeout(function(){if(!window.ipMenuPronto)document.body.classList.remove('menu-open')},8000)},true)</script>
+<script src="js/menu-data.js?v=20261223j"></script>
+<script src="js/menu-render.js?v=20261223j"></script>
 <div class="app" id="top">
 
   <!-- ===== BARRA IN ALTO (ferma sullo schermo): sfondo del banner, hamburger e logo che si rimpicciolisce scorrendo ===== -->
@@ -96,7 +97,7 @@
     </button>
     <div class="desktop-bar__logo logo logo--img"><a class="logo-link" href="#antipasti" aria-label="In Piazza Café del Mar: vai al Menu Galleria"><div class="logo-mark" role="img" aria-label="In Piazza Café del Mar"></div></a></div>
     <nav class="topbar-nav" aria-label="Pagine del sito">
-      <a href="index.html#antipasti" aria-current="page">Menu</a>
+      <a href="#antipasti" aria-current="page">Menu</a>
       <a href="chi-siamo.html">Chi siamo</a>
       <a href="dove-siamo.html">Dove siamo</a>
     </nav>
@@ -275,8 +276,8 @@
 
 </div>
 
-<script src="js/overlay.js?v=20261223g"></script>
-<script src="js/menu.js?v=20261223g"></script>
-<script src="js/menu-art.js?v=20261223g"></script>
+<script src="js/overlay.js?v=20261223j"></script>
+<script src="js/menu.js?v=20261223j"></script>
+<script src="js/menu-art.js?v=20261223j"></script>
 </body>
 </html>

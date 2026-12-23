@@ -12,6 +12,18 @@
   /* chi ha chiesto "movimento ridotto" non deve vedere scroll animati */
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
 
+  /* iPhone mostra che il dito ha toccato una voce (:active nel CSS) solo se qualcuno ascolta il tocco */
+  document.addEventListener('touchstart', function(){}, { passive:true });
+
+  /* salto a un punto della pagina (schede delle categorie, «Menu Galleria»): vicino si scorre morbido; lontano
+     (più di due schermate) si va diretti, così il telefono non deve disegnare e scaricare tutto quello che c'è in mezzo.
+     (Saltare «quasi» e poi scorrere non funziona: Safari riparte dal punto di prima.) */
+  window.ipVai = function(el){
+    if(!el) return;
+    var lontano = Math.abs(el.getBoundingClientRect().top) > 2 * window.innerHeight;
+    el.scrollIntoView({ behavior: (lontano || reduceMotion.matches) ? 'auto' : 'smooth', block:'start' });
+  };
+
   /* ---------- SOCIAL (UNICO elenco: menu a tendina + footer di tutte le pagine) ----------
      Per cambiare un link modifica SOLO `href` qui sotto. Con href vuoto l'icona resta
      visibile ma non cliccabile (segnaposto). Ordine = ordine delle icone.
@@ -65,6 +77,29 @@
   });
   function setInert(list, on){ list.forEach(function(el){ el.inert = on; }); }
   function refocus(el){ if(el && document.contains(el) && el.focus) el.focus({ preventScroll:true }); }
+  /* con la tastiera il focus va sulla X; con il dito o il mouse va sulla finestra intera, senza il riquadro blu intorno alla X */
+  function focusDialog(dialog, btn, e){
+    if(e && e.detail){ dialog.setAttribute('tabindex', '-1'); dialog.focus({ preventScroll:true }); }
+    else (btn || dialog).focus({ preventScroll:true });
+  }
+
+  /* TOCCHI «FANTASMA»: mentre il menu si apre o si chiude, sotto il dito può esserci una cosa diversa da quella che si vede
+     (la X non ancora comparsa al posto dell'hamburger, un link della pagina sotto al menu che si sta chiudendo, una card
+     delle recensioni che deve ancora arrivare). Per un istante i tocchi non contano. Tastiera e lettori di schermo
+     (e.detail = 0) passano sempre. */
+  var shieldUntil = 0;
+  function shield(ms){ shieldUntil = Date.now() + ms; }
+  document.addEventListener('click', function(e){
+    if(e.detail && Date.now() < shieldUntil){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* menu e recensioni coprono tutto: il dito che scorre sopra non deve muovere la pagina sotto (su iPhone overflow:hidden
+     non basta). Se la vista è ingrandita con due dita si lascia fare, altrimenti non si potrebbe più spostare. */
+  [overlay, reviewModal].forEach(function(el){
+    if(el) el.addEventListener('touchmove', function(e){
+      if(e.touches.length === 1 && (!window.visualViewport || window.visualViewport.scale < 1.05)) e.preventDefault();
+    }, { passive:false });
+  });
 
   /* sfondo illustrato del menu su mobile: si carica a pagina finita (o appena l'utente
      si avvicina all'hamburger), così non compete con le risorse della prima schermata */
@@ -72,12 +107,10 @@
   hamburgers.forEach(function(h){
     ['pointerdown','touchstart','focus'].forEach(function(t){ h.addEventListener(t, loadCurtain, { once:true, passive:true }); });
   });
-  window.addEventListener('load', function(){
-    if('requestIdleCallback' in window) requestIdleCallback(loadCurtain, { timeout:3000 }); else setTimeout(loadCurtain, 1500);
-  });
+  window.addEventListener('load', function(){ setTimeout(loadCurtain, 300); });
 
   var menuOpener = null;
-  function openMenu(){
+  function openMenu(e){
     menuOpener = document.activeElement;
     loadCurtain();
     document.body.classList.add('menu-open');
@@ -85,7 +118,8 @@
     overlay.setAttribute('aria-hidden','false');
     overlay.inert = false;
     setInert(pageEls, true);
-    closeBtn.focus({ preventScroll:true });
+    focusDialog(overlay, closeBtn, e);
+    shield(300);
   }
   function closeMenu(){
     document.body.classList.remove('menu-open');
@@ -94,6 +128,7 @@
     overlay.inert = true;
     setInert(pageEls, false);
     refocus(menuOpener); menuOpener = null;
+    shield(300);
   }
   hamburgers.forEach(function(h){ h.addEventListener('click', openMenu); });
   closeBtn.addEventListener('click', closeMenu);
@@ -104,14 +139,14 @@
       if(href && href.charAt(0) === '#'){                       /* ancora nella stessa pagina */
         e.preventDefault();
         closeMenu();
-        var target = document.querySelector(href);
-        if(target) target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block:'start' });
+        window.ipVai(document.querySelector(href));
       } else if(a.getAttribute('aria-current') === 'page'){      /* la voce della pagina in cui siamo: basta chiudere */
         e.preventDefault();
         closeMenu();
       } else {
         /* altra pagina: la nuova pagina nasce con il menu già aperto e l'onda si ritira subito dopo
            (stessa scena, nessuno stacco). Il segnale vale pochi secondi (vedi sotto). */
+        a.classList.add('is-going');              /* la voce toccata resta accesa finché arriva la pagina */
         try{ sessionStorage.setItem('ip-menu-return', String(Date.now())); }catch(err){}
       }
     });
@@ -121,13 +156,14 @@
   /* modal recensioni (Google / Tripadvisor) — il menu resta aperto e frenato
      dietro il vetro smerigliato: chiudendo il modal si torna alla selezione */
   var reviewOpener = null;
-  function openReview(){
+  function openReview(e){
     reviewOpener = document.activeElement;
     document.body.classList.add('review-open');
     reviewModal.setAttribute('aria-hidden','false');
     reviewModal.inert = false;
     overlay.inert = true;                       /* il menu sotto al vetro non è raggiungibile */
-    (reviewClose || reviewModal).focus({ preventScroll:true });
+    focusDialog(reviewModal, reviewClose, e);
+    shield(350);
   }
   function closeReview(){
     document.body.classList.remove('review-open');
@@ -135,6 +171,7 @@
     reviewModal.inert = true;
     if(document.body.classList.contains('menu-open')) overlay.inert = false;
     refocus(reviewOpener); reviewOpener = null;
+    shield(250);
   }
   if(reviewTrigger && reviewModal){
     reviewTrigger.addEventListener('click', openReview);
@@ -147,15 +184,35 @@
      appena la pagina è pronta lo chiudiamo, così si vede l'onda ritirarsi e rivelare la pagina nuova */
   if(document.body.classList.contains('menu-instant')){
     loadCurtain();
+    shield(900);
     var settled = false;
     var settle = function(){
       if(settled) return; settled = true;
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
         document.body.classList.remove('menu-open', 'menu-instant');
+        shield(300);
       }); });
     };
-    if(document.readyState === 'complete') settle(); else { window.addEventListener('load', settle); setTimeout(settle, 1200); }
+    /* non si aspettano tutte le foto: al massimo un terzo di secondo, poi l'onda se ne va */
+    if(document.readyState === 'complete') settle(); else { window.addEventListener('load', settle); setTimeout(settle, 300); }
   }
+
+  /* «Indietro»: il browser ripresenta la pagina com'era quando l'hai lasciata, cioè col menu ancora aperto sopra.
+     Si chiude subito, senza animazione. */
+  window.addEventListener('pageshow', function(e){
+    if(!e.persisted) return;
+    var b = document.body;
+    b.classList.add('menu-instant');
+    if(b.classList.contains('review-open')) closeReview();
+    if(b.classList.contains('menu-open')) closeMenu();
+    Array.prototype.forEach.call(overlay.querySelectorAll('.is-going'), function(a){ a.classList.remove('is-going'); });
+    shieldUntil = 0;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.classList.remove('menu-instant'); }); });
+  });
+
+  /* un tocco sull'hamburger arrivato prima di questo script (rete lenta) non va perso: lo segna la riga in testa al <body> */
+  window.ipMenuPronto = true;
+  if(window.ipMenuInAttesa) openMenu({ detail:1 });
 
   /* Esc: chiude prima la finestra recensioni, poi il menu */
   document.addEventListener('keydown', function(e){

@@ -105,8 +105,6 @@ img{ max-width:100%; display:block; }
   /* NIENTE overflow:hidden qui: renderebbe .app uno scroll-container,
      rompendo position:sticky e deviando lo scrollIntoView. */
   background-color:var(--bg-base);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/></svg>");
   box-shadow:0 0 80px rgba(0,0,0,.18);
 }
 
@@ -129,7 +127,10 @@ img{ max-width:100%; display:block; }
   border-radius:12px;
   transition:background .3s ease;
 }
-.hamburger:hover{ background:rgba(255,255,255,.25); }
+.hamburger::after{ content:""; position:absolute; top:0; bottom:0; left:-12px; right:-14px; }   /* il dito prende anche se è un po' di lato */
+/* al passaggio: solo col mouse. Sul telefono resterebbe «incollato» dopo il tocco */
+@media (hover:hover){ .hamburger:hover{ background:rgba(255,255,255,.25); } }
+.hamburger:active{ background:rgba(29,70,112,.1); }
 .hamburger span{
   display:block; height:2px; border-radius:2px; background:var(--navy);
   filter:drop-shadow(0 1px 1px rgba(255,255,255,.55));   /* contrasto premium anche su foto */
@@ -205,16 +206,17 @@ img{ max-width:100%; display:block; }
 /* riga legale in fondo a tutte le pagine: ragione sociale, partita IVA e link a «Privacy e note legali» */
 .footer__legal{ max-width:30em; margin:28px auto 0; font:300 11.5px/1.8 var(--sans); letter-spacing:.02em; color:var(--ink); }
 .footer__legal a{ text-decoration:underline; text-decoration-color:rgba(200,161,58,.8); text-underline-offset:3px; }
-.footer__legal a:hover{ color:var(--navy); }
+@media (hover:hover){ .footer__legal a:hover{ color:var(--navy); } }
 .site-footer--min{ padding-top:0; padding-bottom:40px; }   /* footer ridotto: solo la riga legale (Dove siamo, Privacy) */
 .site-footer--min .footer__legal{ margin-top:0; }
 /* «Made by»: firma di chi ha fatto il sito, sotto la riga legale; il link porta al LinkedIn dell'autore (si apre in una nuova scheda) */
 .footer__credit{ margin:10px auto 0; font:300 11px/1.6 var(--sans); letter-spacing:.04em; color:var(--ink); }
 .footer__credit a{ text-decoration:underline; text-decoration-color:rgba(200,161,58,.8); text-underline-offset:3px; }
-.footer__credit a:hover{ color:var(--navy); }
+@media (hover:hover){ .footer__credit a:hover{ color:var(--navy); } }
 .social-dot{ width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--navy); color:var(--navy); font-size:14px; }
 a.social-dot{ text-decoration:none; transition:background .25s ease, color .25s ease, transform .25s ease; }
-a.social-dot:hover,a.social-dot:focus-visible{ background:var(--navy); color:#fff; transform:translateY(-2px); }
+a.social-dot:focus-visible{ background:var(--navy); color:#fff; transform:translateY(-2px); }
+@media (hover:hover){ a.social-dot:hover{ background:var(--navy); color:#fff; transform:translateY(-2px); } }
 .social-dot svg{ display:block; }
 /* loghi ufficiali (image/social/*.svg): niente cerchio disegnato, il logo e' l'icona */
 .social-dot--logo,
@@ -222,8 +224,11 @@ a.social-dot:hover,a.social-dot:focus-visible{ background:var(--navy); color:#ff
 .social-dot--logo img{ display:block; width:100%; height:100%; object-fit:contain; }
 .social-dot--badge{ background:#fff !important; box-shadow:0 0 0 1px rgba(29,70,112,.14); }
 .social-dot--badge img{ width:64%; height:64%; }
-a.social-dot.social-dot--logo:hover,a.social-dot.social-dot--logo:focus-visible{ background:none; transform:translateY(-2px) scale(1.07); }
-a.social-dot.social-dot--badge:hover,a.social-dot.social-dot--badge:focus-visible{ background:#fff !important; }
+a.social-dot.social-dot--logo:focus-visible{ background:none; transform:translateY(-2px) scale(1.07); }
+@media (hover:hover){ a.social-dot.social-dot--logo:hover{ background:none; transform:translateY(-2px) scale(1.07); } }
+a.social-dot.social-dot--badge:focus-visible{ background:#fff !important; }
+@media (hover:hover){ a.social-dot.social-dot--badge:hover{ background:#fff !important; } }
+a.social-dot:active{ transform:scale(.94); }
 
 /* ============================================================
    OVERLAY MENU — tenda d'onda + navigazione principale del sito
@@ -239,13 +244,16 @@ a.social-dot.social-dot--badge:hover,a.social-dot.social-dot--badge:focus-visibl
   overflow:hidden;               /* taglia la coda d'onda fuori schermo */
   pointer-events:none;           /* chiuso: non intercetta i tocchi */
   visibility:hidden;             /* chiuso: non focalizzabile nemmeno nei browser senza `inert` */
-  transition:visibility 0s linear .7s;   /* resta visibile per la durata della chiusura (onda .6s) */
+  transition:visibility 0s linear .45s;   /* resta visibile per la durata della chiusura (onda .42s) */
 }
+.menu-overlay:focus, .review-modal:focus{ outline:none; }
 body.menu-open{ overflow:hidden; }
 body.menu-open .menu-overlay{ pointer-events:auto; visibility:visible; transition-delay:0s; }
 /* arrivo da un link del menu (vedi overlay.js): overlay già aperto, senza animazione di apertura */
 body.menu-instant .menu-overlay,
 body.menu-instant .menu-overlay *{ transition:none !important; }
+/* e finché la pagina arriva, i tocchi non passano a quello che c'è sotto */
+body.menu-instant::after{ content:""; position:fixed; inset:0; z-index:300; }
 
 /* ---- TENDA D'ONDA: acquerello CHIARO che cala dall'alto (azzurro -> crema) ---- */
 .wave-curtain{
@@ -253,13 +261,13 @@ body.menu-instant .menu-overlay *{ transition:none !important; }
   background:linear-gradient(180deg,
     #74aed0 0%, #9ec6de 8%, #c7dce9 20%, #e6ece9 36%, var(--bg-bottom) 58%);
   transform:translateY(calc(-100% - 170px));   /* nascosta sopra, coda inclusa */
-  transition:transform .60s cubic-bezier(.6,0,.35,1);   /* CHIUSURA: marea che si ritira */
+  transition:transform .42s cubic-bezier(.6,0,.35,1);   /* CHIUSURA: marea che si ritira */
   will-change:transform;
 }
 .menu-overlay > .wave-curtain{ position:absolute; z-index:0; }   /* dietro ai contenuti (vince su `.menu-overlay > *`) */
 body.menu-open .wave-curtain{
   transform:translateY(0);
-  transition:transform .85s cubic-bezier(.25,1,.5,1);   /* APERTURA: scatto + decelerazione (ease-out quint), un filo più lenta */
+  transition:transform .55s cubic-bezier(.25,1,.5,1);   /* APERTURA: scatto + decelerazione (ease-out quint), un filo più lenta */
 }
 /* bordo d'onda REALISTICO: creste multiple sovrapposte (chiara -> profonda) + schiuma */
 .wave-curtain__edge{ position:absolute; top:100%; left:0; width:100%; height:170px; display:block; }
@@ -276,11 +284,11 @@ body.menu-open .wave-curtain{
   --sky-water:112px;                          /* fascia d'acqua sotto la foto (social) */
   position:absolute; left:0; right:0; bottom:0;
   container-type:inline-size;
-  opacity:0; transition:opacity .7s ease;     /* compare quando l'onda è passata */
+  opacity:0; transition:opacity .4s ease;     /* compare quando l'onda è passata */
   pointer-events:none;
 }
 .menu-overlay > .menu-overlay__skyline{ position:absolute; z-index:0; }  /* sopra la tenda, sotto i contenuti */
-body.menu-open .menu-overlay__skyline{ opacity:1; transition-delay:.32s; }
+body.menu-open .menu-overlay__skyline{ opacity:1; transition-delay:.18s; }
 .menu-overlay__skyline-in{ --sky-h:min(43.4cqw, 34vh); position:relative; padding-bottom:var(--sky-water); }
 .menu-overlay__skyline-in::before{            /* acqua sotto la foto */
   content:""; position:absolute; left:0; right:0; bottom:0;
@@ -314,8 +322,11 @@ body.menu-open .menu-overlay__skyline{ opacity:1; transition-delay:.32s; }
   color:var(--navy);
   padding:10px 22px;
   transition:color .2s ease;
+  position:relative;
 }
-.ov-link:hover,.ov-link--gold{ color:var(--gold-line); }
+.ov-link::after{ content:""; position:absolute; top:-10px; bottom:-10px; left:-12px; right:-12px; }   /* area di tocco più alta della scritta */
+.ov-link--gold, .ov-link:active, .ov-link.is-going{ color:var(--gold-line); }
+@media (hover:hover){ .ov-link:hover{ color:var(--gold-line); } }
 .ov-link__ico{ width:22px; height:22px; margin-right:10px; vertical-align:-3px; color:var(--gold-line); }
 .menu-overlay__social{ display:flex; gap:16px; margin-top:auto; padding-top:24px; }
 
@@ -326,17 +337,17 @@ body.menu-open .menu-overlay__skyline{ opacity:1; transition-delay:.32s; }
 .menu-overlay__label,
 .menu-overlay__social{
   opacity:0; transform:translateY(18px);
-  transition:opacity .5s ease, transform .55s cubic-bezier(.25,1,.5,1);
+  transition:opacity .3s ease, transform .35s cubic-bezier(.25,1,.5,1);
 }
-body.menu-open .menu-overlay__bar{ opacity:1; transform:none; transition-delay:.28s; }
-body.menu-open .menu-overlay .logo--ov{ opacity:1; transform:none; transition-delay:.34s; }
+body.menu-open .menu-overlay__bar{ opacity:1; transform:none; transition-delay:.06s; }
+body.menu-open .menu-overlay .logo--ov{ opacity:1; transform:none; transition-delay:.09s; }
 body.menu-open .menu-overlay__nav > *{ opacity:1; transform:none; }
-body.menu-open .menu-overlay__nav > *:nth-child(1){ transition-delay:.42s; }
-body.menu-open .menu-overlay__nav > *:nth-child(2){ transition-delay:.48s; }
-body.menu-open .menu-overlay__nav > *:nth-child(3){ transition-delay:.54s; }
-body.menu-open .menu-overlay__nav > *:nth-child(4){ transition-delay:.60s; }
-body.menu-open .menu-overlay__label{ opacity:1; transform:none; transition-delay:.72s; }
-body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-delay:.78s; }
+body.menu-open .menu-overlay__nav > *:nth-child(1){ transition-delay:.12s; }
+body.menu-open .menu-overlay__nav > *:nth-child(2){ transition-delay:.15s; }
+body.menu-open .menu-overlay__nav > *:nth-child(3){ transition-delay:.18s; }
+body.menu-open .menu-overlay__nav > *:nth-child(4){ transition-delay:.21s; }
+body.menu-open .menu-overlay__label{ opacity:1; transform:none; transition-delay:.24s; }
+body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-delay:.26s; }
 
 /* ============================================================
    OVERLAY MENU — RESTYLING MOBILE (< 768px)
@@ -388,7 +399,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   /* chiusura (fuori dal flusso: il logo sale fino in cima) */
   .menu-overlay > .menu-overlay__bar{
     position:absolute; width:auto;
-    top:calc(52.5 * var(--k) - 21px); left:calc(61 * var(--k) - 21px);
+    top:calc(52.5 * var(--k) - 26px); left:calc(61 * var(--k) - 26px);
   }
 
   /* gruppo 1 — logo */
@@ -408,7 +419,8 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
     font-size:calc(50 * var(--k)); line-height:1; letter-spacing:calc(3.3 * var(--k));
     text-transform:uppercase; white-space:nowrap; color:var(--navy-ov);
   }
-  .ov-link:hover,.ov-link--gold{ color:var(--gold-ov); }
+  .ov-link--gold, .ov-link:active, .ov-link.is-going{ color:var(--gold-ov); }
+  @media (hover:hover){ .ov-link:hover{ color:var(--gold-ov); } }
   .menu-overlay__nav > :nth-child(2){ margin-top:calc(63 * var(--k)); }
   .menu-overlay__nav > :nth-child(3){ margin-top:calc(97 * var(--k)); }
   .menu-overlay__nav > :nth-child(4){ margin-top:calc(79 * var(--k)); }
@@ -437,7 +449,7 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   }
 
   /* chiusura: X piena, come nel modello */
-  .overlay-close{ position:relative; font-size:0; }
+  .overlay-close{ position:relative; font-size:0; width:52px; height:52px; }   /* la X resta dov'era, il dito ha più spazio */
   .overlay-close::before,.overlay-close::after{
     content:""; position:absolute; left:50%; top:50%;
     width:calc(33.2 * var(--k)); height:calc(3.6 * var(--k)); border-radius:calc(1.8 * var(--k));
@@ -454,14 +466,15 @@ body.menu-open .menu-overlay__social{ opacity:1; transform:none; transition-dela
   position:fixed; inset:0; left:0; right:0; margin-inline:auto; max-width:var(--app-max);
   z-index:200; display:flex; align-items:center; justify-content:center;
   padding:32px var(--pad);
-  background:rgba(18,38,60,.4);
-  backdrop-filter:blur(16px) saturate(130%);
-  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  background:rgba(18,38,60,.76);
   opacity:0; pointer-events:none; visibility:hidden;
-  transition:opacity .35s ease, visibility 0s linear .35s;
+  transition:opacity .3s ease, visibility 0s linear .3s;
+}
+@media (min-width:768px){
+  .review-modal{ background:rgba(18,38,60,.4); backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%); }
 }
 body.review-open{ overflow:hidden; }
-body.review-open .review-modal{ opacity:1; pointer-events:auto; visibility:visible; transition:opacity .35s ease, visibility 0s; }
+body.review-open .review-modal{ opacity:1; pointer-events:auto; visibility:visible; transition:opacity .3s ease, visibility 0s; }
 
 .review-modal__panel{
   position:relative; width:100%; max-width:260px;
@@ -497,6 +510,30 @@ body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
 .review-card__ico{ display:block; width:132px; height:132px; object-fit:contain; }
 
 /* ============================================================
+   TELEFONO IN ORIZZONTALE (schermo basso): menu a tendina e recensioni
+   devono stare tutti nello schermo, perché lì non si scorre
+   ============================================================ */
+@media (orientation:landscape) and (max-height:520px){
+  .menu-overlay{ padding:8px var(--pad) 14px; }
+  .menu-overlay > .menu-overlay__bar{ position:absolute; top:8px; left:12px; width:auto; }
+  .menu-overlay__skyline, .menu-overlay__label{ display:none; }
+  .wave-curtain{ background-size:cover; background-position:center 35%; }
+  .menu-overlay .logo--ov{ margin-top:6px; min-height:0; }
+  .menu-overlay .logo--ov .logo-mark{ --logo-h:clamp(46px, 18vh, 76px); }
+  .menu-overlay__nav{
+    top:0; flex:1 1 auto; width:100%; padding:0;
+    display:grid; grid-template-columns:auto auto; align-content:center; justify-content:center; gap:22px 60px;
+  }
+  .menu-overlay__nav > :nth-child(n){ margin-top:0; }
+  .menu-overlay .ov-link{ height:auto; padding:4px 8px; justify-self:center; font-size:clamp(19px, 6vh, 26px); }
+  .menu-overlay__social{ margin:0; padding:0; gap:18px; }
+  .menu-overlay__social .social-dot{ width:36px; height:36px; }
+  .review-modal__panel{ flex-direction:row; justify-content:center; width:auto; max-width:none; }
+  .review-card{ width:min(220px, 50vh); }
+  .review-card__ico{ width:44%; height:44%; }
+}
+
+/* ============================================================
    PULSANTI tondi («Scopri il menu», «Dove siamo», «Come arrivare», «Chiamaci»)
    Usati in chi-siamo.html e dove-siamo.html: definiti qui una volta sola.
    ============================================================ */
@@ -513,12 +550,12 @@ body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
   background:var(--navy); color:#fff;
   box-shadow:0 16px 28px -16px rgba(22,54,90,.55);
 }
-.dove-btn--solid:hover{ background:var(--navy-deep); }
+@media (hover:hover){ .dove-btn--solid:hover{ background:var(--navy-deep); } }
 .dove-btn--ghost{
   background:transparent; color:var(--navy);
   border:1px solid rgba(29,70,112,.32);
 }
-.dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); }
+@media (hover:hover){ .dove-btn--ghost:hover{ border-color:var(--navy); background:rgba(29,70,112,.045); } }
 @media (max-width:340px){
   .dove-btn{ font-size:9.5px; padding:14px 8px; gap:6px; }
 }
@@ -526,8 +563,8 @@ body.review-open .review-card:nth-child(3){ transition-delay:.16s; }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto !important; }
   /* il menu è un'azione VOLONTARIA (tap): l'onda resta — solo un filo più rapida e sobria */
-  .wave-curtain{ transition-duration:.5s !important; }                  /* chiusura: marea che si ritira */
-  body.menu-open .wave-curtain{ transition-duration:.62s !important; } /* apertura: un filo più lenta */
+  .wave-curtain{ transition-duration:.35s !important; }                 /* chiusura: marea che si ritira */
+  body.menu-open .wave-curtain{ transition-duration:.45s !important; } /* apertura: un filo più lenta */
   .review-modal,.review-modal__close,.review-card{ transition:opacity .2s ease !important; transform:none !important; }
   .review-modal{ transition:opacity .2s ease, visibility 0s linear .2s !important; }
   body.review-open .review-modal{ transition:opacity .2s ease, visibility 0s !important; }

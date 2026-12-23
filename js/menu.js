@@ -34,9 +34,6 @@
   var ink         = tabsNav.querySelector('.tabs__ink');
   var sections    = Array.prototype.slice.call(document.querySelectorAll('.category'));
   var current     = null;
-  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
-  function smooth(){ return reduceMotion.matches ? 'auto' : 'smooth'; }
-
   /* altezza barra sticky attualmente visibile -> scroll-margin delle sezioni
      (così i titoli non finiscono sotto la barra). Su desktop è la barra fissa, non l'header mobile. */
   function setSizes(){
@@ -141,12 +138,12 @@
   var ticking = false;
   function onScrollRaf(){ if(ticking) return; ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); }
 
-  /* click tab -> scroll fluido (scroll-margin-top fa atterrare sotto l'header compatto) */
+  /* click tab -> scroll fino alla categoria (window.ipVai in overlay.js: salto rapido se è lontana;
+     scroll-margin-top fa atterrare sotto l'header compatto) */
   tabs.forEach(function(tab){
     tab.addEventListener('click', function(e){
       e.preventDefault();
-      var sec = document.getElementById(tab.dataset.target);
-      if(sec) sec.scrollIntoView({ behavior:smooth(), block:'start' });
+      window.ipVai(document.getElementById(tab.dataset.target));
     });
   });
 
@@ -155,19 +152,23 @@
   sideLinks.forEach(function(link){
     link.addEventListener('click', function(e){
       e.preventDefault();
-      var sec = document.getElementById(link.dataset.target);
-      if(sec) sec.scrollIntoView({ behavior:smooth(), block:'start' });
+      window.ipVai(document.getElementById(link.dataset.target));
     });
   });
 
-  /* reveal */
+  /* comparsa dolce: quello che è già sullo schermo (o sopra) resta visibile com'è, senza aspettare niente;
+     si nasconde, e poi compare appena entra, solo quello che sta più in basso */
+  var rivela = Array.prototype.slice.call(document.querySelectorAll('.plate-block, .text-block, .cat-head'));
   if('IntersectionObserver' in window){
+    var sotto = rivela.map(function(el){ return el.getBoundingClientRect().top >= window.innerHeight; });   /* prima tutte le misure... */
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
-    }, { rootMargin:'0px 0px -8% 0px', threshold:0.12 });
-    document.querySelectorAll('.plate-block, .text-block, .cat-head').forEach(function(el){ io.observe(el); });
+    });
+    rivela.forEach(function(el, i){                                                                        /* ...poi le classi */
+      if(sotto[i]){ el.classList.add('pre-reveal'); io.observe(el); } else el.classList.add('in-view');
+    });
   } else {
-    document.querySelectorAll('.plate-block, .text-block, .cat-head').forEach(function(el){ el.classList.add('in-view'); });
+    rivela.forEach(function(el){ el.classList.add('in-view'); });
   }
 
   /* ombra delle foto: Safari su iPhone la taglia a riquadro (ai bordi del blocco) se il blocco non è un livello a sé.

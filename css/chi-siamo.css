@@ -118,13 +118,14 @@
 
 /* ---------- animazioni ingresso (fade + salita) — solo al primo viewport ---------- */
 @keyframes chi-rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
-.chi-hero__in{ animation:chi-rise .9s var(--ease) both .15s; }
+.chi-hero__in{ animation:chi-rise .55s var(--ease) both .05s; }
 /* arrivo dal menu: la scena è già pronta sotto l'onda, che si ritira da sola (niente dissolvenza in contemporanea) */
 .from-menu .chi-hero__in{ animation:none; }
 
 /* ---------- reveal on scroll (sezioni sotto la piega) ---------- */
-.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-.js .reveal.in-view{ opacity:1; transform:none; }
+.js .reveal{ transition:opacity .45s var(--ease), transform .45s var(--ease); }
+.js .reveal.pre-reveal{ opacity:0; transform:translateY(18px); }      /* solo le sezioni sotto lo schermo (le segna js/chi-siamo.js) */
+.js .reveal.pre-reveal.in-view{ opacity:1; transform:none; }
 
 @media (prefers-reduced-motion: reduce){
   .chi-hero__in{ animation:none !important; }
@@ -187,7 +188,7 @@
   .chi-tile:nth-child(5){ margin-top:72px; }
   .chi-tile--span{ aspect-ratio:3/2; }
   .chi-tile img{ transition:transform 1.4s var(--ease); }
-  .chi-tile:hover img{ transform:scale(1.045); }
+  @media (hover:hover){ .chi-tile:hover img{ transform:scale(1.045); } }
   .chi-tile__cap{ font-size:11px; padding:46px 20px 18px; }
 
   /* ---------- chiusura su fascia blu ---------- */
@@ -203,7 +204,7 @@
   .chi-cta__actions{ max-width:none; justify-content:center; gap:18px; }
   .chi-cta .dove-btn{ flex:0 0 auto; padding:20px 40px; font-size:12px; }
   .chi-cta .dove-btn--solid{ background:#f9f5f1; color:var(--navy); box-shadow:none; }
-  .chi-cta .dove-btn--solid:hover{ background:#fff; }
+  @media (hover:hover){ .chi-cta .dove-btn--solid:hover{ background:#fff; } }
   .chi-cta .dove-btn--ghost{ color:#fff; border-color:rgba(255,255,255,.5); }
-  .chi-cta .dove-btn--ghost:hover{ border-color:#fff; background:rgba(255,255,255,.08); }
+  @media (hover:hover){ .chi-cta .dove-btn--ghost:hover{ border-color:#fff; background:rgba(255,255,255,.08); } }
 }

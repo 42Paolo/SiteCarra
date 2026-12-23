@@ -4,13 +4,16 @@
    ============================================================ */
 (function(){
   'use strict';
-  /* reveal all'ingresso in viewport (sezioni sotto la piega) */
-  var reveals = document.querySelectorAll('.reveal');
+  /* comparsa all'ingresso: solo per le sezioni sotto lo schermo, quelle già visibili restano come sono */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if('IntersectionObserver' in window){
+    var sotto = reveals.map(function(el){ return el.getBoundingClientRect().top >= window.innerHeight; });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
-    }, { rootMargin:'0px 0px -10% 0px', threshold:0.08 });
-    reveals.forEach(function(el){ io.observe(el); });
+    });
+    reveals.forEach(function(el, i){
+      if(sotto[i]){ el.classList.add('pre-reveal'); io.observe(el); } else el.classList.add('in-view');
+    });
   } else {
     reveals.forEach(function(el){ el.classList.add('in-view'); });
   }
