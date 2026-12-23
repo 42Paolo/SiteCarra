@@ -1,22 +1,30 @@
 /* ============================================================
-   SFONDI DEL MENU — SOLO COMPUTER (≥1024px)
-   32 disegni in image/sfondi/desktop/ (bg-desktop-NN-nome.webp). Ogni disegno appartiene a UNA sola sezione:
-     Antipasti = vicino alla superficie (delfino, medusa, sardine)     Il Crudo = pesci grandi d'alto mare
-     Primi     = polpo, calamari, seppia e pesci da zuppa              Secondi  = spigole, cernie e scorfani
-     Dolci     = acque colorate, si chiude con i pesci della notte
-     Piatti in evidenza = un disegno tutto loro (le righe in css/menu.css)
-   Il primo della lista è quello che apre la sezione (dietro al titolo). Se una sezione è più lunga della sua lista,
-   i disegni tornano specchiati. Mai lo stesso due volte di fila, mai un disegno tagliato a metà.
+   SFONDI DEL MENU — SOLO COMPUTER (≥1024px), in image/sfondi/desktop/
+   Ogni categoria si APRE e si CHIUDE con i suoi disegni originali (bg-<categoria>-desktop.webp e
+   bg-<categoria>2-desktop.webp); IN MEZZO ci sono i 32 disegni (bg-desktop-NN-nome.webp), ciascuno in una sola
+   categoria. Se il tratto in mezzo è più lungo della lista, i disegni tornano specchiati.
+   I due piatti in evidenza hanno il loro sfondo (le righe in css/menu.css).
    ============================================================ */
 (function(){
   var SEQUENZE = {
-    antipasti: { disegni:['28-delfino-e-pesci', '01-mediterraneo', '12-medusa-e-branchi', '09-sardine-e-saraghi', '02-pelagici', '17-sgombri-e-barracuda', '31-calamaro-e-sardoni'] },
-    crudo:     { disegni:['14-tonni-e-pesci-spada', '05-tartaruga-nel-blu', '11-razza-e-pesci-volanti', '04-pesce-luna', '22-mante-e-lampughe', '19-pesci-farfalla-e-ricciole', '21-cernie-e-saraghi'] },
-    primi:     { disegni:['10-polpo-e-mormore', '07-calamari-e-pesci', '18-seppia-e-san-pietro', '15-murena-e-scorfano', '24-aringhe-e-platessa', '20-merluzzi-e-naselli', '26-merluzzi-e-gallinelle'] },
-    secondi:   { disegni:['13-spigole-e-draghi-marini', '30-balisto-e-cernia', '08-pesci-istrice', '32-mare-aperto', '06-cavallucci-e-orate'] },
-    dolci:     { disegni:['16-pesce-angelo-e-trombetta', '23-ippocampi-e-pesci-pappagallo', '03-farfalle-marine', '25-pesci-notturni'], chiusura:true }   /* l'ultimo della lista finisce in fondo al menu */
+    antipasti: { apertura:'antipasti', chiusura:'antipasti2', disegni:['28-delfino-e-pesci', '01-mediterraneo', '12-medusa-e-branchi', '09-sardine-e-saraghi', '02-pelagici', '17-sgombri-e-barracuda', '31-calamaro-e-sardoni', '27-granchi-e-pesci'] },
+    crudo:     { apertura:'crudo', chiusura:'crudo2', disegni:['14-tonni-e-pesci-spada', '05-tartaruga-nel-blu', '11-razza-e-pesci-volanti', '04-pesce-luna', '22-mante-e-lampughe', '19-pesci-farfalla-e-ricciole', '21-cernie-e-saraghi'] },
+    primi:     { apertura:'primi', chiusura:'primi2', disegni:['10-polpo-e-mormore', '07-calamari-e-pesci', '18-seppia-e-san-pietro', '15-murena-e-scorfano', '24-aringhe-e-platessa', '20-merluzzi-e-naselli', '26-merluzzi-e-gallinelle'] },
+    secondi:   { apertura:'secondi', chiusura:'secondi2', disegni:['13-spigole-e-draghi-marini', '30-balisto-e-cernia', '08-pesci-istrice', '32-mare-aperto', '06-cavallucci-e-orate', '29-pesci-di-portovenere'] },
+    dolci:     { apertura:'dolci', chiusura:'dolci', disegni:['16-pesce-angelo-e-trombetta', '23-ippocampi-e-pesci-pappagallo', '03-farfalle-marine', '25-pesci-notturni'] }
   };
   var FILE = {
+    'antipasti':'bg-antipasti-desktop.webp',
+    'antipasti2':'bg-antipasti2-desktop.webp',
+    'crudo':'bg-crudo-desktop.webp',
+    'crudo2':'bg-crudo2-desktop.webp',
+    'primi':'bg-primi-desktop.webp',
+    'primi2':'bg-primi2-desktop.webp',
+    'secondi':'bg-secondi-desktop.webp',
+    'secondi2':'bg-secondi2-desktop.webp',
+    'dolci':'bg-dolci-desktop.webp',
+    '27-granchi-e-pesci':'bg-desktop-27-granchi-e-pesci.webp',
+    '29-pesci-di-portovenere':'bg-desktop-29-pesci-di-portovenere.webp',
     '01-mediterraneo':'bg-desktop-01-mediterraneo.webp',
     '02-pelagici':'bg-desktop-02-pelagici.webp',
     '03-farfalle-marine':'bg-desktop-03-farfalle-marine.webp',
@@ -95,11 +103,11 @@
       }
     });
 
-    var lista2 = seq.disegni, N = lista2.length;
+    var mezzo = seq.disegni, N = mezzo.length, ultimo = posti.length - 1;
     var nomi = posti.map(function(p, i){
-      var k = i;
-      if(seq.chiusura){ var fine = posti.length - 1; k = (N - 1 - ((fine - i) % N)) + (i < posti.length - N ? N : 0); }
-      return (Math.floor(k / N) % 2 ? '>' : '') + lista2[k % N];
+      if(i === 0) return seq.apertura;
+      if(i === ultimo) return seq.chiusura;
+      return (Math.floor((i - 1) / N) % 2 ? '>' : '') + mezzo[(i - 1) % N];
     });
 
     if(!strato){
@@ -113,7 +121,7 @@
     posti.forEach(function(p, i){
       var nome = nomi[i], file = FILE[nome.replace('>', '')];
       var d = document.createElement('div');
-      d.className = 'menu-art__disegno' + (nome.indexOf('>') > -1 ? ' is-specchiato' : '');
+      d.className = 'menu-art__disegno' + (nome.indexOf('>') > -1 ? ' is-specchiato' : '') + (i === 0 ? ' is-apertura' : '') + (i === posti.length - 1 && i > 0 ? ' is-chiusura' : '');
       d.setAttribute('data-disegno', nome);
       d.style.top = p.top + 'px';
       d.style.height = p.h + 'px';

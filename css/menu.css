@@ -659,17 +659,16 @@ main{ overflow-x:clip; }
   }
   /* Sfondi del menu su computer (image/sfondi/desktop/). Il posto di ciascun disegno lo decide js/menu-art.js;
      queste righe valgono solo se JavaScript non parte. */
-  .category[data-cat="antipasti"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-28-delfino-e-pesci.webp'); }
-  .category[data-cat="crudo"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-14-tonni-e-pesci-spada.webp'); }
-  .category[data-cat="primi"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-10-polpo-e-mormore.webp'); }
-  .category[data-cat="secondi"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-13-spigole-e-draghi-marini.webp'); }
-  .category[data-cat="dolci"]{ --menu-art:url('../image/sfondi/desktop/bg-desktop-16-pesce-angelo-e-trombetta.webp'); }
+  .category[data-cat="antipasti"]{ --menu-art:url('../image/sfondi/desktop/bg-antipasti-desktop.webp'); }
+  .category[data-cat="crudo"]{ --menu-art:url('../image/sfondi/desktop/bg-crudo-desktop.webp'); }
+  .category[data-cat="primi"]{ --menu-art:url('../image/sfondi/desktop/bg-primi-desktop.webp'); }
+  .category[data-cat="secondi"]{ --menu-art:url('../image/sfondi/desktop/bg-secondi-desktop.webp'); }
+  .category[data-cat="dolci"]{ --menu-art:url('../image/sfondi/desktop/bg-dolci-desktop.webp'); }
   .category[data-cat]{ background:var(--bg-base) var(--menu-art) center top / 100% auto repeat-y; }
   .category[data-cat] .dish-block:is([data-block-idx="1"], .dish-block--premium),
   .category[data-cat="secondi"] .dish-block[data-block-idx="0"]{ background:none; }
-  /* piatti in evidenza: un disegno tutto loro (granchi per la Gran Catalana, pesci di Portovenere per il Plateau Royale) */
-  .category[data-cat="antipasti"] .dish-block.dish-block--premium[data-block-idx]{ background:url('../image/sfondi/desktop/bg-desktop-27-granchi-e-pesci.webp') center / 100% auto no-repeat; }
-  .category[data-cat="crudo"] .dish-block.dish-block--premium[data-block-idx]{ background:url('../image/sfondi/desktop/bg-desktop-29-pesci-di-portovenere.webp') center / 100% auto no-repeat; }
+  /* piatti in evidenza: il loro fondale di coralli */
+  .category[data-cat] .dish-block.dish-block--premium[data-block-idx]{ background:url('../image/sfondi/desktop/bg-premium-desktop.webp') center / cover no-repeat; }
 
   /* i separatori foto inline restano invece a tutta larghezza del cartellino */
   .photo-sep--inline{
@@ -837,4 +836,7 @@ main{ overflow-x:clip; }
             mask-image:linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
   }
   .menu-art__disegno.is-specchiato{ transform:scaleX(-1); }
+  /* apertura e chiusura di categoria: niente sfumatura sul lato esterno (onde in cima, fondale in basso restano pieni) */
+  .menu-art__disegno.is-apertura{ -webkit-mask-image:linear-gradient(180deg, #000 88%, transparent); mask-image:linear-gradient(180deg, #000 88%, transparent); }
+  .menu-art__disegno.is-chiusura{ -webkit-mask-image:linear-gradient(180deg, transparent, #000 12%); mask-image:linear-gradient(180deg, transparent, #000 12%); }
 }
